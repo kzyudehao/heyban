@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "collected_at": "2026-12-07 09:12:44",
+  "collected_at": "2026-12-07 10:18:28",
   "posts": {
     "douyin": {
       "title": "20条待办只做3件，一周没顺延",
@@ -51,7 +51,8 @@
       "source": "知乎创作中心 · 内容管理 / 文章（内容卡片）",
       "source_url": "https://www.zhihu.com/creator/manage/creation/article",
       "evidence": "zhihu-articles.png",
-      "limitation": "内容卡片显示相对发布时间；精确发布时间取本机发布记录，指标为采集时点快照。"
+      "limitation": "内容卡片显示相对发布时间；精确发布时间取本机发布记录，指标为采集时点快照。",
+      "stale": true
     }
   },
   "analysis": {
