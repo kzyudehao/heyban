@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Heyban 卡片详情</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#EEF1F6;color:#1C2431;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;position:relative}
+.appbar{height:92px;background:#fff;display:flex;align-items:center;gap:18px;padding:0 30px;
+  border-bottom:1px solid #E4E9F1}
+.logo{width:46px;height:46px;border-radius:13px;background:#2F6BFF;color:#fff;
+  display:grid;place-items:center;font-size:25px;font-weight:900}
+.brand{font-size:26px;font-weight:850}
+.brand small{display:block;font-size:15px;font-weight:500;color:#98A2B3;margin-top:4px}
+.crumb{margin-left:24px;font-size:18px;color:#8A95A6;font-weight:600}
+.crumb b{color:#2F6BFF;font-weight:750}
+.sheet{position:absolute;left:40px;top:132px;width:1000px;height:1080px;background:#fff;
+  border:1px solid #E4E9F1;border-radius:20px;box-shadow:0 18px 50px rgba(28,36,49,.09);
+  padding:42px 46px;display:flex;gap:46px}
+.main{flex:1;min-width:0}
+.side{width:300px;flex:none}
+.crumb2{font-size:17px;color:#8A95A6;font-weight:650;margin-bottom:18px}
+h1{font-size:44px;font-weight:850;line-height:1.3;letter-spacing:-1px}
+.subline{margin-top:14px;font-size:17px;color:#98A2B3}
+.hr{height:1px;background:#EDF0F5;margin:34px 0}
+.h{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;margin-bottom:18px}
+.h .ic{width:24px;height:24px;border-radius:6px;background:#E9F0FF;display:grid;place-items:center;
+  color:#2F6BFF;font-size:14px;font-weight:900}
+.desc{font-size:19px;line-height:1.85;color:#4A5668;background:#F7F9FC;border-radius:12px;padding:22px 24px}
+.chk{display:flex;align-items:center;gap:14px;font-size:19px;color:#3A4658;padding:13px 4px;
+  border-bottom:1px dashed #EDF0F5}
+.box{width:24px;height:24px;border-radius:6px;border:2px solid #C9D2E0;flex:none;
+  display:grid;place-items:center;font-size:15px;color:#fff;font-weight:900}
+.box.on{background:#2F6BFF;border-color:#2F6BFF}
+.chk.done span.tx{text-decoration:line-through;color:#A7B0BE}
+.progress{margin-top:20px;font-size:16px;color:#8A95A6}
+.pbar{height:9px;background:#EDF1F7;border-radius:6px;margin-top:10px;overflow:hidden}
+.pbar i{display:block;height:100%;background:#2F6BFF;border-radius:6px;width:__PCT__%}
+.comment{display:flex;gap:14px;margin-top:8px}
+.cav{width:40px;height:40px;border-radius:50%;background:#FFB25B;color:#fff;flex:none;
+  display:grid;place-items:center;font-size:16px;font-weight:800}
+.cbody{background:#F7F9FC;border-radius:11px;padding:15px 18px;font-size:17px;line-height:1.6;color:#4A5668}
+.cbody b{display:block;font-size:15px;color:#8A95A6;margin-bottom:6px;font-weight:700}
+/* 右侧属性 */
+.sect{margin-bottom:26px}
+.lbl{font-size:15px;font-weight:750;color:#9AA4B4;letter-spacing:1px;margin-bottom:11px}
+.val{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:700}
+.duebox{background:#FFF4F2;border:1px solid #FFD9D2;border-radius:12px;padding:17px 18px}
+.duebox .big{font-size:22px;font-weight:850;color:#E5484D;line-height:1.35}
+.duebox .tip{font-size:15px;color:#C0766E;margin-top:8px;font-weight:650}
+.tagrow{display:flex;flex-wrap:wrap;gap:9px}
+.tag{font-size:17px;font-weight:750;color:#fff;border-radius:8px;padding:9px 15px}
+.pill{font-size:17px;font-weight:750;border-radius:9px;padding:11px 16px;display:inline-block}
+.graybox{background:#F7F9FC;border-radius:11px;padding:16px 18px;font-size:18px;font-weight:700;color:#4A5668}
+.callout{position:absolute;border:4px dashed #FF3B30;border-radius:14px;
+  background:rgba(255,59,48,.055);pointer-events:none}
+.callout .num{position:absolute;left:-20px;top:-20px;width:40px;height:40px;border-radius:50%;
+  background:#FF3B30;color:#fff;font-size:21px;font-weight:900;display:grid;place-items:center;
+  box-shadow:0 4px 12px rgba(255,59,48,.35)}
+.callout .note{position:absolute;left:-4px;bottom:-52px;white-space:nowrap;
+  background:#FF3B30;color:#fff;font-size:16px;font-weight:750;padding:9px 16px;border-radius:9px;
+  box-shadow:0 6px 16px rgba(255,59,48,.28)}
+.footer{position:absolute;left:0;right:0;bottom:0;height:112px;background:#fff;
+  border-top:1px solid #E4E9F1;display:flex;flex-direction:column;justify-content:center;
+  padding:0 30px;gap:12px}
+.legend{display:flex;gap:44px;align-items:center;padding-right:190px}
+.lg{display:flex;align-items:center;gap:10px;font-size:18px;color:#4A5668;font-weight:650;white-space:nowrap}
+.lg b{color:#FF3B30;font-size:21px;font-weight:900}
+.footer .f1{font-size:15px;color:#98A2B3}
+.footer .f2{position:absolute;right:30px;top:20px;font-size:16px;font-weight:750;color:#2F6BFF}
+</style>
+</head>
+<body>
+<div class="appbar">
+  <div class="logo">H</div>
+  <div class="brand">Heyban<small>简单好用的项目协作工具</small></div>
+  <div class="crumb">__PROJECT__ &nbsp;/&nbsp; __LIST_NAME__ &nbsp;/&nbsp; <b>卡片详情</b></div>
+</div>
+<div class="sheet">
+  <div class="main">
+    <div class="crumb2">__LIST_NAME__ 中的卡片</div>
+    <h1>__CARD_TITLE__</h1>
+    <div class="subline">由 我 创建 · 刚刚更新</div>
+    <div class="hr"></div>
+    <div class="h"><div class="ic">≡</div>描述</div>
+    <div class="desc">__DESCRIPTION__</div>
+    <div class="hr"></div>
+    <div class="h"><div class="ic">✓</div>检查清单</div>
+    __CHECKLIST__
+    <div class="progress">已完成 __DONE__ / __TOTAL__</div>
+    <div class="pbar"><i></i></div>
+    <div class="hr"></div>
+    <div class="h"><div class="ic">◌</div>评论与动态</div>
+    __COMMENTS__
+  </div>
+  <div class="side">
+    <div class="sect"><div class="lbl">成员</div><div class="val"><div class="cav">__MEMBER_SHORT__</div>__MEMBER__</div></div>
+    <div class="sect"><div class="lbl">截止日期</div>
+      <div class="duebox"><div class="big">__DUE__</div><div class="tip">到点会自动提醒，不用自己记</div></div>
+    </div>
+    <div class="sect"><div class="lbl">标签</div><div class="tagrow">__TAGS__</div></div>
+    <div class="sect"><div class="lbl">优先级</div><span class="pill" style="background:#FFF1F0;color:#E5484D">__PRIORITY__</span></div>
+    <div class="sect"><div class="lbl">复杂度</div><div class="graybox">__COMPLEXITY__</div></div>
+    <div class="sect"><div class="lbl">附件</div><div class="graybox">__ATTACHMENTS__</div></div>
+    __EXTRA_SIDE__
+  </div>
+</div>
+__CALLOUTS__
+<div class="footer">__LEGEND__<div class="f2">看板 / 甘特图 / 日历 多视图切换</div></div>
+</body>
+</html>

@@ -1,0 +1,699 @@
+{
+  "note": "四套生活化示例看板。配图脚本按 pillar_id 自动选用；pack.json 可用 board_override 覆盖。所有数据都必须是真人会写的内容，禁止空板与「任务1」式占位。",
+  "tag_colors": {
+    "工作": "#3B7BF6",
+    "生活": "#F5A524",
+    "学习": "#7C5CFA",
+    "紧急": "#FF4D4F",
+    "等回复": "#12B886",
+    "副业": "#EC4899",
+    "灵感": "#0EA5E9"
+  },
+  "career": {
+    "project": "这周的工作",
+    "board_sub": "个人看板 · 3 人以内免费",
+    "lists": [
+      {
+        "name": "待办",
+        "cards": [
+          {
+            "title": "交季度复盘",
+            "tags": [
+              "工作"
+            ],
+            "due": "11月12日",
+            "priority": "高",
+            "member": "我",
+            "comments": 0,
+            "attachments": 1
+          },
+          {
+            "title": "报销上个月的打车费",
+            "tags": [
+              "生活",
+              "紧急"
+            ],
+            "due": "今天",
+            "priority": "中",
+            "member": "我",
+            "comments": 0,
+            "attachments": 2
+          },
+          {
+            "title": "约客户喝茶",
+            "tags": [
+              "工作"
+            ],
+            "due": "11月14日",
+            "priority": "低",
+            "member": "我",
+            "comments": 1,
+            "attachments": 0
+          }
+        ]
+      },
+      {
+        "name": "进行中",
+        "cards": [
+          {
+            "title": "写周报",
+            "tags": [
+              "工作",
+              "紧急"
+            ],
+            "due": "今天 18:00",
+            "priority": "高",
+            "member": "我",
+            "comments": 2,
+            "attachments": 1
+          },
+          {
+            "title": "改PPT第3版",
+            "tags": [
+              "工作"
+            ],
+            "due": "明天",
+            "priority": "高",
+            "member": "我",
+            "comments": 3,
+            "attachments": 1
+          }
+        ]
+      },
+      {
+        "name": "等回复",
+        "cards": [
+          {
+            "title": "回老李那个需求",
+            "tags": [
+              "等回复"
+            ],
+            "due": "11月13日",
+            "priority": "中",
+            "member": "我",
+            "comments": 4,
+            "attachments": 0
+          },
+          {
+            "title": "买猫粮",
+            "tags": [
+              "生活"
+            ],
+            "due": "周末",
+            "priority": "低",
+            "member": "我",
+            "comments": 0,
+            "attachments": 0
+          }
+        ]
+      },
+      {
+        "name": "已完成",
+        "cards": [
+          {
+            "title": "整理会议纪要",
+            "tags": [
+              "工作"
+            ],
+            "due": "已完成",
+            "priority": "中",
+            "member": "我",
+            "comments": 1,
+            "attachments": 1
+          },
+          {
+            "title": "给妈打电话",
+            "tags": [
+              "生活"
+            ],
+            "due": "已完成",
+            "priority": "低",
+            "member": "我",
+            "comments": 0,
+            "attachments": 0
+          }
+        ]
+      }
+    ],
+    "detail": {
+      "card_title": "写周报",
+      "list_name": "进行中",
+      "description": "把「已完成」列里的卡片拖过来照着写就行，不用再翻聊天记录拼这周干了啥。",
+      "due": "11月13日 18:00",
+      "tags": [
+        "工作",
+        "紧急"
+      ],
+      "priority": "高",
+      "member": "我",
+      "checklist": [
+        {
+          "text": "对齐本周 3 个交付",
+          "done": true
+        },
+        {
+          "text": "抄一下已完成卡片",
+          "done": true
+        },
+        {
+          "text": "写下周计划",
+          "done": false
+        }
+      ],
+      "comments": [
+        {
+          "who": "我",
+          "text": "原来周五下午的 40 分钟都花在回忆上了"
+        }
+      ]
+    },
+    "callouts": [
+      {
+        "label": "看板视图",
+        "note": "一眼看清所有事卡在哪一步",
+        "top": 24,
+        "left": 545,
+        "w": 360,
+        "h": 66
+      },
+      {
+        "label": "拖拽卡片",
+        "note": "做完往右拖，比划掉更爽",
+        "top": 162,
+        "left": 20,
+        "w": 264,
+        "h": 180
+      }
+    ]
+  },
+  "time": {
+    "project": "我的一周",
+    "board_sub": "四象限看板 · 别再列清单了",
+    "lists": [
+      {
+        "name": "重要且紧急",
+        "cards": [
+          {
+            "title": "写周报",
+            "tags": [
+              "工作",
+              "紧急"
+            ],
+            "due": "今天 18:00",
+            "priority": "高",
+            "member": "我",
+            "comments": 2,
+            "attachments": 1
+          },
+          {
+            "title": "交房租",
+            "tags": [
+              "生活",
+              "紧急"
+            ],
+            "due": "明天",
+            "priority": "高",
+            "member": "我",
+            "comments": 0,
+            "attachments": 0
+          }
+        ]
+      },
+      {
+        "name": "重要不紧急",
+        "cards": [
+          {
+            "title": "看《认知觉醒》第4章",
+            "tags": [
+              "学习"
+            ],
+            "due": "本周",
+            "priority": "中",
+            "member": "我",
+            "comments": 0,
+            "attachments": 0
+          },
+          {
+            "title": "整理这周的灵感",
+            "tags": [
+              "灵感"
+            ],
+            "due": "周日",
+            "priority": "低",
+            "member": "我",
+            "comments": 1,
+            "attachments": 0
+          }
+        ]
+      },
+      {
+        "name": "紧急不重要",
+        "cards": [
+          {
+            "title": "取快递",
+            "tags": [
+              "生活"
+            ],
+            "due": "今天",
+            "priority": "低",
+            "member": "我",
+            "comments": 0,
+            "attachments": 0
+          },
+          {
+            "title": "回群里那个接龙",
+            "tags": [
+              "等回复"
+            ],
+            "due": "今天",
+            "priority": "低",
+            "member": "我",
+            "comments": 3,
+            "attachments": 0
+          }
+        ]
+      },
+      {
+        "name": "先放着",
+        "cards": [
+          {
+            "title": "洗羽绒服",
+            "tags": [
+              "生活"
+            ],
+            "due": "周末",
+            "priority": "低",
+            "member": "我",
+            "comments": 0,
+            "attachments": 0
+          },
+          {
+            "title": "猫打疫苗",
+            "tags": [
+              "生活"
+            ],
+            "due": "下周三",
+            "priority": "中",
+            "member": "我",
+            "comments": 0,
+            "attachments": 1
+          }
+        ]
+      }
+    ],
+    "detail": {
+      "card_title": "写周报",
+      "list_name": "重要且紧急",
+      "description": "给每件事一个截止日之后，我才发现自己总把「重要不紧急」无限往后推。",
+      "due": "11月13日 18:00",
+      "tags": [
+        "工作",
+        "紧急"
+      ],
+      "priority": "高",
+      "member": "我",
+      "checklist": [
+        {
+          "text": "拆成 3 张小卡片",
+          "done": true
+        },
+        {
+          "text": "设一个不骗自己的截止日",
+          "done": true
+        },
+        {
+          "text": "今晚 21:00 开始",
+          "done": false
+        }
+      ],
+      "comments": [
+        {
+          "who": "我",
+          "text": "以前「写方案」三个字能躺两周"
+        }
+      ]
+    },
+    "callouts": [
+      {
+        "label": "看板视图",
+        "note": "四象限直接当列用，拖一下就换象限",
+        "top": 24,
+        "left": 545,
+        "w": 360,
+        "h": 66
+      },
+      {
+        "label": "四象限列",
+        "note": "重要 / 紧急分开摆，不靠脑子排序",
+        "top": 162,
+        "left": 280,
+        "w": 270,
+        "h": 180
+      }
+    ]
+  },
+  "growth": {
+    "project": "2026 重启计划",
+    "board_sub": "个人目标看板 · 从一张卡片开始",
+    "lists": [
+      {
+        "name": "想做",
+        "cards": [
+          {
+            "title": "剪一条副业视频",
+            "tags": [
+              "副业"
+            ],
+            "due": "这个月",
+            "priority": "中",
+            "member": "我",
+            "comments": 0,
+            "attachments": 0
+          },
+          {
+            "title": "约牙医",
+            "tags": [
+              "生活"
+            ],
+            "due": "本月",
+            "priority": "低",
+            "member": "我",
+            "comments": 0,
+            "attachments": 0
+          }
+        ]
+      },
+      {
+        "name": "这个月",
+        "cards": [
+          {
+            "title": "看《认知觉醒》第4章",
+            "tags": [
+              "学习"
+            ],
+            "due": "11月20日",
+            "priority": "中",
+            "member": "我",
+            "comments": 1,
+            "attachments": 0
+          },
+          {
+            "title": "写读书笔记",
+            "tags": [
+              "学习",
+              "灵感"
+            ],
+            "due": "每周日",
+            "priority": "低",
+            "member": "我",
+            "comments": 0,
+            "attachments": 1
+          }
+        ]
+      },
+      {
+        "name": "进行中",
+        "cards": [
+          {
+            "title": "背30个单词",
+            "tags": [
+              "学习"
+            ],
+            "due": "每天",
+            "priority": "中",
+            "member": "我",
+            "comments": 0,
+            "attachments": 0
+          },
+          {
+            "title": "整理这周的灵感",
+            "tags": [
+              "灵感"
+            ],
+            "due": "今天",
+            "priority": "低",
+            "member": "我",
+            "comments": 2,
+            "attachments": 0
+          },
+          {
+            "title": "买猫粮",
+            "tags": [
+              "生活"
+            ],
+            "due": "今天",
+            "priority": "中",
+            "member": "我",
+            "comments": 0,
+            "attachments": 0
+          }
+        ]
+      },
+      {
+        "name": "已完成",
+        "cards": [
+          {
+            "title": "给妈打电话",
+            "tags": [
+              "生活"
+            ],
+            "due": "已完成",
+            "priority": "低",
+            "member": "我",
+            "comments": 0,
+            "attachments": 0
+          },
+          {
+            "title": "建好这个看板",
+            "tags": [
+              "灵感"
+            ],
+            "due": "已完成",
+            "priority": "中",
+            "member": "我",
+            "comments": 1,
+            "attachments": 0
+          }
+        ]
+      }
+    ],
+    "detail": {
+      "card_title": "看《认知觉醒》第4章",
+      "list_name": "这个月",
+      "description": "不再写「今年读完 20 本」这种吓人的目标，改成一次一章，读完拖到已完成。",
+      "due": "11月20日 21:30",
+      "tags": [
+        "学习",
+        "灵感"
+      ],
+      "priority": "中",
+      "member": "我",
+      "checklist": [
+        {
+          "text": "第 4 章",
+          "done": true
+        },
+        {
+          "text": "摘 3 句话",
+          "done": false
+        },
+        {
+          "text": "写 100 字感想",
+          "done": false
+        }
+      ],
+      "comments": [
+        {
+          "who": "我",
+          "text": "年初立的 flag 终于有地方落地了"
+        }
+      ]
+    },
+    "callouts": [
+      {
+        "label": "看板视图",
+        "note": "目标 → 这个月 → 今天，层层拆小",
+        "top": 24,
+        "left": 545,
+        "w": 360,
+        "h": 66
+      },
+      {
+        "label": "标签分类",
+        "note": "学习 / 生活 / 副业，一眼分开",
+        "top": 162,
+        "left": 540,
+        "w": 270,
+        "h": 180
+      }
+    ]
+  },
+  "tools": {
+    "project": "Heyban 示例看板",
+    "board_sub": "标签系统 · 截止日期 · 成员",
+    "lists": [
+      {
+        "name": "待办",
+        "cards": [
+          {
+            "title": "报销上个月的打车费",
+            "tags": [
+              "生活",
+              "紧急"
+            ],
+            "due": "11月11日",
+            "priority": "高",
+            "member": "我",
+            "comments": 0,
+            "attachments": 2
+          },
+          {
+            "title": "整理会议纪要",
+            "tags": [
+              "工作"
+            ],
+            "due": "明天",
+            "priority": "中",
+            "member": "我",
+            "comments": 1,
+            "attachments": 1
+          }
+        ]
+      },
+      {
+        "name": "进行中",
+        "cards": [
+          {
+            "title": "改PPT第3版",
+            "tags": [
+              "工作",
+              "紧急"
+            ],
+            "due": "今天 17:00",
+            "priority": "高",
+            "member": "我",
+            "comments": 3,
+            "attachments": 1
+          },
+          {
+            "title": "约客户喝茶",
+            "tags": [
+              "工作",
+              "等回复"
+            ],
+            "due": "11月14日",
+            "priority": "中",
+            "member": "我",
+            "comments": 2,
+            "attachments": 0
+          },
+          {
+            "title": "猫打疫苗",
+            "tags": [
+              "生活"
+            ],
+            "due": "下周三",
+            "priority": "低",
+            "member": "我",
+            "comments": 0,
+            "attachments": 0
+          }
+        ]
+      },
+      {
+        "name": "等回复",
+        "cards": [
+          {
+            "title": "回老李那个需求",
+            "tags": [
+              "等回复"
+            ],
+            "due": "11月13日",
+            "priority": "中",
+            "member": "我",
+            "comments": 4,
+            "attachments": 0
+          }
+        ]
+      },
+      {
+        "name": "已完成",
+        "cards": [
+          {
+            "title": "交周报",
+            "tags": [
+              "工作"
+            ],
+            "due": "已完成",
+            "priority": "中",
+            "member": "我",
+            "comments": 1,
+            "attachments": 1
+          },
+          {
+            "title": "充话费",
+            "tags": [
+              "生活"
+            ],
+            "due": "已完成",
+            "priority": "低",
+            "member": "我",
+            "comments": 0,
+            "attachments": 0
+          }
+        ]
+      }
+    ],
+    "detail": {
+      "card_title": "改PPT第3版",
+      "list_name": "进行中",
+      "description": "打上「紧急」标签，设好截止日，微信会提醒我——终于不会漏掉这种小事了。",
+      "due": "11月13日 17:00",
+      "tags": [
+        "工作",
+        "紧急",
+        "等回复"
+      ],
+      "priority": "高",
+      "member": "我",
+      "checklist": [
+        {
+          "text": "换掉第 6 页数据",
+          "done": true
+        },
+        {
+          "text": "统一配色",
+          "done": true
+        },
+        {
+          "text": "发给老李确认",
+          "done": false
+        }
+      ],
+      "comments": [
+        {
+          "who": "老李",
+          "text": "这版数据用上周五的"
+        }
+      ]
+    },
+    "callouts": [
+      {
+        "label": "看板视图",
+        "note": "任务状态全在一屏里",
+        "top": 24,
+        "left": 545,
+        "w": 360,
+        "h": 66
+      },
+      {
+        "label": "标签分类",
+        "note": "颜色一标，筛选只要 1 秒",
+        "top": 162,
+        "left": 20,
+        "w": 264,
+        "h": 180
+      }
+    ]
+  }
+}

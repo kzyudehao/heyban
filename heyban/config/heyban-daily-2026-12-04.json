@@ -1,0 +1,39 @@
+{
+  "project_url": "https://heyban.cn/boards/1912184377912067678",
+  "board_url": "https://heyban.cn/boards/1922293802282780151",
+  "cards_created": [
+    "买猫粮",
+    "回老李那个需求",
+    "季度复盘",
+    "打开文档写3行",
+    "改PPT第3版",
+    "等客户回报价",
+    "约牙医",
+    "给妈打电话",
+    "翻上季度数据列3个要点"
+  ],
+  "card_urls": {
+    "打开文档写3行": "https://heyban.cn/cards/1922293956029187582",
+    "季度复盘": "https://heyban.cn/cards/1922294032994665988",
+    "等客户回报价": "https://heyban.cn/cards/1922294078897128968",
+    "买猫粮": "https://heyban.cn/cards/1922294124422104588"
+  },
+  "tags_created": [
+    "生活",
+    "目标"
+  ],
+  "decorated": [
+    "买猫粮",
+    "季度复盘",
+    "打开文档写3行",
+    "等客户回报价"
+  ],
+  "detail_enriched": "打开文档写3行",
+  "covers_done": [
+    "买猫粮",
+    "季度复盘",
+    "打开文档写3行",
+    "等客户回报价"
+  ],
+  "captured_at": "2026-12-04"
+}

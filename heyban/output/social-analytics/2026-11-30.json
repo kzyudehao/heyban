@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-30",
+  "collected_at": "2026-12-07 09:10:39",
+  "posts": {
+    "douyin": {
+      "title": "例会2小时，待办多7条",
+      "published_at": "2026年11月30日 12:30",
+      "metrics": {
+        "views": 34,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "collects": 0,
+        "completion_rate": 0.0,
+        "bounce_2s": 57.89,
+        "followers_gained": 0
+      },
+      "source": "抖音创作者中心 · 内容管理（作品卡片）",
+      "source_url": "https://creator.douyin.com/creator-micro/content/manage",
+      "evidence": "douyin-manage.png"
+    },
+    "bilibili": {
+      "title": "实测：2小时例会多出7条待办，散会后我只改1个动作",
+      "published_at": "2026年11月30日 17:03:12",
+      "url": "https://www.bilibili.com/video/BV1ry1Dz5Ei3/",
+      "metrics": {
+        "views": 5,
+        "likes": 2,
+        "danmaku": 0,
+        "comments": 0,
+        "coins": 0,
+        "collects": 0,
+        "shares": 0
+      },
+      "source": "B站创作中心 · 内容管理 / 稿件管理（稿件卡片）",
+      "source_url": "https://member.bilibili.com/platform/home",
+      "evidence": "bilibili-articles.png",
+      "limitation": "卡片只展示累计值；单稿趋势页需平台额外权限，未作估算。"
+    },
+    "zhihu": {
+      "title": "为什么会开完之后，待办反而变多了？",
+      "published_at": "2026-11-30 16:02:07",
+      "published_label": "11-30",
+      "metrics": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0,
+        "collects": 0,
+        "love": 0
+      },
+      "source": "知乎创作中心 · 内容管理 / 文章（内容卡片）",
+      "source_url": "https://www.zhihu.com/creator/manage/creation/article",
+      "evidence": "zhihu-articles.png",
+      "limitation": "内容卡片显示相对发布时间；精确发布时间取本机发布记录，指标为采集时点快照。"
+    }
+  },
+  "analysis": {
+    "reach": 40,
+    "engagement": 2,
+    "engagement_rate": 5.0,
+    "insights": [
+      {
+        "level": "info",
+        "title": "抖音触达高于B站",
+        "text": "抖音 34，B站 5，约 6.8 倍。同一天分发下可优先复盘高触达平台的开头与封面打法。"
+      },
+      {
+        "level": "info",
+        "title": "互动已跑起来",
+        "text": "合计触达 40、互动 2，互动率 5.0%。把评论里出现最多的追问记下来，作为下一条的选题。"
+      },
+      {
+        "level": "warn",
+        "title": "抖音前 2 秒流失明显",
+        "text": "2 秒跳出率 57.89%。开场还没把具体结果和人群钩子送到观众面前，把第一句改成结论、背景解释后移。"
+      },
+      {
+        "level": "info",
+        "title": "抖音完播表现",
+        "text": "完播率 0%（口径以平台为准）。完播偏低就缩短铺垫、把结果前置；偏高则可适当加长方法段。"
+      },
+      {
+        "level": "info",
+        "title": "B站稿件数据已纳入",
+        "text": "稿件播放 5 · 点赞 2 · 评论 0 · 收藏 0；弹幕/硬币仅在明细展示，不计入互动总数。"
+      },
+      {
+        "level": "info",
+        "title": "知乎文章数据已纳入",
+        "text": "文章阅读 1 · 赞同 0 · 喜欢 0 · 评论 0；赞同与喜欢是平台两个独立指标，明细里分列展示。"
+      },
+      {
+        "level": "warn",
+        "title": "抖音发布时间在建议窗口外",
+        "text": "实际 12:30，建议窗口 15:00。冷启动阶段时段会明显影响初始分发，下次先卡窗口再测内容。"
+      },
+      {
+        "level": "info",
+        "title": "样本小，别急着否掉选题",
+        "text": "账号粉丝基数小，单篇个位数到两位数浏览属冷启动常态；本结论只针对开场、封面与发布时段，不构成对选题的否定。"
+      }
+    ],
+    "actions": [
+      "前 3 秒把结果先说出来，背景解释后移到第 4 句。",
+      "首图沿用「人群标签 + 具体数字」大字，一版只测一个变量。",
+      "按窗口发布：抖音 15:00（每日一次）、小红书 15:00-16:00、知乎 16:00-18:00、B站 17:00-20:00。",
+      "发布后 1 小时由你本人回评并参与相关话题讨论，把评论当二次分发入口。"
+    ]
+  }
+}

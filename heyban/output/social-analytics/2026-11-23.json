@@ -1,0 +1,160 @@
+{
+  "date": "2026-11-23",
+  "collected_at": "2026-12-07 09:08:42",
+  "posts": {
+    "douyin": {
+      "title": "新人接手问8遍？1张卡解决",
+      "published_at": "2026年11月23日 11:12",
+      "metrics": {
+        "views": 141,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "collects": 0,
+        "completion_rate": 2.0,
+        "bounce_2s": 50.31,
+        "followers_gained": 0
+      },
+      "source": "抖音创作者中心 · 内容管理（作品卡片）",
+      "source_url": "https://creator.douyin.com/creator-micro/content/manage",
+      "evidence": "douyin-manage.png"
+    },
+    "xhs": {
+      "title": "带3人小组，新人接手问8遍后我改了1张卡",
+      "published_at": "2026-11-23 11:12",
+      "metrics": {
+        "views": 12,
+        "comments": 0,
+        "likes": 0,
+        "collects": 0,
+        "shares": 0
+      },
+      "account_overview_7d": {
+        "period": "11-29 至 12-05",
+        "impressions": 66,
+        "views": 3,
+        "cover_ctr": 4.5,
+        "likes": 0,
+        "comments": 0,
+        "collects": 0,
+        "shares": 0,
+        "net_followers": 0,
+        "profile_visits": 0
+      },
+      "other_notes": [
+        {
+          "title": "待办清单不是越长越好，我只留3件能动手的",
+          "published_at": "2026-12-04 11:01",
+          "metrics": {
+            "views": 0,
+            "comments": 0,
+            "likes": 0,
+            "collects": 0,
+            "shares": 0
+          }
+        },
+        {
+          "title": "打卡21天断签1次，我把连续天数扔了",
+          "published_at": "2026-12-02 11:02",
+          "metrics": {
+            "views": 2,
+            "comments": 0,
+            "likes": 0,
+            "collects": 0,
+            "shares": 0
+          }
+        },
+        {
+          "title": "周一9点开电脑，47条未读前我先做1件",
+          "published_at": "2026-11-24 15:02",
+          "metrics": {
+            "views": 7,
+            "comments": 0,
+            "likes": 0,
+            "collects": 0,
+            "shares": 0
+          }
+        },
+        {
+          "title": "同一个问题被问5次，我改了1个习惯",
+          "published_at": "2026-11-21 20:47",
+          "metrics": {
+            "views": 6,
+            "comments": 0,
+            "likes": 0,
+            "collects": 0,
+            "shares": 0
+          }
+        },
+        {
+          "title": "下班后3小时，做完了1周的工作",
+          "published_at": "2026-11-02 14:18",
+          "metrics": {
+            "views": 37,
+            "comments": 0,
+            "likes": 1,
+            "collects": 1,
+            "shares": 0
+          }
+        }
+      ],
+      "source": "小红书创作服务平台 · 笔记管理 / 账号概览",
+      "source_url": "https://creator.xiaohongshu.com/new/note-manager",
+      "evidence": "xhs-note-manager.png",
+      "limitation": "内容分析页显示「暂未开通数据权限」，单篇数据仅取笔记管理列表可见指标。"
+    }
+  },
+  "analysis": {
+    "reach": 153,
+    "engagement": 1,
+    "engagement_rate": 0.65,
+    "insights": [
+      {
+        "level": "info",
+        "title": "抖音触达高于小红书",
+        "text": "抖音 141，小红书 12，约 11.8 倍。同一天分发下可优先复盘高触达平台的开头与封面打法。"
+      },
+      {
+        "level": "warn",
+        "title": "互动偏低",
+        "text": "合计触达 153、互动 1，互动率 0.65%。可在结尾把讨论问题说得更具体，给读者一个明确的回应入口。"
+      },
+      {
+        "level": "warn",
+        "title": "抖音前 2 秒流失明显",
+        "text": "2 秒跳出率 50.31%。开场还没把具体结果和人群钩子送到观众面前，把第一句改成结论、背景解释后移。"
+      },
+      {
+        "level": "info",
+        "title": "抖音完播表现",
+        "text": "完播率 2%（口径以平台为准）。完播偏低就缩短铺垫、把结果前置；偏高则可适当加长方法段。"
+      },
+      {
+        "level": "info",
+        "title": "小红书封面点击空间",
+        "text": "账号近 7 日封面点击率 4.5%（11-29 至 12-05），每 100 次曝光约 4.5 次点进。首图可继续用「人群标签 + 具体数字」大字路线，一次只测一个变量。"
+      },
+      {
+        "level": "warn",
+        "title": "抖音发布时间在建议窗口外",
+        "text": "实际 11:12，建议窗口 15:00。冷启动阶段时段会明显影响初始分发，下次先卡窗口再测内容。"
+      },
+      {
+        "level": "warn",
+        "title": "小红书发布时间在建议窗口外",
+        "text": "实际 11:12，建议窗口 15:00-16:00。冷启动阶段时段会明显影响初始分发，下次先卡窗口再测内容。"
+      },
+      {
+        "level": "info",
+        "title": "样本小，别急着否掉选题",
+        "text": "账号粉丝基数小，单篇个位数到两位数浏览属冷启动常态；本结论只针对开场、封面与发布时段，不构成对选题的否定。"
+      }
+    ],
+    "actions": [
+      "前 3 秒把结果先说出来，背景解释后移到第 4 句。",
+      "首图沿用「人群标签 + 具体数字」大字，一版只测一个变量。",
+      "按窗口发布：抖音 15:00（每日一次）、小红书 15:00-16:00、知乎 16:00-18:00、B站 17:00-20:00。",
+      "发布后 1 小时由你本人回评并参与相关话题讨论，把评论当二次分发入口。"
+    ]
+  }
+}

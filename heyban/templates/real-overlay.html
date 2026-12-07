@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>真实界面圈注</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{position:relative;background:__DARK__;color:#fff;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+/* 真实截图等比铺在顶部 1080x675，不做任何拉伸 */
+.shot{position:absolute;left:0;top:0;width:1080px;height:675px;
+  background:url("__BG__") no-repeat top center;background-size:1080px 675px}
+/* 只留红色虚线，不加半透明蒙层：避免盖住列表名称 / 按钮文字 */
+.callout{position:absolute;border:4px dashed #FF3B30;border-radius:14px;
+  background:transparent;box-shadow:0 1px 6px rgba(0,0,0,.12);pointer-events:none}
+.callout .num{position:absolute;left:-17px;top:-17px;width:36px;height:36px;border-radius:50%;
+  background:#FF3B30;color:#fff;font-size:20px;font-weight:900;display:grid;place-items:center;
+  box-shadow:0 4px 12px rgba(255,59,48,.45)}
+.callout.numright .num{left:auto;right:-17px}
+/* 下半部与截图深色背景自然衔接，上移一点吃掉截图自带的底部空白 */
+.lower{position:absolute;left:0;top:620px;width:1080px;height:730px;
+  background:linear-gradient(180deg,__DARK__ 0%,#17191D 100%);padding:44px 56px}
+/* 白色弹窗被截图裁断处做淡出，避免硬切边 */
+.lower::before{content:"";position:absolute;left:0;right:0;top:-70px;height:70px;
+  background:linear-gradient(180deg,rgba(31,33,38,0) 0%,__DARK__ 100%);pointer-events:none}
+/* 当日功能焦点角标：浮在截图区底部右侧，点明这一屏看的是哪个功能，不列功能清单 */
+.focus{position:absolute;top:558px;right:26px;z-index:10;display:flex;align-items:center;gap:12px;
+  background:rgba(20,22,28,.92);border:1px solid rgba(255,107,96,.55);border-radius:999px;
+  padding:11px 22px 11px 16px;box-shadow:0 6px 22px rgba(0,0,0,.30)}
+.focus .dot{width:11px;height:11px;border-radius:50%;background:#FF6B60;flex:none}
+.focus .fl{font-size:17px;font-weight:800;letter-spacing:1px;color:#FFB4AC}
+.focus .fv{font-size:21px;font-weight:900;color:#fff;letter-spacing:.5px}
+/* 人群 / 板块标签，不做产品徽章 */
+.kicker{display:inline-block;font-size:18px;font-weight:800;letter-spacing:2px;color:#FFB4AC;
+  border:1px solid rgba(255,180,172,.36);border-radius:999px;padding:8px 20px}
+.headline{margin-top:24px;font-size:46px;font-weight:900;line-height:1.25;letter-spacing:-1px}
+/* 叙事三行：像笔记里划的重点，不是功能说明卡片 */
+.story{margin-top:38px;display:flex;flex-direction:column;gap:30px}
+.st{display:flex;align-items:flex-start;gap:20px;border-left:3px solid rgba(255,107,96,.5);
+  padding:8px 0 10px 22px}
+.st .idx{flex:none;width:36px;font-size:18px;font-weight:800;color:#FF8A7E;
+  padding-top:7px;letter-spacing:.5px}
+.st .tx{min-width:0}
+.st .t{font-size:29px;font-weight:780;line-height:1.32}
+.st .d{font-size:19px;color:#A9B2C0;margin-top:7px;line-height:1.4}
+.foot{position:absolute;left:56px;right:56px;bottom:34px;display:flex;
+  justify-content:space-between;align-items:center;font-size:18px;color:#7E8794;
+  border-top:1px solid rgba(255,255,255,.1);padding-top:20px}
+.foot b{color:#C9D2DE;font-weight:700}
+</style>
+</head>
+<body>
+<div class="shot"></div>
+__CALLOUTS__
+<div class="lower">
+  <div class="kicker">__KICKER__</div>
+  <div class="headline">__HEADLINE__</div>
+  <div class="story">__STEPS__</div>
+  <div class="foot"><span>__FOOTNOTE__</span>__DOMAIN__</div>
+</div>
+__FOCUS__
+</body>
+</html>

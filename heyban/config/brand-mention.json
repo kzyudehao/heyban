@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "note": "官网与优惠码的合规露出规则（2026-11-24 用户指示；2026-12-02 按小红书实测审核结果收紧）。商业信息按平台容忍度分级，低频轮转，绝不四平台正文齐刷、绝不连续天露出；小红书自 2026-12-02 起完全去品牌化（文本/标签/配图/评论均不含产品名与域名）。本文件与 brand.md 第 11、12 节、platform-rules.json 共同构成边界。",
+  "facts": {
+    "site": "heyban.cn",
+    "site_name": "Heyban",
+    "promo_code": "zr2333",
+    "promo_text": "9折",
+    "promo_full": "优惠码 zr2333 享 9 折",
+    "source": "用户提供，2026-11-24"
+  },
+  "cadence": {
+    "weekdays": [3, 5],
+    "note": "ISO weekday：3=周三、5=周五。只在有内容包的工作日露出，每周 2 次，间隔至少 1 天；其余日期四个平台正文/口播都不出现官网与优惠码。若当天为法定节假日跳过生成，则自然不露出。"
+  },
+  "copy": {
+    "body_line": "（我用的这个官网是 heyban.cn，想试的自己去看。）",
+    "comment_line": "官网 heyban.cn，输入优惠码 zr2333 是 9 折，需要的自取。",
+    "rule": "body_line 只写域名不重复产品名，不计入 Heyban 出现次数；comment_line 用于置顶评论/简介，不进正文。两句都是客观信息补充，不写「快来」「立即下载」「全网最低」，不做价格引战，不承诺效果。"
+  },
+  "platforms": {
+    "xhs": {
+      "strip_brand": true,
+      "site_where": "none",
+      "promo_where": "none",
+      "show_body_line": false,
+      "show_comment_line": false,
+      "compliance": "小红书全程零品牌信息（2026-12-02 实测：笔记的文本、图片 OCR 与标签只要含 Heyban / heyban.cn 就被判违规、审核不通过；此前 11-25 仅发现正文带域名违规，本次进一步确认产品名与标签同样触犯）。正文、标签、配图（含封面署名与右下角水印）、置顶评论一律不出现产品名、官网域名与优惠码；工具动作段用「看板 / 一张纸」替代，必带标签用 #看板管理。"
+    },
+    "bilibili": {
+      "site_where": "body_end",
+      "promo_where": "description",
+      "show_body_line": true,
+      "show_comment_line": true,
+      "compliance": "B站对工具来源容忍度较高，口播结尾可自然带一句官网；优惠码放视频简介与置顶评论。保持「工具只是载体」口径，不写成恰饭口播。"
+    },
+    "douyin": {
+      "site_where": "description",
+      "promo_where": "profile",
+      "show_body_line": false,
+      "show_comment_line": true,
+      "compliance": "抖音口播与正文不念域名、不念优惠码（易触发站外导流限流）；官网与优惠码只放视频简介或个人主页简介。"
+    },
+    "zhihu": {
+      "site_where": "none",
+      "promo_where": "none",
+      "show_body_line": false,
+      "show_comment_line": false,
+      "compliance": "知乎社区规范反营销导流，正文与评论均不放官网和优惠码；商业信息只留在个人主页简介，避免回答被折叠或反对。"
+    }
+  }
+}

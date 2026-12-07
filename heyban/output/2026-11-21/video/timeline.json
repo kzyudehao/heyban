@@ -1,0 +1,414 @@
+{
+ "douyin": {
+  "name": "douyin",
+  "duration": 33.36,
+  "voice": "05_audio/douyin_p14_voice.mp3",
+  "beats": [
+   {
+    "text": "同一个问题，被问了5次。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0000_trim_pad0p020.mp3",
+    "start": 0.0,
+    "end": 1.41
+   },
+   {
+    "text": "课件引用怎么标出处？",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0001_trim_pad0p020.mp3",
+    "start": 1.41,
+    "end": 2.94
+   },
+   {
+    "text": "每次都在群里翻记录。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0002_trim_pad0p020.mp3",
+    "start": 2.94,
+    "end": 4.17
+   },
+   {
+    "text": "我不在，这事就卡住。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0003_trim_pad0p020.mp3",
+    "start": 4.17,
+    "end": 5.57
+   },
+   {
+    "text": "不是记性差，是经验只在脑子里。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0004_trim_pad0p020.mp3",
+    "start": 5.57,
+    "end": 7.49
+   },
+   {
+    "text": "我先数了两周被问什么。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0005_trim_pad0p020.mp3",
+    "start": 7.49,
+    "end": 8.86
+   },
+   {
+    "text": "三列：原话、在办什么、第几次。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0006_trim_pad0p020.mp3",
+    "start": 8.86,
+    "end": 11.07
+   },
+   {
+    "text": "值得写的，就五六类。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0007_trim_pad0p020.mp3",
+    "start": 11.07,
+    "end": 12.42
+   },
+   {
+    "text": "挑最多的那件，写成一张卡。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0008_trim_pad0p020.mp3",
+    "start": 12.42,
+    "end": 14.33
+   },
+   {
+    "text": "一句话答案，加3步做法。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0009_trim_pad0p020.mp3",
+    "start": 14.33,
+    "end": 15.88
+   },
+   {
+    "text": "再补一行为什么这么定。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0010_trim_pad0p020.mp3",
+    "start": 15.88,
+    "end": 17.38
+   },
+   {
+    "text": "挪进 Heyban，摆成4列。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0011_trim_pad0p020.mp3",
+    "start": 17.38,
+    "end": 18.96
+   },
+   {
+    "text": "反复被问、写成一张卡。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0012_trim_pad0p020.mp3",
+    "start": 18.96,
+    "end": 20.74
+   },
+   {
+    "text": "新人自查看、已沉淀。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0013_trim_pad0p020.mp3",
+    "start": 20.74,
+    "end": 22.32
+   },
+   {
+    "text": "第三回被问，别再口头答。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0014_trim_pad0p020.mp3",
+    "start": 22.32,
+    "end": 23.92
+   },
+   {
+    "text": "补进那张卡的评论里。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0015_trim_pad0p020.mp3",
+    "start": 23.92,
+    "end": 25.07
+   },
+   {
+    "text": "第五次，我直接甩卡链接。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0016_trim_pad0p020.mp3",
+    "start": 25.07,
+    "end": 26.9
+   },
+   {
+    "text": "新人自己看卡就办了。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0017_trim_pad0p020.mp3",
+    "start": 26.9,
+    "end": 28.09
+   },
+   {
+    "text": "一张纸写问题答案为什么，也行。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0018_trim_pad0p020.mp3",
+    "start": 28.09,
+    "end": 29.91
+   },
+   {
+    "text": "治不了活多人少先谈资源。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0019_trim_pad0p020.mp3",
+    "start": 29.91,
+    "end": 31.85
+   },
+   {
+    "text": "你们组里，哪个问题被问最多？",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0020_trim_pad0p020.mp3",
+    "start": 31.85,
+    "end": 33.36
+   }
+  ]
+ },
+ "bilibili": {
+  "name": "bilibili",
+  "duration": 187.64,
+  "voice": "05_audio/bilibili_p12_voice.mp3",
+  "beats": [
+   {
+    "text": "【开头 0:00-0:30】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0000_1p100.mp3",
+    "start": 0.0,
+    "end": 1.1
+   },
+   {
+    "text": "先说结论：带人以后最该做的，不是把活分出去，是把你脑子里的经验写下来。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0001_pad0p160.mp3",
+    "start": 1.1,
+    "end": 7.45
+   },
+   {
+    "text": "上个月，「课件里的引用到底怎么标出处」这一个问题，我被问了 5 次。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0002_pad0p160.mp3",
+    "start": 7.45,
+    "end": 13.18
+   },
+   {
+    "text": "前两次我在群里答，第三次有人私聊，第四次我自己翻了半小时聊天记录，才找回当初那句话。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0003_pad0p160.mp3",
+    "start": 13.18,
+    "end": 21.31
+   },
+   {
+    "text": "第五次，我正备课，手一停，火就上来了——不是嫌他烦，是发现每次都得从头讲。",
+    "kind": "line",
+    "visual": [
+     "画面：时钟走过一个月，同一句提问弹了五次"
+    ],
+    "audio": "05_audio/bilibili_p12_0004_pad0p160.mp3",
+    "start": 21.31,
+    "end": 28.53
+   },
+   {
+    "text": "【正片 Part 1】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0005_1p100.mp3",
+    "start": 28.53,
+    "end": 29.63
+   },
+   {
+    "text": "看起来是组员记性差，其实是经验只装在我一个人脑子里。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0006_pad0p160.mp3",
+    "start": 29.63,
+    "end": 34.33
+   },
+   {
+    "text": "我不是不想答，是答案散在群聊、共享盘和一份早就过期的启动邮件里，问谁最快就问谁，我恰好是那个最快的人。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0007_pad0p160.mp3",
+    "start": 34.33,
+    "end": 43.61
+   },
+   {
+    "text": "慢慢地我成了唯一节点：我不在，这事就卡住；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0008_pad0p160.mp3",
+    "start": 43.61,
+    "end": 48.76
+   },
+   {
+    "text": "我一忙，正经备课就挤到晚上。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0009_pad0p160.mp3",
+    "start": 48.76,
+    "end": 52.06
+   },
+   {
+    "text": "管理者一旦成了默认答疑入口，团队的求助路径会越用越窄，最后还反过来埋怨大家不肯自己查——这是我自己踩过的坑。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0010_pad0p160.mp3",
+    "start": 52.06,
+    "end": 61.65
+   },
+   {
+    "text": "【正片 Part 2】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0011_1p100.mp3",
+    "start": 61.65,
+    "end": 62.75
+   },
+   {
+    "text": "我后来只改了一件事：先数，再写。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0012_pad0p160.mp3",
+    "start": 62.75,
+    "end": 66.56
+   },
+   {
+    "text": "第一步，拿张表记两周，三列——问题原话、问的时候对方在办什么、第几次出现。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0013_pad0p160.mp3",
+    "start": 66.56,
+    "end": 74.14
+   },
+   {
+    "text": "不分类、不美化，谁来问就顺手记一行。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0014_pad0p160.mp3",
+    "start": 74.14,
+    "end": 78.21
+   },
+   {
+    "text": "数完你会发现，真正需要你拍板的不到三成，反复出现的就那么五六类。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0015_pad0p160.mp3",
+    "start": 78.21,
+    "end": 84.3
+   },
+   {
+    "text": "第二步，挑被问最多的那一件，写成一张卡：一句话答案、3 步做法，再补一行「为什么这么定」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0016_pad0p160.mp3",
+    "start": 84.3,
+    "end": 92.12
+   },
+   {
+    "text": "我把这几张卡挪进 Heyban 的一个看板，摆成 4 列——反复被问、写成一张卡、新人自查看、已沉淀，每张卡带截止日和标签，谁写的署谁名。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0017_pad0p160.mp3",
+    "start": 92.12,
+    "end": 103.56
+   },
+   {
+    "text": "第三步，定一条规矩：同一个问题第三回被问，就别再口头答了，补进那张卡的评论里。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0018_pad0p160.mp3",
+    "start": 103.56,
+    "end": 110.63
+   },
+   {
+    "text": "第五次再有人问，我直接把卡链接甩群里。",
+    "kind": "line",
+    "visual": [
+     "画面：4列看板，卡片逐张从「反复被问」挪到「已沉淀」"
+    ],
+    "audio": "05_audio/bilibili_p12_0019_pad0p160.mp3",
+    "start": 110.63,
+    "end": 114.63
+   },
+   {
+    "text": "【正片 Part 3】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0020_1p100.mp3",
+    "start": 114.63,
+    "end": 115.73
+   },
+   {
+    "text": "真正起作用的是「第三回就写下来」这条规矩，不是工具。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0021_pad0p160.mp3",
+    "start": 115.73,
+    "end": 120.5
+   },
+   {
+    "text": "答案被写下来的那一刻，它就脱离了你的记忆，谁都能查、能改、能补。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0022_pad0p160.mp3",
+    "start": 120.5,
+    "end": 126.97
+   },
+   {
+    "text": "判断依据那一行最值钱：流程会变，但理由能帮后来的人判断什么时候该守、什么时候该改。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0023_pad0p160.mp3",
+    "start": 126.97,
+    "end": 134.88
+   },
+   {
+    "text": "第五次以后，那个问题新人自己看卡就办了，我不用停下手里的备课去回消息。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0024_pad0p160.mp3",
+    "start": 134.88,
+    "end": 141.5
+   },
+   {
+    "text": "换成便利贴也成立：写上「问题＋答案＋为什么」，贴显示器旁边；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0025_pad0p160.mp3",
+    "start": 141.5,
+    "end": 147.11
+   },
+   {
+    "text": "一张共享文档给每人列三行，谁做、哪天交、到哪步，也一样。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0026_pad0p160.mp3",
+    "start": 147.11,
+    "end": 153.89
+   },
+   {
+    "text": "工具只是让经验有个固定落脚处。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0027_pad0p160.mp3",
+    "start": 153.89,
+    "end": 157.17
+   },
+   {
+    "text": "边界说清楚：它治的是经验看不见、同步靠吼，治不了活多人少先谈资源。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0028_pad0p160.mp3",
+    "start": 157.17,
+    "end": 163.98
+   },
+   {
+    "text": "一单一议、每次都不一样的活，别硬写成标准答案，留一行判断依据就够了；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0029_pad0p160.mp3",
+    "start": 163.98,
+    "end": 170.04
+   },
+   {
+    "text": "带人的人自己不看不写，这套也跑不起来。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0030_pad0p160.mp3",
+    "start": 170.04,
+    "end": 174.18
+   },
+   {
+    "text": "【结尾】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0031_1p100.mp3",
+    "start": 174.18,
+    "end": 175.28
+   },
+   {
+    "text": "把经验写下来，比带在身上值钱。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0032_pad0p160.mp3",
+    "start": 175.28,
+    "end": 178.66
+   },
+   {
+    "text": "如果这期帮你少答一遍重复问题，三连就是最好的催更；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0033_pad0p160.mp3",
+    "start": 178.66,
+    "end": 183.52
+   },
+   {
+    "text": "你们组里被问最多的是哪件事，评论区点菜。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0034_pad0p160.mp3",
+    "start": 183.52,
+    "end": 187.64
+   }
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "source": "config/industry-boards.json",
+  "rendered": [
+    {
+      "id": "product",
+      "dir": "output/examples/product",
+      "board": "output/examples/product/board.png",
+      "detail": "output/examples/product/detail.png"
+    },
+    {
+      "id": "marketing",
+      "dir": "output/examples/marketing",
+      "board": "output/examples/marketing/board.png",
+      "detail": "output/examples/marketing/detail.png"
+    },
+    {
+      "id": "ecommerce",
+      "dir": "output/examples/ecommerce",
+      "board": "output/examples/ecommerce/board.png",
+      "detail": "output/examples/ecommerce/detail.png"
+    },
+    {
+      "id": "hr",
+      "dir": "output/examples/hr",
+      "board": "output/examples/hr/board.png",
+      "detail": "output/examples/hr/detail.png"
+    },
+    {
+      "id": "education",
+      "dir": "output/examples/education",
+      "board": "output/examples/education/board.png",
+      "detail": "output/examples/education/detail.png"
+    },
+    {
+      "id": "creative",
+      "dir": "output/examples/creative",
+      "board": "output/examples/creative/board.png",
+      "detail": "output/examples/creative/detail.png"
+    },
+    {
+      "id": "personal",
+      "dir": "output/examples/personal",
+      "board": "output/examples/personal/board.png",
+      "detail": "output/examples/personal/detail.png"
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+ "douyin": {
+  "name": "douyin",
+  "duration": 41.41,
+  "voice": "05_audio/douyin_yy_0_voice.mp3",
+  "beats": [
+   {
+    "text": "1小时例会，我压到10分钟。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p0_0000_trim_pad0p040.mp3",
+    "start": 0.0,
+    "end": 1.96
+   },
+   {
+    "text": "3人小队，版本按时提测。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p1_0001_trim_pad0p040.mp3",
+    "start": 1.96,
+    "end": 3.91
+   },
+   {
+    "text": "散会不用再私聊重问。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_m1_0002_trim_pad0p040.mp3",
+    "start": 3.91,
+    "end": 5.65
+   },
+   {
+    "text": "以前周一开会1小时，挨个汇报。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p2_0003_trim_pad0p040.mp3",
+    "start": 5.65,
+    "end": 7.9
+   },
+   {
+    "text": "小陈说「在看了」，就没下文。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p0_0004_trim_pad0p040.mp3",
+    "start": 7.9,
+    "end": 10.13
+   },
+   {
+    "text": "问埋点谁核，老李说「我以为他弄」。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_m2_0005_trim_pad0p040.mp3",
+    "start": 10.13,
+    "end": 12.7
+   },
+   {
+    "text": "口头汇报只证明在说，",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p1_0006_trim_pad0p040.mp3",
+    "start": 12.7,
+    "end": 14.43
+   },
+   {
+    "text": "不证明到哪步、谁接、哪天交。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p0_0007_trim_pad0p040.mp3",
+    "start": 14.43,
+    "end": 17.11
+   },
+   {
+    "text": "我后来把活挪进 Heyban，",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p2_0008_trim_pad0p040.mp3",
+    "start": 17.11,
+    "end": 18.9
+   },
+   {
+    "text": "按待开发、开发中、",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_m1_0009_trim_pad0p040.mp3",
+    "start": 18.9,
+    "end": 20.36
+   },
+   {
+    "text": "等确认、已上线摆4列。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p0_0010_trim_pad0p040.mp3",
+    "start": 20.36,
+    "end": 22.26
+   },
+   {
+    "text": "每张卡补三行：谁负责、哪天交、",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p1_0011_trim_pad0p040.mp3",
+    "start": 22.26,
+    "end": 24.87
+   },
+   {
+    "text": "下一步写成能动手的一句话。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_m1_0012_trim_pad0p040.mp3",
+    "start": 24.87,
+    "end": 27.08
+   },
+   {
+    "text": "开会不轮流汇报，",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p2_0013_trim_pad0p040.mp3",
+    "start": 27.08,
+    "end": 28.35
+   },
+   {
+    "text": "站着只过开发中、等确认两列。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p0_0014_trim_pad0p040.mp3",
+    "start": 28.35,
+    "end": 30.69
+   },
+   {
+    "text": "卡住当场说，10分钟散会。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_m2_0015_trim_pad0p040.mp3",
+    "start": 30.69,
+    "end": 32.72
+   },
+   {
+    "text": "管用的不是工具，是把活摊开。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p1_0016_trim_pad0p040.mp3",
+    "start": 32.72,
+    "end": 34.82
+   },
+   {
+    "text": "一张白板画4栏也成立。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p0_0017_trim_pad0p040.mp3",
+    "start": 34.82,
+    "end": 36.55
+   },
+   {
+    "text": "但活多人少，得先谈资源。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p2_0018_trim_pad0p040.mp3",
+    "start": 36.55,
+    "end": 38.57
+   },
+   {
+    "text": "你们组例会开多久？评论区留个数字。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_m1_0019_trim_pad0p040.mp3",
+    "start": 38.57,
+    "end": 41.41
+   }
+  ]
+ },
+ "bilibili": {
+  "name": "bilibili",
+  "duration": 170.17,
+  "voice": "05_audio/bilibili_yy_m4_voice.mp3",
+  "beats": [
+   {
+    "text": "【开头 0:00-0:30】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0000_1p100.mp3",
+    "start": 0.0,
+    "end": 1.1
+   },
+   {
+    "text": "先说结果：我们3人产品小队的周一例会，从1小时压到10分钟。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m3_0001_pad0p180.mp3",
+    "start": 1.1,
+    "end": 7.11
+   },
+   {
+    "text": "那周版本按时提测，散会没人再私聊重问。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m5_0002_pad0p180.mp3",
+    "start": 7.11,
+    "end": 11.9
+   },
+   {
+    "text": "变的不是组员突然高效，是我把「轮流汇报」换成了「对着看板过进度」。",
+    "kind": "line",
+    "visual": [
+     "画面：3人小队群聊窗口，最后一句停在「我以为小陈在弄」"
+    ],
+    "audio": "05_audio/bilibili_yy_m2_0003_pad0p180.mp3",
+    "start": 11.9,
+    "end": 17.86
+   },
+   {
+    "text": "一个小时的会怎么开成10分钟，从头拆给你看。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0004_pad0p180.mp3",
+    "start": 17.86,
+    "end": 22.62
+   },
+   {
+    "text": "【正片 Part 1｜先看清现场】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0005_1p100.mp3",
+    "start": 22.62,
+    "end": 23.72
+   },
+   {
+    "text": "以前每周一10点开会，一开就是1小时，三个人挨个说进度。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m3_0006_pad0p180.mp3",
+    "start": 23.72,
+    "end": 29.52
+   },
+   {
+    "text": "问小陈「登录页改到哪了」，他回「在看了」就没下文；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0007_pad0p180.mp3",
+    "start": 29.52,
+    "end": 34.38
+   },
+   {
+    "text": "再问「埋点数据谁核？」，老李说「我以为小陈在弄」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m2_0008_pad0p180.mp3",
+    "start": 34.38,
+    "end": 39.38
+   },
+   {
+    "text": "会开完，进度还是各说各的，散会我还得挨个私聊重问一遍，等于会开了两次。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m5_0009_pad0p180.mp3",
+    "start": 39.38,
+    "end": 47.19
+   },
+   {
+    "text": "这不是组员懒。口头汇报只证明「在说」，不证明做到哪步、谁接、哪天交；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0010_pad0p180.mp3",
+    "start": 47.19,
+    "end": 55.1
+   },
+   {
+    "text": "进度散在群里和脑子里，问一次就得翻一次聊天记录。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m3_0011_pad0p180.mp3",
+    "start": 55.1,
+    "end": 60.15
+   },
+   {
+    "text": "看着是态度问题，其实是信息没有落到一个能反复查看的地方。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m5_0012_pad0p180.mp3",
+    "start": 60.15,
+    "end": 66.28
+   },
+   {
+    "text": "【正片 Part 2｜我只改了一件事】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0013_1p100.mp3",
+    "start": 66.28,
+    "end": 67.38
+   },
+   {
+    "text": "把散在群里和脑子里的活全挪进 Heyban 一个看板，按待开发、开发中、等确认、已上线摆成4列。",
+    "kind": "line",
+    "visual": [
+     "画面：当天真实看板截图，4列摆开"
+    ],
+    "audio": "05_audio/bilibili_yy_m4_0014_pad0p180.mp3",
+    "start": 67.38,
+    "end": 76.68
+   },
+   {
+    "text": "待开发有「登录页交互稿」「核对埋点数据」；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m6_0015_pad0p180.mp3",
+    "start": 76.68,
+    "end": 80.84
+   },
+   {
+    "text": "开发中是「改登录页第2版」「整理需求评审纪要」；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m3_0016_pad0p180.mp3",
+    "start": 80.84,
+    "end": 85.24
+   },
+   {
+    "text": "「等老李确认排期」「等设计给切图」卡在等确认；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0017_pad0p180.mp3",
+    "start": 85.24,
+    "end": 89.64
+   },
+   {
+    "text": "「v2.3版本提测」「买猫粮」「给妈打电话」做完就挪到最后一列。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m2_0018_pad0p180.mp3",
+    "start": 89.64,
+    "end": 95.29
+   },
+   {
+    "text": "生活卡也摆进去，板子才像真人用的。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m5_0019_pad0p180.mp3",
+    "start": 95.29,
+    "end": 99.21
+   },
+   {
+    "text": "每张卡补三行：负责人写具体谁，哪天交写死日期，下一步写成能动手的句子。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0020_pad0p180.mp3",
+    "start": 99.21,
+    "end": 106.78
+   },
+   {
+    "text": "「登录页交互稿」的下一步就是「把交互稿发给老李确认」，而不是「继续推进」这种看了也不知道干啥的话。",
+    "kind": "line",
+    "visual": [
+     "画面：当天真实卡片详情截图，描述与评论"
+    ],
+    "audio": "05_audio/bilibili_yy_m3_0021_pad0p180.mp3",
+    "start": 106.78,
+    "end": 115.19
+   },
+   {
+    "text": "开会不再轮流汇报，站着对着看板只过「开发中」和「等确认」两列，卡住当场说，10分钟散会。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m5_0022_pad0p180.mp3",
+    "start": 115.19,
+    "end": 123.94
+   },
+   {
+    "text": "【正片 Part 3｜工具只是载体】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0023_1p100.mp3",
+    "start": 123.94,
+    "end": 125.04
+   },
+   {
+    "text": "起作用的不是工具，是把活摊开、下一步写死。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0024_pad0p180.mp3",
+    "start": 125.04,
+    "end": 129.49
+   },
+   {
+    "text": "一张白板画4栏、共享文档写「谁做 / 哪天交 / 到哪步」三行，一样能跑。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m6_0025_pad0p180.mp3",
+    "start": 129.49,
+    "end": 136.34
+   },
+   {
+    "text": "边界也说清楚：它治进度看不见、同步靠吼，治不了活多人少。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m3_0026_pad0p180.mp3",
+    "start": 136.34,
+    "end": 142.5
+   },
+   {
+    "text": "3个人的组别先套大厂那套强管理，能管多细先看手里有多少人。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0027_pad0p180.mp3",
+    "start": 142.5,
+    "end": 148.7
+   },
+   {
+    "text": "上周那只开了10分钟，版本按时提测，我没再私聊催人。",
+    "kind": "line",
+    "visual": [
+     "画面：完成列与结尾完整看板"
+    ],
+    "audio": "05_audio/bilibili_yy_m2_0028_pad0p180.mp3",
+    "start": 148.7,
+    "end": 154.28
+   },
+   {
+    "text": "【结尾】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0029_1p100.mp3",
+    "start": 154.28,
+    "end": 155.38
+   },
+   {
+    "text": "管用的不是哪个工具，是让每个人知道自己那件活到哪了。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0030_pad0p180.mp3",
+    "start": 155.38,
+    "end": 160.53
+   },
+   {
+    "text": "你们组的例会一般开多久？",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m3_0031_pad0p180.mp3",
+    "start": 160.53,
+    "end": 163.49
+   },
+   {
+    "text": "评论区留个数字点菜，下期想看我拆哪件，三连就是最好的催更。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m5_0032_pad0p180.mp3",
+    "start": 163.49,
+    "end": 170.17
+   }
+  ]
+ }
+}

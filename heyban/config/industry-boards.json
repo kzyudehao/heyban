@@ -1,0 +1,2252 @@
+{
+  "version": 1,
+  "note": "按行业配置的示例看板库，是所有示例数据的唯一来源。只使用 brand.md 第 1 节列出的真实功能：项目→看板→列表→卡片四层、看板/甘特图/日历/列表四种视图、卡片字段（成员 / 开始与截止时间 / 优先级 / 标签 / 复杂度(工时) / 附件 / 描述 / 评论 / 关注 / 关联卡片）、模板库分类、自动化（一键移卡 + 加标签 / 截止日 / 成员）、归档与恢复、站内与微信提醒、任务动态留痕。禁止写不存在的功能。卡片必须像真人写的：行业真实事项 + 少量团队/生活日常，禁止空板、禁止「任务1 / 示例A」占位、禁止全是工作事项。capture_real.py 用 as_capture_demo() 把本配置转成线上建数据用的 DEMO；程序化示意图用 as_preset() 转成 board-presets.json 的结构。",
+  "default_industry": "personal",
+  "selection": {
+    "note": "每日包可用 pack.industry 显式指定行业；不指定时由 next_day.py 按板块偏好 + 日期轮转给建议，并排除近几天用过的行业。行业只决定示例看板数据，不改变当日选题与文案。",
+    "exclude_recent_days": 4,
+    "pillar_preference": {
+      "career": "product",
+      "time": "personal",
+      "growth": "education",
+      "tools": "marketing"
+    }
+  },
+  "feature_catalog": {
+    "structure": "项目 → 看板 → 列表 → 卡片",
+    "views.board": "看板视图",
+    "views.gantt": "甘特图（时间线 / 逾期）",
+    "views.calendar": "日历视图",
+    "views.list": "列表视图",
+    "fields.member": "负责人 / 成员",
+    "fields.dates": "开始与截止时间",
+    "fields.priority": "优先级（高 / 中 / 低）",
+    "fields.tags": "标签",
+    "fields.complexity": "复杂度（工时）",
+    "fields.attachments": "附件",
+    "fields.description": "描述",
+    "fields.comments": "评论与动态",
+    "fields.follow": "关注",
+    "fields.linked": "关联卡片",
+    "cap.templates": "模板库（按分类一键使用）",
+    "cap.automation": "自动化（一键移卡 + 加标签 / 截止日 / 成员）",
+    "cap.archive": "归档与恢复",
+    "cap.notify": "站内与微信提醒",
+    "cap.activity": "任务动态留痕"
+  },
+  "tag_colors": {
+    "工作": "#3B7BF6",
+    "生活": "#F5A524",
+    "学习": "#7C5CFA",
+    "紧急": "#FF4D4F",
+    "等回复": "#12B886",
+    "团队日常": "#0EA5E9",
+    "灵感": "#22B8CF",
+    "用户反馈": "#EC4899",
+    "文档": "#8C7AE6",
+    "调研": "#20C997",
+    "缺陷": "#FF4D4F",
+    "前端": "#3B7BF6",
+    "后端": "#4C6EF5",
+    "数据": "#7048E8",
+    "运维": "#495057",
+    "需求": "#0CA678",
+    "待验收": "#F59F00",
+    "质量": "#E8590C",
+    "小红书": "#FF4D4F",
+    "投放": "#F76707",
+    "视频": "#AE3EC9",
+    "设计": "#3B7BF6",
+    "文案": "#1098AD",
+    "排期": "#5C7CFA",
+    "数据复盘": "#7048E8",
+    "客户": "#E8590C",
+    "采购": "#F59F00",
+    "库存": "#0CA678",
+    "活动": "#FF4D4F",
+    "履约": "#1C7ED6",
+    "客服": "#12B886",
+    "素材": "#AE3EC9",
+    "上架": "#2F9E44",
+    "招聘": "#3B7BF6",
+    "面试": "#7048E8",
+    "offer": "#F59F00",
+    "入职": "#0CA678",
+    "行政": "#868E96",
+    "合规": "#E8590C",
+    "教研": "#3B7BF6",
+    "录制": "#AE3EC9",
+    "题库": "#1098AD",
+    "审校": "#F59F00",
+    "反馈": "#12B886",
+    "运营": "#0CA678",
+    "规范": "#7048E8",
+    "交付": "#2F9E44",
+    "沟通": "#F76707",
+    "样机": "#22B8CF"
+  },
+  "template_categories": [
+    "市场营销",
+    "行政人事",
+    "团队协作",
+    "个人效率"
+  ],
+  "view_ids": {
+    "board": "看板",
+    "gantt": "甘特图",
+    "calendar": "日历",
+    "list": "列表"
+  },
+  "industries": {
+    "product": {
+      "name": "互联网 / 产品研发",
+      "scene": "3-8 人的产品小队，一个版本迭代从需求池走到上线",
+      "template_category": "团队协作",
+      "project": "Q4 版本迭代",
+      "board": "版本 2.4 迭代看板",
+      "board_sub": "看板 + 甘特图 · 逾期一眼看见",
+      "views": [
+        "board",
+        "gantt"
+      ],
+      "automation": {
+        "when": "卡片移入「待验收」",
+        "actions": [
+          "加「待验收」标签",
+          "设 3 天后截止日",
+          "@ 测试同学"
+        ]
+      },
+      "features_used": [
+        "structure",
+        "views.board",
+        "views.gantt",
+        "fields.member",
+        "fields.dates",
+        "fields.priority",
+        "fields.tags",
+        "fields.complexity",
+        "fields.attachments",
+        "fields.description",
+        "fields.comments",
+        "fields.follow",
+        "fields.linked",
+        "cap.templates",
+        "cap.automation",
+        "cap.archive",
+        "cap.notify",
+        "cap.activity"
+      ],
+      "lists": [
+        {
+          "name": "需求池",
+          "cards": [
+            {
+              "title": "梳理登录失败反馈",
+              "tags": [
+                "用户反馈",
+                "紧急"
+              ],
+              "due": "今天 18:00",
+              "priority": "高",
+              "member": "我",
+              "complexity": "3（约 3 小时）",
+              "attachments": 2,
+              "comments": 5,
+              "due_offset": 0,
+              "description": "把上周客服转来的 12 条反馈按「必现 / 偶发」分两类，先处理必现的。",
+              "linked": "登录页埋点补齐",
+              "follow": true
+            },
+            {
+              "title": "补一份接口变更说明",
+              "tags": [
+                "文档"
+              ],
+              "due": "11月14日",
+              "priority": "中",
+              "member": "小林",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 1,
+              "due_offset": 1
+            },
+            {
+              "title": "评估消息推送方案",
+              "tags": [
+                "调研"
+              ],
+              "due": "11月18日",
+              "priority": "中",
+              "member": "老李",
+              "complexity": "5（约 1 天）",
+              "attachments": 1,
+              "comments": 2,
+              "due_offset": 5
+            },
+            {
+              "title": "团建订周三的桌",
+              "tags": [
+                "团队日常"
+              ],
+              "due": "11月19日",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 30 分钟）",
+              "attachments": 0,
+              "comments": 3,
+              "due_offset": 6
+            }
+          ]
+        },
+        {
+          "name": "开发中",
+          "cards": [
+            {
+              "title": "修订单列表加载慢",
+              "tags": [
+                "缺陷",
+                "紧急"
+              ],
+              "due": "今天 21:00",
+              "priority": "高",
+              "member": "阿哲",
+              "complexity": "5（约 1 天）",
+              "attachments": 2,
+              "comments": 6,
+              "due_offset": 0,
+              "description": "列表超过 200 条就开始卡，先定位是分页还是渲染，改动尽量只落在一个文件里。",
+              "linked": "埋点补齐 3 个页面",
+              "follow": true
+            },
+            {
+              "title": "新版设置页联调",
+              "tags": [
+                "前端"
+              ],
+              "due": "明天",
+              "priority": "中",
+              "member": "小林",
+              "complexity": "3（约 3 小时）",
+              "attachments": 1,
+              "comments": 2,
+              "due_offset": 1
+            },
+            {
+              "title": "加一个导出按钮",
+              "tags": [
+                "需求"
+              ],
+              "due": "11月17日",
+              "priority": "低",
+              "member": "我",
+              "complexity": "2（约 2 小时）",
+              "attachments": 0,
+              "comments": 1,
+              "due_offset": 4
+            },
+            {
+              "title": "给同事带杯咖啡",
+              "tags": [
+                "团队日常"
+              ],
+              "due": "今天",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 0
+            }
+          ]
+        },
+        {
+          "name": "待验收",
+          "cards": [
+            {
+              "title": "支付回调重试逻辑",
+              "tags": [
+                "后端",
+                "质量"
+              ],
+              "due": "11月14日",
+              "priority": "高",
+              "member": "老李",
+              "complexity": "3（约 3 小时）",
+              "attachments": 1,
+              "comments": 4,
+              "due_offset": 1
+            },
+            {
+              "title": "埋点补齐 3 个页面",
+              "tags": [
+                "数据"
+              ],
+              "due": "11月15日",
+              "priority": "中",
+              "member": "阿哲",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 2,
+              "due_offset": 2
+            },
+            {
+              "title": "预约体检",
+              "tags": [
+                "生活"
+              ],
+              "due": "11月20日",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 30 分钟）",
+              "attachments": 1,
+              "comments": 0,
+              "due_offset": 7
+            }
+          ]
+        },
+        {
+          "name": "已上线",
+          "cards": [
+            {
+              "title": "灰度开关配置",
+              "tags": [
+                "运维"
+              ],
+              "due": "已完成",
+              "priority": "中",
+              "member": "老李",
+              "complexity": "1（约 1 小时）",
+              "attachments": 1,
+              "comments": 2
+            },
+            {
+              "title": "修复头像上传失败",
+              "tags": [
+                "缺陷"
+              ],
+              "due": "已完成",
+              "priority": "高",
+              "member": "小林",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 3
+            },
+            {
+              "title": "更新帮助中心文案",
+              "tags": [
+                "文档"
+              ],
+              "due": "已完成",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 1 小时）",
+              "attachments": 1,
+              "comments": 0
+            },
+            {
+              "title": "给妈打电话",
+              "tags": [
+                "生活"
+              ],
+              "due": "已完成",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0
+            }
+          ]
+        }
+      ],
+      "detail": {
+        "card_title": "修订单列表加载慢",
+        "list_name": "开发中",
+        "description": "列表超过 200 条就开始卡。先定位是分页还是渲染，改动尽量只落在一个文件里；验收时顺手把 3 个页面的埋点补上。",
+        "start": "11月13日 10:00",
+        "due": "11月13日 21:00",
+        "tags": [
+          "缺陷",
+          "紧急"
+        ],
+        "priority": "高",
+        "member": "阿哲",
+        "complexity": "5（约 1 天）",
+        "attachments": 2,
+        "linked": "埋点补齐 3 个页面",
+        "follow": true,
+        "checklist": [
+          {
+            "text": "复现 200 条以上卡顿",
+            "done": true
+          },
+          {
+            "text": "定位到分页参数",
+            "done": true
+          },
+          {
+            "text": "改完跑一次压测",
+            "done": false
+          },
+          {
+            "text": "交给测试验收",
+            "done": false
+          }
+        ],
+        "comments": [
+          {
+            "who": "老李",
+            "text": "上周的日志我导出来了，放在附件里"
+          },
+          {
+            "who": "我",
+            "text": "先不动接口，只在前端做虚拟列表"
+          }
+        ],
+        "activity": [
+          "阿哲 把卡片从「需求池」移到「开发中」",
+          "我 关注了这张卡片",
+          "小林 上传了 2 个附件"
+        ]
+      }
+    },
+    "marketing": {
+      "name": "市场营销 / 内容运营",
+      "scene": "内容小队按排期产出图文与视频，卡在审稿和发布日上",
+      "template_category": "市场营销",
+      "project": "11 月内容营销",
+      "board": "双十一内容排期",
+      "board_sub": "日历视图 · 按发布日倒排",
+      "views": [
+        "board",
+        "calendar"
+      ],
+      "automation": {
+        "when": "卡片移入「待发布」",
+        "actions": [
+          "设发布前一天为截止日",
+          "加「待审」标签",
+          "@ 主编"
+        ]
+      },
+      "features_used": [
+        "structure",
+        "views.board",
+        "views.calendar",
+        "fields.member",
+        "fields.dates",
+        "fields.priority",
+        "fields.tags",
+        "fields.attachments",
+        "fields.description",
+        "fields.comments",
+        "fields.follow",
+        "fields.linked",
+        "cap.templates",
+        "cap.automation",
+        "cap.notify",
+        "cap.activity"
+      ],
+      "lists": [
+        {
+          "name": "选题池",
+          "cards": [
+            {
+              "title": "写小红书 3 条种草笔记",
+              "tags": [
+                "小红书"
+              ],
+              "due": "11月16日",
+              "priority": "中",
+              "member": "我",
+              "complexity": "3（约 3 小时）",
+              "attachments": 1,
+              "comments": 2,
+              "due_offset": 3,
+              "description": "别写功能清单，就写「一个具体的人在哪一刻用上了它」。",
+              "linked": "双十一主视觉定稿",
+              "follow": true
+            },
+            {
+              "title": "整理达人投放名单",
+              "tags": [
+                "投放"
+              ],
+              "due": "11月15日",
+              "priority": "高",
+              "member": "小周",
+              "complexity": "2（约 2 小时）",
+              "attachments": 2,
+              "comments": 1,
+              "due_offset": 2
+            },
+            {
+              "title": "拍 15 秒开箱视频",
+              "tags": [
+                "视频"
+              ],
+              "due": "11月18日",
+              "priority": "中",
+              "member": "阿May",
+              "complexity": "3（约 3 小时）",
+              "attachments": 1,
+              "comments": 0,
+              "due_offset": 5
+            },
+            {
+              "title": "约摄影棚档期",
+              "tags": [
+                "排期",
+                "客户"
+              ],
+              "due": "11月14日",
+              "priority": "高",
+              "member": "我",
+              "complexity": "1（约 30 分钟）",
+              "attachments": 0,
+              "comments": 3,
+              "due_offset": 1
+            }
+          ]
+        },
+        {
+          "name": "制作中",
+          "cards": [
+            {
+              "title": "双十一主视觉定稿",
+              "tags": [
+                "设计",
+                "紧急"
+              ],
+              "due": "今天 19:00",
+              "priority": "高",
+              "member": "阿May",
+              "complexity": "5（约 1 天）",
+              "attachments": 3,
+              "comments": 5,
+              "due_offset": 0,
+              "description": "主色沿用去年的，但把折扣信息放到第一屏；改完发群里让主编过一眼。",
+              "linked": "写小红书 3 条种草笔记",
+              "follow": true
+            },
+            {
+              "title": "核对优惠券文案",
+              "tags": [
+                "文案"
+              ],
+              "due": "明天",
+              "priority": "中",
+              "member": "小周",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 2,
+              "due_offset": 1
+            },
+            {
+              "title": "剪一条 30 秒预告",
+              "tags": [
+                "视频"
+              ],
+              "due": "11月17日",
+              "priority": "中",
+              "member": "我",
+              "complexity": "3（约 3 小时）",
+              "attachments": 2,
+              "comments": 1,
+              "due_offset": 4
+            },
+            {
+              "title": "给团队订下午茶",
+              "tags": [
+                "团队日常"
+              ],
+              "due": "今天",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 0
+            }
+          ]
+        },
+        {
+          "name": "待发布",
+          "cards": [
+            {
+              "title": "公众号预热长图",
+              "tags": [
+                "设计",
+                "文案"
+              ],
+              "due": "11月14日",
+              "priority": "高",
+              "member": "小周",
+              "complexity": "2（约 2 小时）",
+              "attachments": 2,
+              "comments": 4,
+              "due_offset": 1
+            },
+            {
+              "title": "3 条笔记配图终稿",
+              "tags": [
+                "小红书"
+              ],
+              "due": "11月16日",
+              "priority": "中",
+              "member": "我",
+              "complexity": "2（约 2 小时）",
+              "attachments": 3,
+              "comments": 2,
+              "due_offset": 3
+            },
+            {
+              "title": "预约牙医",
+              "tags": [
+                "生活"
+              ],
+              "due": "11月21日",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 30 分钟）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 8
+            }
+          ]
+        },
+        {
+          "name": "已发布",
+          "cards": [
+            {
+              "title": "预热短视频第 1 条",
+              "tags": [
+                "视频"
+              ],
+              "due": "已完成",
+              "priority": "中",
+              "member": "阿May",
+              "complexity": "3（约 3 小时）",
+              "attachments": 2,
+              "comments": 6
+            },
+            {
+              "title": "复盘上月投放数据",
+              "tags": [
+                "数据复盘"
+              ],
+              "due": "已完成",
+              "priority": "中",
+              "member": "小周",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 3
+            },
+            {
+              "title": "落地页文案更新",
+              "tags": [
+                "文案"
+              ],
+              "due": "已完成",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 1 小时）",
+              "attachments": 1,
+              "comments": 1
+            },
+            {
+              "title": "买猫粮",
+              "tags": [
+                "生活"
+              ],
+              "due": "已完成",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0
+            }
+          ]
+        }
+      ],
+      "detail": {
+        "card_title": "双十一主视觉定稿",
+        "list_name": "制作中",
+        "description": "主色沿用去年的，但把折扣信息放到第一屏；改完发群里让主编过一眼。3 条笔记的配图要从这一版里裁。",
+        "start": "11月11日 09:30",
+        "due": "11月13日 19:00",
+        "tags": [
+          "设计",
+          "紧急"
+        ],
+        "priority": "高",
+        "member": "阿May",
+        "complexity": "5（约 1 天）",
+        "attachments": 3,
+        "linked": "写小红书 3 条种草笔记",
+        "follow": true,
+        "checklist": [
+          {
+            "text": "出 2 版构图",
+            "done": true
+          },
+          {
+            "text": "折扣信息上第一屏",
+            "done": true
+          },
+          {
+            "text": "主编审稿",
+            "done": false
+          },
+          {
+            "text": "导出各平台尺寸",
+            "done": false
+          }
+        ],
+        "comments": [
+          {
+            "who": "主编",
+            "text": "第二版的方向对，字再大一点"
+          },
+          {
+            "who": "我",
+            "text": "配图我直接从这版裁，不用另拍了"
+          }
+        ],
+        "activity": [
+          "阿May 上传了 3 个附件",
+          "主编 关注了这张卡片",
+          "我 关联了「写小红书 3 条种草笔记」"
+        ]
+      }
+    },
+    "ecommerce": {
+      "name": "电商 / 零售运营",
+      "scene": "店铺上新从选品到上架，卡在库存、素材与活动时间点",
+      "template_category": "团队协作",
+      "project": "店铺日常运营",
+      "board": "11 月上新节奏",
+      "board_sub": "列表视图 · 按到期日排，别靠群消息记",
+      "views": [
+        "board",
+        "list"
+      ],
+      "automation": {
+        "when": "卡片移入「已上架」",
+        "actions": [
+          "加「上架」标签",
+          "@ 客服同学",
+          "归档原素材卡片"
+        ]
+      },
+      "features_used": [
+        "structure",
+        "views.board",
+        "views.list",
+        "fields.member",
+        "fields.dates",
+        "fields.priority",
+        "fields.tags",
+        "fields.complexity",
+        "fields.attachments",
+        "fields.description",
+        "fields.comments",
+        "fields.linked",
+        "cap.templates",
+        "cap.automation",
+        "cap.archive",
+        "cap.activity"
+      ],
+      "lists": [
+        {
+          "name": "待选品",
+          "cards": [
+            {
+              "title": "对比 3 家供应商报价",
+              "tags": [
+                "采购"
+              ],
+              "due": "11月15日",
+              "priority": "中",
+              "member": "我",
+              "complexity": "3（约 3 小时）",
+              "attachments": 2,
+              "comments": 2,
+              "due_offset": 2,
+              "description": "报价单都放附件里，别在群里翻；运费和账期要单独列一列。",
+              "linked": "核对 SKU 库存",
+              "follow": true
+            },
+            {
+              "title": "核对 SKU 库存",
+              "tags": [
+                "库存"
+              ],
+              "due": "11月14日",
+              "priority": "高",
+              "member": "小陈",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 1,
+              "due_offset": 1
+            },
+            {
+              "title": "看竞品新品评论区",
+              "tags": [
+                "调研"
+              ],
+              "due": "11月18日",
+              "priority": "低",
+              "member": "我",
+              "complexity": "2（约 2 小时）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 5
+            },
+            {
+              "title": "帮同事代收快递",
+              "tags": [
+                "团队日常"
+              ],
+              "due": "今天",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 0
+            }
+          ]
+        },
+        {
+          "name": "备货中",
+          "cards": [
+            {
+              "title": "拍主图 5 张",
+              "tags": [
+                "素材",
+                "紧急"
+              ],
+              "due": "今天 20:00",
+              "priority": "高",
+              "member": "小陈",
+              "complexity": "5（约 1 天）",
+              "attachments": 4,
+              "comments": 3,
+              "due_offset": 0,
+              "description": "白底图先拍，场景图等样机到货；每张都存一份原图到附件。",
+              "linked": "写详情页卖点",
+              "follow": true
+            },
+            {
+              "title": "写详情页卖点",
+              "tags": [
+                "文案"
+              ],
+              "due": "明天",
+              "priority": "中",
+              "member": "我",
+              "complexity": "3（约 3 小时）",
+              "attachments": 1,
+              "comments": 2,
+              "due_offset": 1
+            },
+            {
+              "title": "设置优惠券门槛",
+              "tags": [
+                "活动"
+              ],
+              "due": "11月16日",
+              "priority": "高",
+              "member": "小陈",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 1,
+              "due_offset": 3
+            },
+            {
+              "title": "检查物流时效",
+              "tags": [
+                "履约"
+              ],
+              "due": "11月17日",
+              "priority": "中",
+              "member": "我",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 0,
+              "due_offset": 4
+            }
+          ]
+        },
+        {
+          "name": "待上架",
+          "cards": [
+            {
+              "title": "核对活动价与库存",
+              "tags": [
+                "库存",
+                "活动"
+              ],
+              "due": "11月15日",
+              "priority": "高",
+              "member": "小陈",
+              "complexity": "2（约 2 小时）",
+              "attachments": 2,
+              "comments": 4,
+              "due_offset": 2
+            },
+            {
+              "title": "详情页最后一遍校对",
+              "tags": [
+                "文案"
+              ],
+              "due": "11月16日",
+              "priority": "中",
+              "member": "我",
+              "complexity": "1（约 1 小时）",
+              "attachments": 2,
+              "comments": 1,
+              "due_offset": 3
+            },
+            {
+              "title": "买猫粮",
+              "tags": [
+                "生活"
+              ],
+              "due": "周末",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 6
+            }
+          ]
+        },
+        {
+          "name": "已上架",
+          "cards": [
+            {
+              "title": "秋季新品第一批",
+              "tags": [
+                "上架"
+              ],
+              "due": "已完成",
+              "priority": "高",
+              "member": "小陈",
+              "complexity": "5（约 1 天）",
+              "attachments": 3,
+              "comments": 5
+            },
+            {
+              "title": "客服话术同步",
+              "tags": [
+                "客服"
+              ],
+              "due": "已完成",
+              "priority": "中",
+              "member": "我",
+              "complexity": "1（约 1 小时）",
+              "attachments": 1,
+              "comments": 2
+            },
+            {
+              "title": "旧款下架归档",
+              "tags": [
+                "上架"
+              ],
+              "due": "已完成",
+              "priority": "低",
+              "member": "小陈",
+              "complexity": "1（约 1 小时）",
+              "attachments": 0,
+              "comments": 1
+            },
+            {
+              "title": "给妈打电话",
+              "tags": [
+                "生活"
+              ],
+              "due": "已完成",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0
+            }
+          ]
+        }
+      ],
+      "detail": {
+        "card_title": "拍主图 5 张",
+        "list_name": "备货中",
+        "description": "白底图先拍，场景图等样机到货；每张都存一份原图到附件。详情页卖点等图定了一起写。",
+        "start": "11月12日 14:00",
+        "due": "11月13日 20:00",
+        "tags": [
+          "素材",
+          "紧急"
+        ],
+        "priority": "高",
+        "member": "小陈",
+        "complexity": "5（约 1 天）",
+        "attachments": 4,
+        "linked": "写详情页卖点",
+        "follow": false,
+        "checklist": [
+          {
+            "text": "白底图 3 张",
+            "done": true
+          },
+          {
+            "text": "细节图 2 张",
+            "done": true
+          },
+          {
+            "text": "场景图等样机",
+            "done": false
+          },
+          {
+            "text": "上传原图附件",
+            "done": false
+          }
+        ],
+        "comments": [
+          {
+            "who": "我",
+            "text": "样机下周一到，场景图可以后补"
+          },
+          {
+            "who": "小陈",
+            "text": "白底图已经传了 3 张"
+          }
+        ],
+        "activity": [
+          "小陈 上传了 3 个附件",
+          "我 关联了「写详情页卖点」",
+          "小陈 把卡片移到「备货中」"
+        ]
+      }
+    },
+    "hr": {
+      "name": "行政人事 / 招聘",
+      "scene": "招聘与入职流程，材料多、时间散，最怕漏一步",
+      "template_category": "行政人事",
+      "project": "11 月招聘与行政",
+      "board": "校招与入职流程",
+      "board_sub": "列表视图 + 日历 · 面试与入职日不撞车",
+      "views": [
+        "board",
+        "list",
+        "calendar"
+      ],
+      "automation": {
+        "when": "卡片移入「待入职」",
+        "actions": [
+          "加「待办」标签",
+          "设入职前一天为截止日",
+          "@ 行政"
+        ]
+      },
+      "features_used": [
+        "structure",
+        "views.board",
+        "views.list",
+        "views.calendar",
+        "fields.member",
+        "fields.dates",
+        "fields.priority",
+        "fields.tags",
+        "fields.attachments",
+        "fields.description",
+        "fields.comments",
+        "fields.follow",
+        "cap.templates",
+        "cap.automation",
+        "cap.notify",
+        "cap.archive"
+      ],
+      "lists": [
+        {
+          "name": "待筛选",
+          "cards": [
+            {
+              "title": "筛 20 份产品岗简历",
+              "tags": [
+                "招聘"
+              ],
+              "due": "11月14日",
+              "priority": "中",
+              "member": "我",
+              "complexity": "3（约 3 小时）",
+              "attachments": 3,
+              "comments": 1,
+              "due_offset": 1,
+              "description": "简历统一放附件；不确定的先放这一列，别直接在群里问。",
+              "linked": "约 3 场终面时间",
+              "follow": true
+            },
+            {
+              "title": "更新岗位 JD",
+              "tags": [
+                "招聘",
+                "文案"
+              ],
+              "due": "11月15日",
+              "priority": "低",
+              "member": "小何",
+              "complexity": "1（约 1 小时）",
+              "attachments": 1,
+              "comments": 1,
+              "due_offset": 2
+            },
+            {
+              "title": "核对薪资带宽",
+              "tags": [
+                "合规"
+              ],
+              "due": "11月17日",
+              "priority": "高",
+              "member": "我",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 2,
+              "due_offset": 4
+            },
+            {
+              "title": "订下周会议室",
+              "tags": [
+                "行政"
+              ],
+              "due": "11月18日",
+              "priority": "低",
+              "member": "小何",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 5
+            }
+          ]
+        },
+        {
+          "name": "面试安排",
+          "cards": [
+            {
+              "title": "约 3 场终面时间",
+              "tags": [
+                "面试",
+                "紧急"
+              ],
+              "due": "今天 17:00",
+              "priority": "高",
+              "member": "我",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 4,
+              "due_offset": 0,
+              "description": "先和面试官对 calendars，再发邀请；候选人改期就直接把卡片挪回来。",
+              "linked": "筛 20 份产品岗简历",
+              "follow": true
+            },
+            {
+              "title": "整理面试评价表",
+              "tags": [
+                "面试"
+              ],
+              "due": "明天",
+              "priority": "中",
+              "member": "小何",
+              "complexity": "1（约 1 小时）",
+              "attachments": 2,
+              "comments": 1,
+              "due_offset": 1
+            },
+            {
+              "title": "发面试提醒",
+              "tags": [
+                "行政"
+              ],
+              "due": "11月15日",
+              "priority": "中",
+              "member": "我",
+              "complexity": "1（约 30 分钟）",
+              "attachments": 0,
+              "comments": 1,
+              "due_offset": 2
+            },
+            {
+              "title": "给团队订下午茶",
+              "tags": [
+                "团队日常"
+              ],
+              "due": "今天",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 0
+            }
+          ]
+        },
+        {
+          "name": "待入职",
+          "cards": [
+            {
+              "title": "发 offer 前核对薪资",
+              "tags": [
+                "offer",
+                "合规"
+              ],
+              "due": "11月16日",
+              "priority": "高",
+              "member": "我",
+              "complexity": "2（约 2 小时）",
+              "attachments": 2,
+              "comments": 3,
+              "due_offset": 3
+            },
+            {
+              "title": "准备入职资料袋",
+              "tags": [
+                "入职"
+              ],
+              "due": "11月19日",
+              "priority": "中",
+              "member": "小何",
+              "complexity": "2（约 2 小时）",
+              "attachments": 3,
+              "comments": 1,
+              "due_offset": 6
+            },
+            {
+              "title": "预约体检",
+              "tags": [
+                "生活"
+              ],
+              "due": "11月21日",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 30 分钟）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 8
+            }
+          ]
+        },
+        {
+          "name": "已入职",
+          "cards": [
+            {
+              "title": "更新工位表",
+              "tags": [
+                "行政"
+              ],
+              "due": "已完成",
+              "priority": "低",
+              "member": "小何",
+              "complexity": "1（约 1 小时）",
+              "attachments": 1,
+              "comments": 1
+            },
+            {
+              "title": "门禁卡与账号开通",
+              "tags": [
+                "入职"
+              ],
+              "due": "已完成",
+              "priority": "中",
+              "member": "我",
+              "complexity": "1（约 1 小时）",
+              "attachments": 1,
+              "comments": 2
+            },
+            {
+              "title": "新人第一天引导",
+              "tags": [
+                "入职"
+              ],
+              "due": "已完成",
+              "priority": "中",
+              "member": "小何",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 3
+            },
+            {
+              "title": "交房租",
+              "tags": [
+                "生活"
+              ],
+              "due": "已完成",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0
+            }
+          ]
+        }
+      ],
+      "detail": {
+        "card_title": "约 3 场终面时间",
+        "list_name": "面试安排",
+        "description": "先和面试官对日历，再发邀请；候选人改期就直接把卡片挪回来。评价表和简历都在附件里。",
+        "start": "11月11日 09:00",
+        "due": "11月13日 17:00",
+        "tags": [
+          "面试",
+          "紧急"
+        ],
+        "priority": "高",
+        "member": "我",
+        "complexity": "2（约 2 小时）",
+        "attachments": 1,
+        "linked": "筛 20 份产品岗简历",
+        "follow": true,
+        "checklist": [
+          {
+            "text": "确认 3 位面试官空档",
+            "done": true
+          },
+          {
+            "text": "发出日历邀请",
+            "done": true
+          },
+          {
+            "text": "附上面试评价表",
+            "done": false
+          },
+          {
+            "text": "前一天提醒候选人",
+            "done": false
+          }
+        ],
+        "comments": [
+          {
+            "who": "小何",
+            "text": "张工周四下午有空，其他时段都满了"
+          },
+          {
+            "who": "我",
+            "text": "那就把三场都排到周四"
+          }
+        ],
+        "activity": [
+          "我 关注了这张卡片",
+          "小何 上传了 1 个附件",
+          "我 把卡片移到「面试安排」"
+        ]
+      }
+    },
+    "education": {
+      "name": "教育培训 / 课程教研",
+      "scene": "一个单元从备课到试讲定稿，课件、题目、录播互相卡着",
+      "template_category": "团队协作",
+      "project": "秋季课程研发",
+      "board": "第 6 单元备课",
+      "board_sub": "日历视图 · 按试讲日倒排备课",
+      "views": [
+        "board",
+        "calendar"
+      ],
+      "automation": {
+        "when": "卡片移入「待试讲」",
+        "actions": [
+          "加「待反馈」标签",
+          "设试讲前一天为截止日",
+          "@ 教研组长"
+        ]
+      },
+      "features_used": [
+        "structure",
+        "views.board",
+        "views.calendar",
+        "fields.member",
+        "fields.dates",
+        "fields.priority",
+        "fields.tags",
+        "fields.complexity",
+        "fields.attachments",
+        "fields.description",
+        "fields.comments",
+        "fields.linked",
+        "fields.follow",
+        "cap.templates",
+        "cap.automation",
+        "cap.notify",
+        "cap.activity"
+      ],
+      "lists": [
+        {
+          "name": "待备课",
+          "cards": [
+            {
+              "title": "整理第 6 单元知识点",
+              "tags": [
+                "教研"
+              ],
+              "due": "11月15日",
+              "priority": "中",
+              "member": "我",
+              "complexity": "5（约 1 天）",
+              "attachments": 2,
+              "comments": 2,
+              "due_offset": 2,
+              "description": "先列清楚这一单元学生要会做什么，再排课件顺序；别一上来就做 PPT。",
+              "linked": "出 12 道随堂练习",
+              "follow": true
+            },
+            {
+              "title": "核对课件引用出处",
+              "tags": [
+                "审校"
+              ],
+              "due": "11月17日",
+              "priority": "中",
+              "member": "王老师",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 1,
+              "due_offset": 4
+            },
+            {
+              "title": "收集学生常见错因",
+              "tags": [
+                "反馈"
+              ],
+              "due": "11月18日",
+              "priority": "低",
+              "member": "我",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 1,
+              "due_offset": 5
+            },
+            {
+              "title": "团建订餐",
+              "tags": [
+                "团队日常"
+              ],
+              "due": "11月19日",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 30 分钟）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 6
+            }
+          ]
+        },
+        {
+          "name": "备课中",
+          "cards": [
+            {
+              "title": "录 8 分钟导入视频",
+              "tags": [
+                "录制",
+                "紧急"
+              ],
+              "due": "今天 21:00",
+              "priority": "高",
+              "member": "王老师",
+              "complexity": "3（约 3 小时）",
+              "attachments": 2,
+              "comments": 3,
+              "due_offset": 0,
+              "description": "导入只讲一个生活里的例子，别把整章都塞进去；录完传附件。",
+              "linked": "整理第 6 单元知识点",
+              "follow": true
+            },
+            {
+              "title": "出 12 道随堂练习",
+              "tags": [
+                "题库"
+              ],
+              "due": "明天",
+              "priority": "中",
+              "member": "我",
+              "complexity": "3（约 3 小时）",
+              "attachments": 1,
+              "comments": 2,
+              "due_offset": 1
+            },
+            {
+              "title": "做一页知识点地图",
+              "tags": [
+                "教研"
+              ],
+              "due": "11月16日",
+              "priority": "低",
+              "member": "李老师",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 0,
+              "due_offset": 3
+            },
+            {
+              "title": "看《认知觉醒》第4章",
+              "tags": [
+                "学习"
+              ],
+              "due": "本周",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 1 小时）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 4
+            }
+          ]
+        },
+        {
+          "name": "待试讲",
+          "cards": [
+            {
+              "title": "试讲反馈汇总",
+              "tags": [
+                "反馈"
+              ],
+              "due": "11月18日",
+              "priority": "高",
+              "member": "李老师",
+              "complexity": "2（约 2 小时）",
+              "attachments": 2,
+              "comments": 4,
+              "due_offset": 5
+            },
+            {
+              "title": "课件第 3 版校对",
+              "tags": [
+                "审校"
+              ],
+              "due": "11月17日",
+              "priority": "中",
+              "member": "王老师",
+              "complexity": "2（约 2 小时）",
+              "attachments": 2,
+              "comments": 1,
+              "due_offset": 4
+            },
+            {
+              "title": "给学员发上课提醒",
+              "tags": [
+                "运营"
+              ],
+              "due": "11月19日",
+              "priority": "中",
+              "member": "我",
+              "complexity": "1（约 30 分钟）",
+              "attachments": 0,
+              "comments": 1,
+              "due_offset": 6
+            }
+          ]
+        },
+        {
+          "name": "已定稿",
+          "cards": [
+            {
+              "title": "第 5 单元课件归档",
+              "tags": [
+                "教研"
+              ],
+              "due": "已完成",
+              "priority": "中",
+              "member": "我",
+              "complexity": "2（约 2 小时）",
+              "attachments": 2,
+              "comments": 2
+            },
+            {
+              "title": "期中试卷校对",
+              "tags": [
+                "题库"
+              ],
+              "due": "已完成",
+              "priority": "高",
+              "member": "李老师",
+              "complexity": "3（约 3 小时）",
+              "attachments": 1,
+              "comments": 3
+            },
+            {
+              "title": "补录第 4 单元答疑",
+              "tags": [
+                "录制"
+              ],
+              "due": "已完成",
+              "priority": "低",
+              "member": "王老师",
+              "complexity": "1（约 1 小时）",
+              "attachments": 1,
+              "comments": 1
+            },
+            {
+              "title": "猫打疫苗",
+              "tags": [
+                "生活"
+              ],
+              "due": "已完成",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 30 分钟）",
+              "attachments": 1,
+              "comments": 0
+            }
+          ]
+        }
+      ],
+      "detail": {
+        "card_title": "录 8 分钟导入视频",
+        "list_name": "备课中",
+        "description": "导入只讲一个生活里的例子，别把整章都塞进去；录完传附件，试讲时直接用这一版。",
+        "start": "11月12日 15:00",
+        "due": "11月13日 21:00",
+        "tags": [
+          "录制",
+          "紧急"
+        ],
+        "priority": "高",
+        "member": "王老师",
+        "complexity": "3（约 3 小时）",
+        "attachments": 2,
+        "linked": "整理第 6 单元知识点",
+        "follow": true,
+        "checklist": [
+          {
+            "text": "写 200 字口播稿",
+            "done": true
+          },
+          {
+            "text": "录一遍粗剪",
+            "done": true
+          },
+          {
+            "text": "补字幕",
+            "done": false
+          },
+          {
+            "text": "传附件并关联知识点卡",
+            "done": false
+          }
+        ],
+        "comments": [
+          {
+            "who": "李老师",
+            "text": "上次的导入有点长，这次卡在 8 分钟"
+          },
+          {
+            "who": "我",
+            "text": "例子用「点外卖怎么算满减」"
+          }
+        ],
+        "activity": [
+          "王老师 上传了 1 个附件",
+          "我 关联了「整理第 6 单元知识点」",
+          "李老师 关注了这张卡片"
+        ]
+      }
+    },
+    "creative": {
+      "name": "设计 / 创意工作室",
+      "scene": "对外交付的视觉项目，改稿意见散在群聊里、文件版本容易乱",
+      "template_category": "团队协作",
+      "project": "品牌视觉改版",
+      "board": "VI 改版交付",
+      "board_sub": "看板 + 日历 · 客户确认日排进去",
+      "views": [
+        "board",
+        "calendar"
+      ],
+      "automation": {
+        "when": "卡片移入「客户确认」",
+        "actions": [
+          "加「待反馈」标签",
+          "设 2 天后截止日",
+          "@ 项目对接人"
+        ]
+      },
+      "features_used": [
+        "structure",
+        "views.board",
+        "views.calendar",
+        "fields.member",
+        "fields.dates",
+        "fields.priority",
+        "fields.tags",
+        "fields.attachments",
+        "fields.description",
+        "fields.comments",
+        "fields.follow",
+        "fields.linked",
+        "cap.templates",
+        "cap.automation",
+        "cap.archive",
+        "cap.activity"
+      ],
+      "lists": [
+        {
+          "name": "需求收集",
+          "cards": [
+            {
+              "title": "收集 3 版竞品视觉",
+              "tags": [
+                "调研"
+              ],
+              "due": "11月15日",
+              "priority": "中",
+              "member": "我",
+              "complexity": "3（约 3 小时）",
+              "attachments": 2,
+              "comments": 1,
+              "due_offset": 2,
+              "description": "只收截图和链接，先不评价；评审时统一在这一列的评论里说。",
+              "linked": "定主色与字号",
+              "follow": true
+            },
+            {
+              "title": "整理客户口头意见",
+              "tags": [
+                "沟通"
+              ],
+              "due": "11月14日",
+              "priority": "高",
+              "member": "阿Ken",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 4,
+              "due_offset": 1
+            },
+            {
+              "title": "确认交付文件清单",
+              "tags": [
+                "交付"
+              ],
+              "due": "11月18日",
+              "priority": "中",
+              "member": "我",
+              "complexity": "1（约 1 小时）",
+              "attachments": 1,
+              "comments": 0,
+              "due_offset": 5
+            },
+            {
+              "title": "下午茶轮到我买",
+              "tags": [
+                "团队日常"
+              ],
+              "due": "今天",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 0
+            }
+          ]
+        },
+        {
+          "name": "设计中",
+          "cards": [
+            {
+              "title": "画 logo 第 2 稿",
+              "tags": [
+                "设计",
+                "紧急"
+              ],
+              "due": "今天 20:00",
+              "priority": "高",
+              "member": "阿Ken",
+              "complexity": "5（约 1 天）",
+              "attachments": 3,
+              "comments": 5,
+              "due_offset": 0,
+              "description": "这一稿只解决「小尺寸看不清」，其他意见先不动；源文件传附件。",
+              "linked": "做一版名片样机",
+              "follow": true
+            },
+            {
+              "title": "定主色与字号",
+              "tags": [
+                "规范"
+              ],
+              "due": "明天",
+              "priority": "中",
+              "member": "我",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 2,
+              "due_offset": 1
+            },
+            {
+              "title": "做一版名片样机",
+              "tags": [
+                "样机"
+              ],
+              "due": "11月16日",
+              "priority": "中",
+              "member": "阿Ken",
+              "complexity": "3（约 3 小时）",
+              "attachments": 2,
+              "comments": 1,
+              "due_offset": 3
+            },
+            {
+              "title": "改PPT第3版",
+              "tags": [
+                "工作"
+              ],
+              "due": "11月17日",
+              "priority": "低",
+              "member": "我",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 1,
+              "due_offset": 4
+            }
+          ]
+        },
+        {
+          "name": "客户确认",
+          "cards": [
+            {
+              "title": "回客户第 2 轮意见",
+              "tags": [
+                "沟通",
+                "客户"
+              ],
+              "due": "11月16日",
+              "priority": "高",
+              "member": "我",
+              "complexity": "2（约 2 小时）",
+              "attachments": 2,
+              "comments": 6,
+              "due_offset": 3
+            },
+            {
+              "title": "整理交付文件命名",
+              "tags": [
+                "交付"
+              ],
+              "due": "11月19日",
+              "priority": "中",
+              "member": "阿Ken",
+              "complexity": "1（约 1 小时）",
+              "attachments": 2,
+              "comments": 1,
+              "due_offset": 6
+            },
+            {
+              "title": "取快递",
+              "tags": [
+                "生活"
+              ],
+              "due": "今天",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 0
+            }
+          ]
+        },
+        {
+          "name": "已交付",
+          "cards": [
+            {
+              "title": "旧版物料归档",
+              "tags": [
+                "交付"
+              ],
+              "due": "已完成",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 1 小时）",
+              "attachments": 1,
+              "comments": 1
+            },
+            {
+              "title": "公众号头图交付",
+              "tags": [
+                "设计"
+              ],
+              "due": "已完成",
+              "priority": "中",
+              "member": "阿Ken",
+              "complexity": "2（约 2 小时）",
+              "attachments": 2,
+              "comments": 3
+            },
+            {
+              "title": "字体授权确认",
+              "tags": [
+                "合规"
+              ],
+              "due": "已完成",
+              "priority": "高",
+              "member": "我",
+              "complexity": "1（约 1 小时）",
+              "attachments": 1,
+              "comments": 2
+            },
+            {
+              "title": "报销上个月的打车费",
+              "tags": [
+                "生活"
+              ],
+              "due": "已完成",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 2,
+              "comments": 0
+            }
+          ]
+        }
+      ],
+      "detail": {
+        "card_title": "画 logo 第 2 稿",
+        "list_name": "设计中",
+        "description": "这一稿只解决「小尺寸看不清」，其他意见先不动；源文件传附件，样机等这版定了再做。",
+        "start": "11月12日 10:00",
+        "due": "11月13日 20:00",
+        "tags": [
+          "设计",
+          "紧急"
+        ],
+        "priority": "高",
+        "member": "阿Ken",
+        "complexity": "5（约 1 天）",
+        "attachments": 3,
+        "linked": "做一版名片样机",
+        "follow": true,
+        "checklist": [
+          {
+            "text": "缩到 24px 检查",
+            "done": true
+          },
+          {
+            "text": "去掉多余描边",
+            "done": true
+          },
+          {
+            "text": "出黑白版",
+            "done": false
+          },
+          {
+            "text": "传源文件附件",
+            "done": false
+          }
+        ],
+        "comments": [
+          {
+            "who": "客户",
+            "text": "第 1 稿在手机上有点糊，其他都好"
+          },
+          {
+            "who": "我",
+            "text": "这稿只改识别度，配色保持不变"
+          }
+        ],
+        "activity": [
+          "阿Ken 上传了 2 个附件",
+          "我 关注了这张卡片",
+          "阿Ken 关联了「做一版名片样机」"
+        ]
+      }
+    },
+    "personal": {
+      "name": "自由职业 / 个人效率",
+      "scene": "一个人管所有事，工作和生活混在一张板上（账号默认人设）",
+      "template_category": "个人效率",
+      "project": "我的一周",
+      "board": "本周待办",
+      "board_sub": "个人看板 · 3 人以内免费使用",
+      "views": [
+        "board",
+        "list"
+      ],
+      "automation": {
+        "when": "卡片移入「已完成」",
+        "actions": [
+          "加「已完成」标签",
+          "@ 我"
+        ]
+      },
+      "features_used": [
+        "structure",
+        "views.board",
+        "views.list",
+        "fields.dates",
+        "fields.priority",
+        "fields.tags",
+        "fields.complexity",
+        "fields.attachments",
+        "fields.description",
+        "fields.comments",
+        "fields.follow",
+        "cap.templates",
+        "cap.automation",
+        "cap.notify",
+        "cap.archive"
+      ],
+      "lists": [
+        {
+          "name": "今天要做",
+          "cards": [
+            {
+              "title": "翻出去年两份方案只抄标题",
+              "tags": [
+                "工作"
+              ],
+              "due": "今天 21:00",
+              "priority": "高",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 1,
+              "comments": 0,
+              "due_offset": 0,
+              "description": "「写方案」躺了两周，先把它拆成 3 张能立刻动手的小卡。",
+              "linked": "把开头那段先写出来",
+              "follow": true
+            },
+            {
+              "title": "买猫粮",
+              "tags": [
+                "生活",
+                "紧急"
+              ],
+              "due": "今天",
+              "priority": "中",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 0
+            },
+            {
+              "title": "报销上个月的打车费",
+              "tags": [
+                "生活"
+              ],
+              "due": "11月14日",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 30 分钟）",
+              "attachments": 2,
+              "comments": 0,
+              "due_offset": 1
+            },
+            {
+              "title": "取快递",
+              "tags": [
+                "生活"
+              ],
+              "due": "今天",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 0
+            }
+          ]
+        },
+        {
+          "name": "正在做",
+          "cards": [
+            {
+              "title": "把开头那段先写出来",
+              "tags": [
+                "工作",
+                "紧急"
+              ],
+              "due": "今天 22:00",
+              "priority": "高",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 1,
+              "due_offset": 0,
+              "description": "允许写得很烂，先有再好；写完就划到已完成。",
+              "linked": "翻出去年两份方案只抄标题",
+              "follow": true
+            },
+            {
+              "title": "改PPT第3版",
+              "tags": [
+                "工作"
+              ],
+              "due": "明天",
+              "priority": "中",
+              "member": "我",
+              "complexity": "2（约 2 小时）",
+              "attachments": 1,
+              "comments": 3,
+              "due_offset": 1
+            },
+            {
+              "title": "看《认知觉醒》第4章",
+              "tags": [
+                "学习"
+              ],
+              "due": "本周",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 1 小时）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 4
+            }
+          ]
+        },
+        {
+          "name": "等回复",
+          "cards": [
+            {
+              "title": "发给老李问一句方向对不对",
+              "tags": [
+                "等回复"
+              ],
+              "due": "11月15日",
+              "priority": "中",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 1,
+              "due_offset": 2
+            },
+            {
+              "title": "回群里那个接龙",
+              "tags": [
+                "等回复"
+              ],
+              "due": "今天",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 5 分钟）",
+              "attachments": 0,
+              "comments": 0,
+              "due_offset": 0
+            },
+            {
+              "title": "约客户喝茶",
+              "tags": [
+                "工作"
+              ],
+              "due": "11月18日",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 1 小时）",
+              "attachments": 0,
+              "comments": 1,
+              "due_offset": 5
+            }
+          ]
+        },
+        {
+          "name": "已完成",
+          "cards": [
+            {
+              "title": "整理会议纪要",
+              "tags": [
+                "工作"
+              ],
+              "due": "已完成",
+              "priority": "中",
+              "member": "我",
+              "complexity": "1（约 1 小时）",
+              "attachments": 1,
+              "comments": 1
+            },
+            {
+              "title": "给妈打电话",
+              "tags": [
+                "生活"
+              ],
+              "due": "已完成",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 0,
+              "comments": 0
+            },
+            {
+              "title": "交房租",
+              "tags": [
+                "生活"
+              ],
+              "due": "已完成",
+              "priority": "中",
+              "member": "我",
+              "complexity": "1（约 10 分钟）",
+              "attachments": 1,
+              "comments": 0
+            },
+            {
+              "title": "猫打疫苗",
+              "tags": [
+                "生活"
+              ],
+              "due": "已完成",
+              "priority": "低",
+              "member": "我",
+              "complexity": "1（约 30 分钟）",
+              "attachments": 1,
+              "comments": 0
+            }
+          ]
+        }
+      ],
+      "detail": {
+        "card_title": "把开头那段先写出来",
+        "list_name": "正在做",
+        "description": "允许写得很烂，先有再好。把「写方案」三个字拆成 3 张 10 分钟能起头的动词句，写完一张划走一张。",
+        "start": "11月13日 21:00",
+        "due": "11月13日 22:00",
+        "tags": [
+          "工作",
+          "紧急"
+        ],
+        "priority": "高",
+        "member": "我",
+        "complexity": "1（约 10 分钟）",
+        "attachments": 0,
+        "linked": "翻出去年两份方案只抄标题",
+        "follow": true,
+        "checklist": [
+          {
+            "text": "把大事改写成动词句",
+            "done": true
+          },
+          {
+            "text": "先写 10 分钟不管好坏",
+            "done": true
+          },
+          {
+            "text": "做完划到已完成",
+            "done": false
+          }
+        ],
+        "comments": [
+          {
+            "who": "我",
+            "text": "以前「写方案」三个字能躺两周"
+          },
+          {
+            "who": "老李",
+            "text": "方向没问题，先把开头那段发我看看"
+          }
+        ],
+        "activity": [
+          "我 关注了这张卡片",
+          "我 把卡片移到「正在做」",
+          "我 关联了「翻出去年两份方案只抄标题」"
+        ]
+      }
+    }
+  }
+}

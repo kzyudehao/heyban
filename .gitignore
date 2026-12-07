@@ -1,0 +1,26 @@
+# 系统文件
+.DS_Store
+Thumbs.db
+*.swp
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 平台登录态 / Cookie（严禁提交）
+config/social_auth/
+config/social-state.json
+config/social-state.json.*
+heyban/config/heyban.auth.json
+
+# WorkBuddy 本地运行记忆
+.workbuddy/
+
+# 视频渲染中间产物（保留最终 mp4 与封面）
+heyban/output/*/video/frames/
+heyban/output/*/video/*/05_audio/
+heyban/output/*/video/*/audio/
+heyban/output/*/video/*/timeline.json
+heyban/output/*/video/*/voice.mp3

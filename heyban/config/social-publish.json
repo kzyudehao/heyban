@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "note": "抖音/小红书/B站/知乎自动发布选择器与路径配置。平台改版后只需改这里，不用改脚本。每个 selector 是候选列表，脚本按顺序尝试第一个可用元素。",
+  "auth_dir": "config/social_auth",
+  "state_file": "config/social-state.json",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "login_timeout_sec": 240,
+  "platforms": {
+    "xhs": {
+      "name": "小红书",
+      "window": "15:00-16:00",
+      "home": "https://creator.xiaohongshu.com",
+      "login_url": "https://creator.xiaohongshu.com",
+      "login_markers": [
+        ".user-info",
+        ".avatar",
+        "[class*='userInfo']",
+        "[class*='user-info']",
+        "img[class*='avatar']"
+      ],
+      "logout_markers": [
+        ".login-container",
+        "[class*='login-box']",
+        "text=扫码登录",
+        "text=登录后使用"
+      ],
+      "publish_url": "https://creator.xiaohongshu.com/publish/publish?target=image",
+      "tab_image": ["text=上传图片", "text=上传图文", "text=图文", "[class*='imageTab']"],
+      "file_input": ["input.upload-input", "input[type='file'][accept*='image']", "input[type='file']"],
+      "title_input": [
+        "input[placeholder*='标题']",
+        "[contenteditable='true'][data-placeholder*='标题']",
+        ".title-input input",
+        "input[class*='title']"
+      ],
+      "content_input": [
+        "div.tiptap.ProseMirror[contenteditable='true']",
+        "[contenteditable='true'][data-placeholder*='正文']",
+        "[contenteditable='true'].ql-editor",
+        ".ql-editor[contenteditable='true']",
+        "textarea[placeholder*='正文']"
+      ],
+      "publish_button": [
+        "button:has-text('发布笔记')",
+        "button:has-text('发布')",
+        "[class*='publishBtn']"
+      ],
+      "success_markers": [
+        "text=发布成功",
+        "text=笔记发布成功"
+      ],
+      "title_max": 20
+    },
+    "douyin": {
+      "name": "抖音",
+      "window": "15:00",
+      "home": "https://creator.douyin.com",
+      "login_url": "https://creator.douyin.com",
+      "login_markers": [
+        "[class*='avatar']",
+        "[class*='user-info']",
+        "img[class*='avatar']",
+        "[class*='userName']"
+      ],
+      "logout_markers": [
+        "[class*='login']",
+        "text=扫码登录",
+        "text=登录抖音"
+      ],
+      "publish_url": "https://creator.douyin.com/creator-micro/content/upload",
+      "file_input": [
+        "input[type='file'][accept*='video']",
+        "input[type='file']"
+      ],
+      "upload_button": ["button:has-text('上传视频')", "text=上传视频"],
+      "title_input": [
+        "input[placeholder*='标题']",
+        "[contenteditable='true'][data-placeholder*='标题']",
+        "[contenteditable='true'].notranslate",
+        "input[class*='title']"
+      ],
+      "content_input": [
+        "[contenteditable='true'][data-placeholder*='作品']",
+        "[contenteditable='true'].notranslate",
+        "textarea[placeholder*='简介']"
+      ],
+      "cover_tab": ["text=选择封面", "text=设置封面", "[class*='cover']"],
+      "cover_file_input": ["input[type='file'][accept*='image']"],
+      "publish_button": [
+        "button:has-text('发布')",
+        "[class*='publish']button",
+        "button[class*='publish']"
+      ],
+      "success_markers": [
+        "text=发布成功",
+        "text=作品发布成功",
+        "[class*='success']"
+      ],
+      "title_max": 30
+    },
+    "bilibili": {
+      "name": "B站",
+      "window": "17:00-20:00",
+      "login_timeout_sec": 600,
+      "home": "https://member.bilibili.com/platform/home",
+      "login_url": "https://passport.bilibili.com/login",
+      "login_markers": [
+        "[class*='bili-avatar']",
+        "[class*='header-avatar']",
+        "[class*='user-avatar']",
+        "img[class*='avatar']"
+      ],
+      "logout_markers": [
+        "text=扫码登录",
+        "text=密码登录",
+        "[class*='login-wrapper']"
+      ],
+      "publish_url": "https://member.bilibili.com/platform/upload/video/frame",
+      "file_input": [
+        "input[accept*='.mp4']",
+        "input[type='file'][accept*='video']",
+        ".upload-btn input[type='file']",
+        "input[type='file']"
+      ],
+      "title_input": [
+        "input[placeholder*='标题']",
+        "input.bil-input[placeholder*='标题']",
+        ".title-input input",
+        "input[class*='title']"
+      ],
+      "content_input": [
+        ".ql-editor[contenteditable='true'][data-placeholder*='填写更全面']",
+        "[contenteditable='true'][data-placeholder*='填写更全面']",
+        "textarea[placeholder*='简介']",
+        ".desc-wrapper textarea"
+      ],
+      "tag_input": [
+        "input[placeholder*='按回车键Enter创建标签']",
+        "input[placeholder*='标签']",
+        ".tag-input input"
+      ],
+      "partition_triggers": [
+        ".select-controller",
+        "[class*='select-controller']",
+        "text=请选择分区"
+      ],
+      "declaration_input": ["input[placeholder*='创作声明']"],
+      "declaration_options": [
+        ".bcc-option:has-text('内容无需标注')",
+        "text=内容无需标注"
+      ],
+      "cover_tab": [
+        ".cover-empty-pill",
+        "text=添加封面",
+        "text=设置封面",
+        "text=上传封面"
+      ],
+      "cover_file_input": ["input[type='file'][accept*='image']"],
+      "publish_button": [
+        "button:has-text('立即投稿')",
+        "button:has-text('立即发布')",
+        "button:has-text('投稿')",
+        "button:has-text('发布')"
+      ],
+      "success_markers": [
+        "text=投稿成功",
+        "text=发布成功"
+      ],
+      "success_url_markers": [
+        "archive-process?bvid=",
+        "archive-process",
+        "published",
+        "publish/success"
+      ],
+      "title_max": 80
+    },
+    "zhihu": {
+      "name": "知乎",
+      "window": "16:00-18:00",
+      "login_timeout_sec": 600,
+      "home": "https://www.zhihu.com/creator",
+      "login_url": "https://www.zhihu.com/signin",
+      "login_markers": [
+        "[class*='AppHeader'] [class*='avatar']",
+        "[class*='UserAvatar']",
+        "img[class*='avatar']"
+      ],
+      "logout_markers": [
+        "text=扫码登录",
+        "text=登录知乎",
+        ".SignFlow"
+      ],
+      "publish_url": "https://zhuanlan.zhihu.com/write",
+      "title_input": [
+        "textarea[placeholder*='标题']",
+        "input[placeholder*='标题']",
+        ".WriteMeta-title input",
+        "[class*='title'] textarea"
+      ],
+      "content_input": [
+        "div.public-DraftEditor-content[contenteditable='true']",
+        ".public-DraftEditor-content",
+        "div.ProseMirror[contenteditable='true']",
+        "[contenteditable='true'].ql-editor"
+      ],
+      "topic_button": [
+        "button:has-text('添加话题')",
+        "text=添加话题",
+        "[class*='topic'] button"
+      ],
+      "topic_input": [
+        "input[placeholder*='搜索话题']",
+        "input[placeholder*='话题']",
+        "[class*='topic'] input"
+      ],
+      "publish_button": [
+        "button.Button--primary:has-text('发布')",
+        "button:has-text('发布文章')",
+        "button:has-text('发布')"
+      ],
+      "success_markers": [
+        "text=发布成功",
+        "text=文章发布成功",
+        "[class*='success']"
+      ],
+      "title_max": 100
+    }
+  }
+}

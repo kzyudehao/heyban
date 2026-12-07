@@ -1,0 +1,443 @@
+{
+ "douyin": {
+  "name": "douyin",
+  "duration": 41.75,
+  "voice": "05_audio/douyin_yy_0_voice.mp3",
+  "beats": [
+   {
+    "text": "群里@3个人，没人接。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p0_0000_trim_pad0p040.mp3",
+    "start": 0.0,
+    "end": 1.96
+   },
+   {
+    "text": "我摆成4列，",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p1_0001_trim_pad0p040.mp3",
+    "start": 1.96,
+    "end": 3.01
+   },
+   {
+    "text": "周三群里不问谁在做。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_m1_0002_trim_pad0p040.mp3",
+    "start": 3.01,
+    "end": 4.83
+   },
+   {
+    "text": "上周三下午我发视觉稿，",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p2_0003_trim_pad0p040.mp3",
+    "start": 4.83,
+    "end": 6.48
+   },
+   {
+    "text": "三个人都回「在看了」。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p0_0004_trim_pad0p040.mp3",
+    "start": 6.48,
+    "end": 7.91
+   },
+   {
+    "text": "第二天文件还是旧版。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_m2_0005_trim_pad0p040.mp3",
+    "start": 7.91,
+    "end": 9.47
+   },
+   {
+    "text": "我以为小陈在弄，",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p1_0006_trim_pad0p040.mp3",
+    "start": 9.47,
+    "end": 10.68
+   },
+   {
+    "text": "小陈以为阿May接了。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p0_0007_trim_pad0p040.mp3",
+    "start": 10.68,
+    "end": 12.3
+   },
+   {
+    "text": "不是懒，是没人认领。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p2_0008_trim_pad0p040.mp3",
+    "start": 12.3,
+    "end": 13.85
+   },
+   {
+    "text": "后来我把任务挪进 Heyban，",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_m1_0009_trim_pad0p040.mp3",
+    "start": 13.85,
+    "end": 15.87
+   },
+   {
+    "text": "摆成待认领、正在做，",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p0_0010_trim_pad0p040.mp3",
+    "start": 15.87,
+    "end": 17.48
+   },
+   {
+    "text": "等确认、已完成4列。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p1_0011_trim_pad0p040.mp3",
+    "start": 17.48,
+    "end": 19.13
+   },
+   {
+    "text": "每张卡只写3行：",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_m1_0012_trim_pad0p040.mp3",
+    "start": 19.13,
+    "end": 20.58
+   },
+   {
+    "text": "谁接、哪天交、到哪步。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p2_0013_trim_pad0p040.mp3",
+    "start": 20.58,
+    "end": 22.6
+   },
+   {
+    "text": "接的人在评论回「接」。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p0_0014_trim_pad0p040.mp3",
+    "start": 22.6,
+    "end": 24.19
+   },
+   {
+    "text": "周三只看等确认那列。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_m2_0015_trim_pad0p040.mp3",
+    "start": 24.19,
+    "end": 25.98
+   },
+   {
+    "text": "主视觉定稿写阿May周五。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p1_0016_trim_pad0p040.mp3",
+    "start": 25.98,
+    "end": 27.79
+   },
+   {
+    "text": "报销打车费和买猫粮也摊开。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p0_0017_trim_pad0p040.mp3",
+    "start": 27.79,
+    "end": 30.13
+   },
+   {
+    "text": "以前翻聊天记录拼进度，",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p2_0018_trim_pad0p040.mp3",
+    "start": 30.13,
+    "end": 31.87
+   },
+   {
+    "text": "现在一眼看清谁卡住。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_m1_0019_trim_pad0p040.mp3",
+    "start": 31.87,
+    "end": 33.77
+   },
+   {
+    "text": "一张纸画4栏也能做。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p0_0020_trim_pad0p040.mp3",
+    "start": 33.77,
+    "end": 35.49
+   },
+   {
+    "text": "白板便利贴一样成立。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p1_0021_trim_pad0p040.mp3",
+    "start": 35.49,
+    "end": 37.07
+   },
+   {
+    "text": "活多人少先谈资源。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_m1_0022_trim_pad0p040.mp3",
+    "start": 37.07,
+    "end": 38.54
+   },
+   {
+    "text": "你组里那件「在看了」，",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p2_0023_trim_pad0p040.mp3",
+    "start": 38.54,
+    "end": 39.85
+   },
+   {
+    "text": "最后谁接了？评论区说说。",
+    "kind": "line",
+    "audio": "05_audio/douyin_yy_p0_0024_trim_pad0p040.mp3",
+    "start": 39.85,
+    "end": 41.75
+   }
+  ]
+ },
+ "bilibili": {
+  "name": "bilibili",
+  "duration": 195.54,
+  "voice": "05_audio/bilibili_yy_m4_voice.mp3",
+  "beats": [
+   {
+    "text": "【开头 0:00-0:30】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0000_1p100.mp3",
+    "start": 0.0,
+    "end": 1.1
+   },
+   {
+    "text": "先说结论：群里@三个人，活还是没人接；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m3_0001_pad0p180.mp3",
+    "start": 1.1,
+    "end": 5.55
+   },
+   {
+    "text": "我把任务摆成4列、每张卡只写1个负责人和1个交期，周三群里就没再问「谁在做」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m5_0002_pad0p180.mp3",
+    "start": 5.55,
+    "end": 14.03
+   },
+   {
+    "text": "上周三下午我在内容小队群里发「新版首页视觉谁改一下」，阿May回「在看了」，小陈回「在看了」，还有一个人直接划走。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m2_0003_pad0p180.mp3",
+    "start": 14.03,
+    "end": 23.79
+   },
+   {
+    "text": "第二天打开共享盘，文件还是旧版。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0004_pad0p180.mp3",
+    "start": 23.79,
+    "end": 27.59
+   },
+   {
+    "text": "我私聊一圈，阿May说「我以为小陈在弄」，小陈说「我以为阿May接了」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m6_0005_pad0p180.mp3",
+    "start": 27.59,
+    "end": 33.89
+   },
+   {
+    "text": "那种感觉很熟：三个人都在，进度却像掉进了黑洞。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m3_0006_pad0p180.mp3",
+    "start": 33.89,
+    "end": 38.89
+   },
+   {
+    "text": "（画面：群聊窗口停在「在看了」那两条）",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0007_pad0p180.mp3",
+    "start": 38.89,
+    "end": 42.77
+   },
+   {
+    "text": "【正片 Part 1】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0008_1p100.mp3",
+    "start": 42.77,
+    "end": 43.87
+   },
+   {
+    "text": "看起来是态度问题，其实是责任没有落点。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m5_0009_pad0p180.mp3",
+    "start": 43.87,
+    "end": 48.13
+   },
+   {
+    "text": "群消息的特点是「所有人都看到了」，但看到不等于接了。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0010_pad0p180.mp3",
+    "start": 48.13,
+    "end": 53.18
+   },
+   {
+    "text": "我问了三个人，三个人都觉得自己只是被提醒；没有一个人认为自己在认领。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m3_0011_pad0p180.mp3",
+    "start": 53.18,
+    "end": 60.44
+   },
+   {
+    "text": "例会也是一样，各说各的，说完各干各的，第二天还得私聊重问。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m5_0012_pad0p180.mp3",
+    "start": 60.44,
+    "end": 66.62
+   },
+   {
+    "text": "我以前的解法是再@一次，或者加一句「谁方便谁弄」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m2_0013_pad0p180.mp3",
+    "start": 66.62,
+    "end": 71.86
+   },
+   {
+    "text": "这句话看着客气，实际把决定权又扔回空气里——谁都方便，等于谁都不用负责。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0014_pad0p180.mp3",
+    "start": 71.86,
+    "end": 79.55
+   },
+   {
+    "text": "【正片 Part 2】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0015_1p100.mp3",
+    "start": 79.55,
+    "end": 80.65
+   },
+   {
+    "text": "我的做法分三步，第一步是把散在群里的活全挪进 Heyban。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m3_0016_pad0p180.mp3",
+    "start": 80.65,
+    "end": 86.16
+   },
+   {
+    "text": "（画面：群聊里的任务一条条收拢）",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0017_pad0p180.mp3",
+    "start": 86.16,
+    "end": 89.6
+   },
+   {
+    "text": "摆成4列：待认领 / 正在做 / 等确认 / 已完成。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m2_0018_pad0p180.mp3",
+    "start": 89.6,
+    "end": 94.05
+   },
+   {
+    "text": "（画面：当天真实看板截图，4列摆开）",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m5_0019_pad0p180.mp3",
+    "start": 94.05,
+    "end": 98.36
+   },
+   {
+    "text": "第二步是每张卡只补三行：谁接、哪天交、到哪步。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0020_pad0p180.mp3",
+    "start": 98.36,
+    "end": 104.28
+   },
+   {
+    "text": "接的人在评论里回一个「接」字。主视觉定稿写「阿May，周五」；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m3_0021_pad0p180.mp3",
+    "start": 104.28,
+    "end": 110.48
+   },
+   {
+    "text": "落地页文案写「小陈，周四」；短视频剪一版写「我，下周一」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m5_0022_pad0p180.mp3",
+    "start": 110.48,
+    "end": 116.54
+   },
+   {
+    "text": "报销上月打车费、买猫粮、给妈打电话也摆进去，工作和生活混着放，才不会只盯着工作那一栏自我感动。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m2_0023_pad0p180.mp3",
+    "start": 116.54,
+    "end": 126.06
+   },
+   {
+    "text": "第三步是给认领留个回执：周三下午我只扫「等确认」那列，没回执的当场问。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0024_pad0p180.mp3",
+    "start": 126.06,
+    "end": 133.32
+   },
+   {
+    "text": "这一步不再翻聊天记录，进度直接写在卡上。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m6_0025_pad0p180.mp3",
+    "start": 133.32,
+    "end": 137.82
+   },
+   {
+    "text": "【正片 Part 3】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0026_1p100.mp3",
+    "start": 137.82,
+    "end": 138.92
+   },
+   {
+    "text": "真正起作用的不是多了个工具，是「一件事一个负责人、一个交期、一个回执」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0027_pad0p180.mp3",
+    "start": 138.92,
+    "end": 146.11
+   },
+   {
+    "text": "少了任何一样，看板都只是漂亮一点的聊天记录。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m2_0028_pad0p180.mp3",
+    "start": 146.11,
+    "end": 150.85
+   },
+   {
+    "text": "两周下来，群里没人问「谁在做」，例会也不用各说各的——不是大家突然变自律，是进度终于看得见了。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m5_0029_pad0p180.mp3",
+    "start": 150.85,
+    "end": 160.17
+   },
+   {
+    "text": "边界也说清楚：换成白板画4栏、便利贴写三行，或者共享文档列「谁做 / 哪天交 / 到哪步」，一样能跑。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0030_pad0p180.mp3",
+    "start": 160.17,
+    "end": 169.52
+   },
+   {
+    "text": "它解决的是同步靠吼，解决不了活多人少先谈资源；人也得真肯接。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m3_0031_pad0p180.mp3",
+    "start": 169.52,
+    "end": 176.47
+   },
+   {
+    "text": "【结尾】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0032_1p100.mp3",
+    "start": 176.47,
+    "end": 177.57
+   },
+   {
+    "text": "一句话收住：群里@三个人，不如一张卡上写一个名字。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m2_0033_pad0p180.mp3",
+    "start": 177.57,
+    "end": 182.84
+   },
+   {
+    "text": "如果这期帮你少翻一次聊天记录，三连就是最好的催更。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m4_0034_pad0p180.mp3",
+    "start": 182.84,
+    "end": 188.23
+   },
+   {
+    "text": "你们组里那件「在看了」，最后谁接了？评论区点菜，下期想看我拆哪张卡。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_yy_m6_0035_pad0p180.mp3",
+    "start": 188.23,
+    "end": 195.54
+   }
+  ]
+ }
+}

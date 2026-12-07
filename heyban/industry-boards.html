@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heyban · 行业示例看板库</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F4F6FA;color:#1C2431;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 26px 70px}
+header{background:#fff;border:1px solid #E9EDF4;border-radius:16px;padding:24px 26px;box-shadow:0 10px 30px rgba(28,36,49,.06)}
+h1{font-size:23px;font-weight:850;letter-spacing:-.3px}
+.lead{font-size:13px;color:#59647A;line-height:1.9;margin-top:10px}
+.lead b{color:#FF2442}
+.note{margin-top:14px;font-size:12px;color:#8A6100;background:#FFF8E6;border:1px solid #FFE6A8;border-radius:9px;padding:10px 13px;line-height:1.8}
+.navs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.nav{font-size:12px;font-weight:700;background:#F7F9FC;border:1px solid #E9EDF4;border-radius:999px;padding:8px 13px;color:#59647A}
+.nav:hover{border-color:#FF2442;color:#FF2442;background:#FFF1F3}
+.ind{background:#fff;border:1px solid #E9EDF4;border-radius:16px;padding:24px 26px;margin-top:22px;box-shadow:0 10px 30px rgba(28,36,49,.06);scroll-margin-top:20px}
+.ind-h{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.ind-h h2{font-size:19px;font-weight:850}
+.ind-h p{font-size:12.5px;color:#9AA4B4;margin-top:7px;line-height:1.7}
+.ind-meta{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.ind-meta span{font-size:11.5px;font-weight:700;background:#F7F9FC;border:1px solid #E9EDF4;border-radius:999px;padding:7px 12px;color:#59647A;white-space:nowrap}
+.ind-meta .tag-real{background:#E9F9EE;border-color:#BCE8CC;color:#187A43;font-weight:800}
+.ind-meta .tag-demo{background:#FFF8E6;border-color:#FFE6A8;color:#8A6100}
+.ind-meta .live{font-size:11.5px;font-weight:750;background:#FFF1F3;border:1px solid #FFD3DA;color:#E5344F;border-radius:999px;padding:7px 12px;text-decoration:none;white-space:nowrap}
+.ind-meta .live:hover{background:#FFE1E5}
+.auto{margin-top:16px;font-size:12.5px;line-height:1.8;color:#59647A;background:#F5F9FF;border:1px solid #DCE8FF;border-radius:10px;padding:11px 14px}
+.auto b{color:#2F6BFF}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:11.5px;font-weight:700;background:#FFF1F3;border:1px solid #FFD3DA;color:#E5344F;border-radius:7px;padding:6px 10px}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+figure{border:1px solid #E9EDF4;border-radius:12px;overflow:hidden;background:#F7F9FC}
+figure img{width:100%;display:block}
+figcaption{font-size:11.5px;color:#9AA4B4;padding:9px 13px;border-top:1px solid #E9EDF4;background:#fff}
+details{margin-top:16px;border:1px solid #E9EDF4;border-radius:11px;background:#FBFCFD}
+summary{padding:12px 15px;font-size:12.5px;font-weight:750;cursor:pointer;color:#59647A}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 15px 16px}
+.col b{font-size:12.5px;display:block;margin-bottom:4px}
+.col span{font-size:11px;color:#9AA4B4}
+.ct{font-size:12px;color:#59647A;padding:6px 0;border-bottom:1px dashed #E9EDF4;line-height:1.5}
+footer{text-align:center;font-size:11.5px;color:#9AA4B4;margin-top:28px;line-height:1.9}
+@media(max-width:900px){.imgs{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.ind-meta{margin-left:0}}
+</style></head><body><div class="wrap">
+<header>
+  <h1>Heyban · 行业示例看板库</h1>
+  <p class="lead">按 <b>brand.md 第 1 节</b>里确实存在的功能配置示例数据：项目 → 看板 → 列表 → 卡片四层，
+  看板 / 甘特图 / 日历 / 列表四种视图，卡片字段（成员、开始与截止、优先级、标签、复杂度、附件、描述、评论、关注、关联卡片），
+  模板库分类、自动化（一键移卡 + 加标签 / 截止日 / 成员）、归档与恢复、站内与微信提醒、任务动态留痕。
+  每套 4 列 14-15 张卡，行业真实事项里混着团队日常与生活琐事，不用「任务 1」占位、不摆空板。</p>
+  <div class="note">已有 <b>1 / 7</b> 个行业在 heyban.cn 建好了真实示例看板，
+  这些行业展示<b>生产环境真实页面截图</b>（由 <code>capture_real.py --industry &lt;id&gt;</code> 登录后创建项目 / 看板 / 卡片并截取，
+  可点各行业的「打开线上看板」核对）；其余行业仍是<b>示例数据预览（非产品截图）</b>，
+  由本机浏览器按配置渲染，未登录 heyban.cn。配置源：<code>config/industry-boards.json</code>。</div>
+  <div class="navs"><a class="nav" href="#product">互联网 / 产品研发</a><a class="nav" href="#marketing">市场营销 / 内容运营</a><a class="nav" href="#ecommerce">电商 / 零售运营</a><a class="nav" href="#hr">行政人事 / 招聘</a><a class="nav" href="#education">教育培训 / 课程教研</a><a class="nav" href="#creative">设计 / 创意工作室</a><a class="nav" href="#personal">自由职业 / 个人效率</a></div>
+</header>
+
+<section class="ind" id="product">
+  <div class="ind-h"><div><h2>互联网 / 产品研发</h2><p>3-8 人的产品小队，一个版本迭代从需求池走到上线</p></div>
+    <div class="ind-meta"><span class="tag-demo">本机预览</span><span>模板库 · 团队协作</span>
+      <span>视图 · 看板、甘特图</span><span>4 列 / 15 张卡</span><a class="live" href="https://heyban.cn/boards/1907320245501035756" target="_blank" rel="noreferrer">打开线上看板 ↗</a></div></div>
+  <div class="auto"><b>自动化示例</b>　卡片卡片移入「待验收」 → 加「待验收」标签；设 3 天后截止日；@ 测试同学</div>
+  <div class="chips"><span class="chip">项目 → 看板 → 列表 → 卡片</span><span class="chip">看板视图</span><span class="chip">甘特图（时间线 / 逾期）</span><span class="chip">负责人 / 成员</span><span class="chip">开始与截止时间</span><span class="chip">优先级（高 / 中 / 低）</span><span class="chip">标签</span><span class="chip">复杂度（工时）</span><span class="chip">附件</span><span class="chip">描述</span><span class="chip">评论与动态</span><span class="chip">关注</span><span class="chip">关联卡片</span><span class="chip">模板库（按分类一键使用）</span><span class="chip">自动化（一键移卡 + 加标签 / 截止日 / 成员）</span><span class="chip">归档与恢复</span><span class="chip">站内与微信提醒</span><span class="chip">任务动态留痕</span></div>
+  <div class="imgs">
+    <figure><img src="output/examples/product/board.png" alt="互联网 / 产品研发 看板"><figcaption>看板视图 · 示例数据预览（非产品截图）</figcaption></figure>
+    <figure><img src="output/examples/product/detail.png" alt="互联网 / 产品研发 卡片详情"><figcaption>卡片详情 · 示例数据预览（非产品截图）</figcaption></figure>
+  </div>
+  <details><summary>展开这一套的列表与卡片数据</summary><div class="cols"><div class="col"><b>需求池</b><span>4 张</span><div class="ct">梳理登录失败反馈</div><div class="ct">补一份接口变更说明</div><div class="ct">评估消息推送方案</div><div class="ct">团建订周三的桌</div></div><div class="col"><b>开发中</b><span>4 张</span><div class="ct">修订单列表加载慢</div><div class="ct">新版设置页联调</div><div class="ct">加一个导出按钮</div><div class="ct">给同事带杯咖啡</div></div><div class="col"><b>待验收</b><span>3 张</span><div class="ct">支付回调重试逻辑</div><div class="ct">埋点补齐 3 个页面</div><div class="ct">预约体检</div></div><div class="col"><b>已上线</b><span>4 张</span><div class="ct">灰度开关配置</div><div class="ct">修复头像上传失败</div><div class="ct">更新帮助中心文案</div><div class="ct">给妈打电话</div></div></div></details>
+</section>
+<section class="ind" id="marketing">
+  <div class="ind-h"><div><h2>市场营销 / 内容运营</h2><p>内容小队按排期产出图文与视频，卡在审稿和发布日上</p></div>
+    <div class="ind-meta"><span class="tag-demo">本机预览</span><span>模板库 · 市场营销</span>
+      <span>视图 · 看板、日历</span><span>4 列 / 15 张卡</span><a class="live" href="https://heyban.cn/boards/1907320821488026872" target="_blank" rel="noreferrer">打开线上看板 ↗</a></div></div>
+  <div class="auto"><b>自动化示例</b>　卡片卡片移入「待发布」 → 设发布前一天为截止日；加「待审」标签；@ 主编</div>
+  <div class="chips"><span class="chip">项目 → 看板 → 列表 → 卡片</span><span class="chip">看板视图</span><span class="chip">日历视图</span><span class="chip">负责人 / 成员</span><span class="chip">开始与截止时间</span><span class="chip">优先级（高 / 中 / 低）</span><span class="chip">标签</span><span class="chip">附件</span><span class="chip">描述</span><span class="chip">评论与动态</span><span class="chip">关注</span><span class="chip">关联卡片</span><span class="chip">模板库（按分类一键使用）</span><span class="chip">自动化（一键移卡 + 加标签 / 截止日 / 成员）</span><span class="chip">站内与微信提醒</span><span class="chip">任务动态留痕</span></div>
+  <div class="imgs">
+    <figure><img src="output/examples/marketing/board.png" alt="市场营销 / 内容运营 看板"><figcaption>看板视图 · 示例数据预览（非产品截图）</figcaption></figure>
+    <figure><img src="output/examples/marketing/detail.png" alt="市场营销 / 内容运营 卡片详情"><figcaption>卡片详情 · 示例数据预览（非产品截图）</figcaption></figure>
+  </div>
+  <details><summary>展开这一套的列表与卡片数据</summary><div class="cols"><div class="col"><b>选题池</b><span>4 张</span><div class="ct">写小红书 3 条种草笔记</div><div class="ct">整理达人投放名单</div><div class="ct">拍 15 秒开箱视频</div><div class="ct">约摄影棚档期</div></div><div class="col"><b>制作中</b><span>4 张</span><div class="ct">双十一主视觉定稿</div><div class="ct">核对优惠券文案</div><div class="ct">剪一条 30 秒预告</div><div class="ct">给团队订下午茶</div></div><div class="col"><b>待发布</b><span>3 张</span><div class="ct">公众号预热长图</div><div class="ct">3 条笔记配图终稿</div><div class="ct">预约牙医</div></div><div class="col"><b>已发布</b><span>4 张</span><div class="ct">预热短视频第 1 条</div><div class="ct">复盘上月投放数据</div><div class="ct">落地页文案更新</div><div class="ct">买猫粮</div></div></div></details>
+</section>
+<section class="ind" id="ecommerce">
+  <div class="ind-h"><div><h2>电商 / 零售运营</h2><p>店铺上新从选品到上架，卡在库存、素材与活动时间点</p></div>
+    <div class="ind-meta"><span class="tag-demo">本机预览</span><span>模板库 · 团队协作</span>
+      <span>视图 · 看板、列表</span><span>4 列 / 15 张卡</span></div></div>
+  <div class="auto"><b>自动化示例</b>　卡片卡片移入「已上架」 → 加「上架」标签；@ 客服同学；归档原素材卡片</div>
+  <div class="chips"><span class="chip">项目 → 看板 → 列表 → 卡片</span><span class="chip">看板视图</span><span class="chip">列表视图</span><span class="chip">负责人 / 成员</span><span class="chip">开始与截止时间</span><span class="chip">优先级（高 / 中 / 低）</span><span class="chip">标签</span><span class="chip">复杂度（工时）</span><span class="chip">附件</span><span class="chip">描述</span><span class="chip">评论与动态</span><span class="chip">关联卡片</span><span class="chip">模板库（按分类一键使用）</span><span class="chip">自动化（一键移卡 + 加标签 / 截止日 / 成员）</span><span class="chip">归档与恢复</span><span class="chip">任务动态留痕</span></div>
+  <div class="imgs">
+    <figure><img src="output/examples/ecommerce/board.png" alt="电商 / 零售运营 看板"><figcaption>看板视图 · 示例数据预览（非产品截图）</figcaption></figure>
+    <figure><img src="output/examples/ecommerce/detail.png" alt="电商 / 零售运营 卡片详情"><figcaption>卡片详情 · 示例数据预览（非产品截图）</figcaption></figure>
+  </div>
+  <details><summary>展开这一套的列表与卡片数据</summary><div class="cols"><div class="col"><b>待选品</b><span>4 张</span><div class="ct">对比 3 家供应商报价</div><div class="ct">核对 SKU 库存</div><div class="ct">看竞品新品评论区</div><div class="ct">帮同事代收快递</div></div><div class="col"><b>备货中</b><span>4 张</span><div class="ct">拍主图 5 张</div><div class="ct">写详情页卖点</div><div class="ct">设置优惠券门槛</div><div class="ct">检查物流时效</div></div><div class="col"><b>待上架</b><span>3 张</span><div class="ct">核对活动价与库存</div><div class="ct">详情页最后一遍校对</div><div class="ct">买猫粮</div></div><div class="col"><b>已上架</b><span>4 张</span><div class="ct">秋季新品第一批</div><div class="ct">客服话术同步</div><div class="ct">旧款下架归档</div><div class="ct">给妈打电话</div></div></div></details>
+</section>
+<section class="ind" id="hr">
+  <div class="ind-h"><div><h2>行政人事 / 招聘</h2><p>招聘与入职流程，材料多、时间散，最怕漏一步</p></div>
+    <div class="ind-meta"><span class="tag-demo">本机预览</span><span>模板库 · 行政人事</span>
+      <span>视图 · 看板、列表、日历</span><span>4 列 / 15 张卡</span></div></div>
+  <div class="auto"><b>自动化示例</b>　卡片卡片移入「待入职」 → 加「待办」标签；设入职前一天为截止日；@ 行政</div>
+  <div class="chips"><span class="chip">项目 → 看板 → 列表 → 卡片</span><span class="chip">看板视图</span><span class="chip">列表视图</span><span class="chip">日历视图</span><span class="chip">负责人 / 成员</span><span class="chip">开始与截止时间</span><span class="chip">优先级（高 / 中 / 低）</span><span class="chip">标签</span><span class="chip">附件</span><span class="chip">描述</span><span class="chip">评论与动态</span><span class="chip">关注</span><span class="chip">模板库（按分类一键使用）</span><span class="chip">自动化（一键移卡 + 加标签 / 截止日 / 成员）</span><span class="chip">站内与微信提醒</span><span class="chip">归档与恢复</span></div>
+  <div class="imgs">
+    <figure><img src="output/examples/hr/board.png" alt="行政人事 / 招聘 看板"><figcaption>看板视图 · 示例数据预览（非产品截图）</figcaption></figure>
+    <figure><img src="output/examples/hr/detail.png" alt="行政人事 / 招聘 卡片详情"><figcaption>卡片详情 · 示例数据预览（非产品截图）</figcaption></figure>
+  </div>
+  <details><summary>展开这一套的列表与卡片数据</summary><div class="cols"><div class="col"><b>待筛选</b><span>4 张</span><div class="ct">筛 20 份产品岗简历</div><div class="ct">更新岗位 JD</div><div class="ct">核对薪资带宽</div><div class="ct">订下周会议室</div></div><div class="col"><b>面试安排</b><span>4 张</span><div class="ct">约 3 场终面时间</div><div class="ct">整理面试评价表</div><div class="ct">发面试提醒</div><div class="ct">给团队订下午茶</div></div><div class="col"><b>待入职</b><span>3 张</span><div class="ct">发 offer 前核对薪资</div><div class="ct">准备入职资料袋</div><div class="ct">预约体检</div></div><div class="col"><b>已入职</b><span>4 张</span><div class="ct">更新工位表</div><div class="ct">门禁卡与账号开通</div><div class="ct">新人第一天引导</div><div class="ct">交房租</div></div></div></details>
+</section>
+<section class="ind" id="education">
+  <div class="ind-h"><div><h2>教育培训 / 课程教研</h2><p>一个单元从备课到试讲定稿，课件、题目、录播互相卡着</p></div>
+    <div class="ind-meta"><span class="tag-demo">本机预览</span><span>模板库 · 团队协作</span>
+      <span>视图 · 看板、日历</span><span>4 列 / 15 张卡</span></div></div>
+  <div class="auto"><b>自动化示例</b>　卡片卡片移入「待试讲」 → 加「待反馈」标签；设试讲前一天为截止日；@ 教研组长</div>
+  <div class="chips"><span class="chip">项目 → 看板 → 列表 → 卡片</span><span class="chip">看板视图</span><span class="chip">日历视图</span><span class="chip">负责人 / 成员</span><span class="chip">开始与截止时间</span><span class="chip">优先级（高 / 中 / 低）</span><span class="chip">标签</span><span class="chip">复杂度（工时）</span><span class="chip">附件</span><span class="chip">描述</span><span class="chip">评论与动态</span><span class="chip">关联卡片</span><span class="chip">关注</span><span class="chip">模板库（按分类一键使用）</span><span class="chip">自动化（一键移卡 + 加标签 / 截止日 / 成员）</span><span class="chip">站内与微信提醒</span><span class="chip">任务动态留痕</span></div>
+  <div class="imgs">
+    <figure><img src="output/examples/education/board.png" alt="教育培训 / 课程教研 看板"><figcaption>看板视图 · 示例数据预览（非产品截图）</figcaption></figure>
+    <figure><img src="output/examples/education/detail.png" alt="教育培训 / 课程教研 卡片详情"><figcaption>卡片详情 · 示例数据预览（非产品截图）</figcaption></figure>
+  </div>
+  <details><summary>展开这一套的列表与卡片数据</summary><div class="cols"><div class="col"><b>待备课</b><span>4 张</span><div class="ct">整理第 6 单元知识点</div><div class="ct">核对课件引用出处</div><div class="ct">收集学生常见错因</div><div class="ct">团建订餐</div></div><div class="col"><b>备课中</b><span>4 张</span><div class="ct">录 8 分钟导入视频</div><div class="ct">出 12 道随堂练习</div><div class="ct">做一页知识点地图</div><div class="ct">看《认知觉醒》第4章</div></div><div class="col"><b>待试讲</b><span>3 张</span><div class="ct">试讲反馈汇总</div><div class="ct">课件第 3 版校对</div><div class="ct">给学员发上课提醒</div></div><div class="col"><b>已定稿</b><span>4 张</span><div class="ct">第 5 单元课件归档</div><div class="ct">期中试卷校对</div><div class="ct">补录第 4 单元答疑</div><div class="ct">猫打疫苗</div></div></div></details>
+</section>
+<section class="ind" id="creative">
+  <div class="ind-h"><div><h2>设计 / 创意工作室</h2><p>对外交付的视觉项目，改稿意见散在群聊里、文件版本容易乱</p></div>
+    <div class="ind-meta"><span class="tag-demo">本机预览</span><span>模板库 · 团队协作</span>
+      <span>视图 · 看板、日历</span><span>4 列 / 15 张卡</span></div></div>
+  <div class="auto"><b>自动化示例</b>　卡片卡片移入「客户确认」 → 加「待反馈」标签；设 2 天后截止日；@ 项目对接人</div>
+  <div class="chips"><span class="chip">项目 → 看板 → 列表 → 卡片</span><span class="chip">看板视图</span><span class="chip">日历视图</span><span class="chip">负责人 / 成员</span><span class="chip">开始与截止时间</span><span class="chip">优先级（高 / 中 / 低）</span><span class="chip">标签</span><span class="chip">附件</span><span class="chip">描述</span><span class="chip">评论与动态</span><span class="chip">关注</span><span class="chip">关联卡片</span><span class="chip">模板库（按分类一键使用）</span><span class="chip">自动化（一键移卡 + 加标签 / 截止日 / 成员）</span><span class="chip">归档与恢复</span><span class="chip">任务动态留痕</span></div>
+  <div class="imgs">
+    <figure><img src="output/examples/creative/board.png" alt="设计 / 创意工作室 看板"><figcaption>看板视图 · 示例数据预览（非产品截图）</figcaption></figure>
+    <figure><img src="output/examples/creative/detail.png" alt="设计 / 创意工作室 卡片详情"><figcaption>卡片详情 · 示例数据预览（非产品截图）</figcaption></figure>
+  </div>
+  <details><summary>展开这一套的列表与卡片数据</summary><div class="cols"><div class="col"><b>需求收集</b><span>4 张</span><div class="ct">收集 3 版竞品视觉</div><div class="ct">整理客户口头意见</div><div class="ct">确认交付文件清单</div><div class="ct">下午茶轮到我买</div></div><div class="col"><b>设计中</b><span>4 张</span><div class="ct">画 logo 第 2 稿</div><div class="ct">定主色与字号</div><div class="ct">做一版名片样机</div><div class="ct">改PPT第3版</div></div><div class="col"><b>客户确认</b><span>3 张</span><div class="ct">回客户第 2 轮意见</div><div class="ct">整理交付文件命名</div><div class="ct">取快递</div></div><div class="col"><b>已交付</b><span>4 张</span><div class="ct">旧版物料归档</div><div class="ct">公众号头图交付</div><div class="ct">字体授权确认</div><div class="ct">报销上个月的打车费</div></div></div></details>
+</section>
+<section class="ind" id="personal">
+  <div class="ind-h"><div><h2>自由职业 / 个人效率</h2><p>一个人管所有事，工作和生活混在一张板上（账号默认人设）</p></div>
+    <div class="ind-meta"><span class="tag-real">已建真实看板</span><span>模板库 · 个人效率</span>
+      <span>视图 · 看板、列表</span><span>4 列 / 14 张卡</span><a class="live" href="https://heyban.cn/boards/1907308094854005893" target="_blank" rel="noreferrer">打开线上看板 ↗</a></div></div>
+  <div class="auto"><b>自动化示例</b>　卡片卡片移入「已完成」 → 加「已完成」标签；@ 我</div>
+  <div class="chips"><span class="chip">项目 → 看板 → 列表 → 卡片</span><span class="chip">看板视图</span><span class="chip">列表视图</span><span class="chip">开始与截止时间</span><span class="chip">优先级（高 / 中 / 低）</span><span class="chip">标签</span><span class="chip">复杂度（工时）</span><span class="chip">附件</span><span class="chip">描述</span><span class="chip">评论与动态</span><span class="chip">关注</span><span class="chip">模板库（按分类一键使用）</span><span class="chip">自动化（一键移卡 + 加标签 / 截止日 / 成员）</span><span class="chip">站内与微信提醒</span><span class="chip">归档与恢复</span></div>
+  <div class="imgs">
+    <figure><img src="assets/real/personal/board.png" alt="自由职业 / 个人效率 看板"><figcaption>看板视图 · heyban.cn 真实页面截图</figcaption></figure>
+    <figure><img src="assets/real/personal/detail.png" alt="自由职业 / 个人效率 卡片详情"><figcaption>卡片详情 · heyban.cn 真实页面截图</figcaption></figure>
+  </div>
+  <details><summary>展开这一套的列表与卡片数据</summary><div class="cols"><div class="col"><b>今天要做</b><span>4 张</span><div class="ct">翻出去年两份方案只抄标题</div><div class="ct">买猫粮</div><div class="ct">报销上个月的打车费</div><div class="ct">取快递</div></div><div class="col"><b>正在做</b><span>3 张</span><div class="ct">把开头那段先写出来</div><div class="ct">改PPT第3版</div><div class="ct">看《认知觉醒》第4章</div></div><div class="col"><b>等回复</b><span>3 张</span><div class="ct">发给老李问一句方向对不对</div><div class="ct">回群里那个接龙</div><div class="ct">约客户喝茶</div></div><div class="col"><b>已完成</b><span>4 张</span><div class="ct">整理会议纪要</div><div class="ct">给妈打电话</div><div class="ct">交房租</div><div class="ct">猫打疫苗</div></div></div></details>
+</section>
+<footer>预览图与数据由 <code>scripts/industry_boards.py</code> 生成 · 配置改动后重跑 <code>--render</code> 即可刷新<br>
+示例看板用于内容配图与演示，发布与评论回复由你完成。</footer>
+</div></body></html>

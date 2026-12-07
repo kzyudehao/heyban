@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Heyban · 每日内容工作台</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#FF2442; --red-soft:#FFF1F3; --ink:#1C2431; --ink2:#59647A; --ink3:#9AA4B4;
+  --line:#E9EDF4; --soft:#F7F9FC; --card:#fff; --blue:#2F6BFF;
+  --shadow:0 10px 30px rgba(28,36,49,.06);
+}
+html,body{height:100%}
+body{background:#F4F6FA;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;font-size:14px}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;
+  gap:16px;padding:0 26px;position:sticky;top:0;z-index:20}
+.mark{width:36px;height:36px;border-radius:11px;background:var(--red);color:#fff;display:grid;
+  place-items:center;font-weight:900;font-size:18px;flex:none}
+.t1{font-size:16px;font-weight:800;letter-spacing:.3px}
+.t2{font-size:11.5px;color:var(--ink3);margin-top:3px}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:650;color:var(--ink2);
+  background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:#31C48D}
+.ghost{font-size:12.5px;font-weight:700;color:var(--ink2);border:1px solid var(--line);
+  border-radius:9px;padding:9px 14px;transition:all .2s}
+.ghost:hover{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.layout{display:flex;gap:20px;padding:20px 26px 40px;align-items:flex-start;max-width:1600px;margin:0 auto}
+.side{width:248px;flex:none;position:sticky;top:88px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.card-h h2{font-size:14.5px;font-weight:800;letter-spacing:.2px}
+.card-h .sub{font-size:11.5px;color:var(--ink3)}
+.card-h .r{margin-left:auto}
+.card-b{padding:20px}
+.side .card-b{padding:14px}
+.sec-title{font-size:11px;font-weight:800;color:var(--ink3);letter-spacing:1.4px;margin:4px 6px 12px}
+.day{display:block;width:100%;text-align:left;border-radius:11px;padding:11px 12px;margin-bottom:6px;
+  border:1px solid transparent;transition:all .18s}
+.day:hover{background:var(--soft)}
+.day.on{background:var(--red-soft);border-color:#FFD3DA}
+.day .d1{font-size:13px;font-weight:800;display:flex;align-items:center;gap:7px}
+.day .d1 .tag{font-size:10px;font-weight:700;color:var(--red);background:#fff;border:1px solid #FFD3DA;
+  border-radius:5px;padding:2px 6px}
+.day .d2{font-size:11.5px;color:var(--ink3);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rotate{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.rot{font-size:11.5px;font-weight:650;color:var(--ink3);background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;padding:9px 8px;text-align:center}
+.rot.on{background:var(--red);color:#fff;border-color:var(--red);font-weight:800}
+.note{font-size:11.5px;line-height:1.8;color:var(--ink3);margin-top:12px;padding:0 4px}
+.note b{color:var(--ink2)}
+/* 概览条 */
+.hero{padding:20px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hero .big{font-size:20px;font-weight:850;letter-spacing:-.3px}
+.hero .meta{font-size:12px;color:var(--ink3);margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.chip{font-size:11.5px;font-weight:700;border-radius:999px;padding:7px 13px;background:var(--soft);
+  border:1px solid var(--line);color:var(--ink2)}
+.chip.hot{background:var(--red-soft);border-color:#FFD3DA;color:var(--red)}
+/* 热点 */
+.signals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sig{border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--soft)}
+.sig .k{font-size:11px;font-weight:800;color:var(--red);letter-spacing:.5px}
+.sig .s{font-size:12.5px;line-height:1.75;color:var(--ink2);margin-top:9px}
+.sig .w{font-size:11.5px;line-height:1.7;color:var(--ink3);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.breakdown{font-size:12.5px;line-height:1.9;color:var(--ink2)}
+.breakdown b{color:var(--ink);font-weight:750}
+/* 文案 */
+.title-row{display:flex;align-items:flex-start;gap:14px}
+.title-txt{font-size:22px;font-weight:850;line-height:1.45;letter-spacing:-.4px;flex:1}
+.body-txt{white-space:pre-wrap;font-size:14px;line-height:2;color:#33405A;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tagchip{font-size:12px;font-weight:700;color:var(--blue);background:#F0F5FF;border:1px solid #DCE8FF;
+  border-radius:7px;padding:7px 11px;transition:all .16s}
+.tagchip:hover{background:var(--blue);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:750;border-radius:8px;
+  padding:8px 13px;border:1px solid var(--line);background:#fff;color:var(--ink2);transition:all .18s;white-space:nowrap}
+.btn:hover{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.btn.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.primary:hover{background:#E31D39;color:#fff}
+.btn svg{width:13px;height:13px}
+.block+.block{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line)}
+.lbl{font-size:11px;font-weight:800;color:var(--ink3);letter-spacing:1.2px;margin-bottom:11px;
+  display:flex;align-items:center;gap:10px}
+.lbl .btn{margin-left:auto;letter-spacing:0}
+details.dy{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--soft)}
+details.dy summary{padding:13px 16px;font-size:12.5px;font-weight:750;cursor:pointer;list-style:none;
+  display:flex;align-items:center;gap:8px}
+details.dy summary::-webkit-details-marker{display:none}
+details.dy summary::after{content:"▾";margin-left:auto;color:var(--ink3);transition:transform .2s}
+details.dy[open] summary::after{transform:rotate(180deg)}
+.dy-body{padding:0 16px 16px;white-space:pre-wrap;font-size:13px;line-height:1.95;color:#33405A}
+/* 多平台适配 */
+.pf-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;border-radius:13px;
+  background:var(--soft);border:1px solid var(--line)}
+.pf-tab{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;
+  padding:10px 8px;font-size:12.5px;font-weight:750;color:var(--ink2);transition:all .18s;white-space:nowrap}
+.pf-tab:hover{background:#fff}
+.pf-tab.on{background:#fff;box-shadow:0 2px 9px rgba(28,36,49,.09)}
+.pf-tab .ico{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:11px;
+  font-weight:900;background:#fff;border:1px solid var(--line);flex:none}
+.pf-head{display:flex;align-items:flex-start;gap:12px;padding:15px 17px;border-radius:12px;
+  margin:16px 0 14px;border:1px solid}
+.pf-head .pname{font-size:15px;font-weight:850;letter-spacing:.2px}
+.pf-head .pstyle{font-size:11.5px;color:var(--ink2);margin-top:5px;line-height:1.6}
+.pf-head .pmeta{margin-left:auto;text-align:right;font-size:11px;color:var(--ink3);line-height:1.85;white-space:nowrap;flex:none}
+.pf-warn{font-size:11.5px;color:#8A6100;background:#FFF8E6;border:1px solid #FFE6A8;
+  border-radius:9px;padding:10px 13px;margin-bottom:13px;line-height:1.75}
+.pf-block{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.pf-block-h{display:flex;align-items:center;gap:6px;padding:9px 13px;background:var(--soft);
+  border-bottom:1px solid var(--line);font-size:11px;font-weight:800;color:var(--ink3);letter-spacing:1.1px}
+.pf-block-h .btn{margin-left:auto;letter-spacing:0;padding:6px 10px;font-size:11.5px}
+.pf-block-h .btn+.btn{margin-left:0}
+.pf-title{padding:15px 16px;font-size:17px;font-weight:800;line-height:1.5}
+.pf-body{padding:16px;white-space:pre-wrap;font-size:13px;line-height:1.95;color:#33405A;
+  max-height:430px;overflow:auto;background:#fff}
+.pf-body[contenteditable="true"]{outline:2px solid var(--red);outline-offset:-2px}
+.pf-notes{padding:13px 16px;font-size:12px;line-height:1.85;color:var(--ink2);background:#fff}
+.pf-notes div+div{margin-top:6px}
+.pf-topics{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 4px}
+.pf-topic{font-size:11px;font-weight:700;border-radius:6px;padding:5px 9px;border:1px solid}
+.pf-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.pf-key{margin-top:12px;border:1px solid #DCE8FF;background:#F5F9FF;border-radius:12px;padding:14px 16px}
+.pf-key-t{font-size:12px;font-weight:800;color:var(--ink);margin-bottom:10px}
+.pf-key-row{display:flex;gap:8px;flex-wrap:wrap}
+.pf-key-row select,.pf-key-row input{font-family:inherit;font-size:12.5px;border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+.pf-key-row input{flex:1;min-width:190px}
+.pf-key-hint{font-size:11px;color:var(--ink3);margin-top:10px;line-height:1.7}
+/* 审核中心 */
+.rev-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);
+  border-radius:10px;margin-bottom:9px;background:#fff}
+.rev-row.done{background:#F2FBF6;border-color:#CDEEDC}
+.rev-row .nm{font-size:13px;font-weight:800;min-width:60px}
+.rev-row .mt{font-size:11.5px;color:var(--ink3);line-height:1.6;flex:1}
+.rev-row .st{font-size:11px;font-weight:800;border-radius:6px;padding:5px 9px;background:var(--soft);color:var(--ink3)}
+.rev-row.done .st{background:#DFF5E9;color:#1E7A50}
+.rev-row input{width:17px;height:17px;accent-color:#31C48D;flex:none;cursor:pointer}
+.rev-tip{font-size:11.5px;line-height:1.75;color:var(--ink3);background:var(--soft);
+  border-radius:9px;padding:11px 13px;margin-top:12px}
+/* 自动发布 */
+.ap-row{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid var(--line);
+  border-radius:10px;margin-bottom:9px;background:#fff}
+.ap-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.ap-dot.ap-ok{background:#31C48D}.ap-dot.ap-wait{background:#F5A623}
+.ap-dot.ap-fail{background:#FF4D4F}.ap-dot.ap-off{background:#B7BCC6}
+.ap-row .ap-nm{font-size:13px;font-weight:800;min-width:56px}
+.ap-row .ap-meta{font-size:11.5px;color:var(--ink3);flex:1;line-height:1.6}
+.ap-row .ap-meta a{color:var(--accent)}
+/* 配图 */
+.imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.imgcard{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.imgbox{height:230px;display:grid;place-items:center;overflow:hidden;background:#EEF1F6;cursor:zoom-in}
+.imgbox img{width:100%;height:100%;object-fit:contain;display:block}
+.imgmeta{padding:11px 12px;display:flex;align-items:center;gap:8px}
+.imgmeta .n{font-size:11.5px;font-weight:750;line-height:1.4}
+.imgmeta .n small{display:block;font-weight:500;color:var(--ink3);margin-top:3px;font-size:10.5px}
+/* 备选 & 清单 */
+.alt{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.alt:last-child{border-bottom:0;padding-bottom:0}
+.alt .num{width:24px;height:24px;border-radius:7px;background:var(--red-soft);color:var(--red);
+  display:grid;place-items:center;font-size:12px;font-weight:850;flex:none}
+.alt .at{font-size:13px;font-weight:750}
+.alt .aa{font-size:11.5px;color:var(--ink3);line-height:1.7;margin-top:5px}
+.check{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--line);
+  border-radius:10px;margin-bottom:8px;font-size:12.5px;line-height:1.6;cursor:pointer;transition:all .18s}
+.check:hover{background:var(--soft)}
+.check.done{background:#F2FBF6;border-color:#CDEEDC;color:#7C8A99;text-decoration:line-through}
+.check input{width:17px;height:17px;accent-color:#31C48D;flex:none;cursor:pointer}
+.quote{font-size:12.5px;line-height:1.8;background:var(--red-soft);border:1px solid #FFD3DA;
+  border-radius:10px;padding:13px 15px;color:#8C3543;margin-top:12px}
+.prog{height:6px;background:var(--soft);border-radius:5px;overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;background:#31C48D;border-radius:5px;transition:width .3s}
+/* 其它 */
+.empty{text-align:center;padding:70px 20px;color:var(--ink3)}
+.empty h3{font-size:17px;color:var(--ink);margin-bottom:12px}
+.empty p{font-size:13px;line-height:2}
+code{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:11.5px}
+#toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);background:var(--ink);color:#fff;
+  font-size:12.5px;font-weight:650;padding:11px 20px;border-radius:10px;opacity:0;pointer-events:none;
+  transition:all .25s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#lightbox{position:fixed;inset:0;background:rgba(16,22,34,.88);z-index:80;display:none;
+  place-items:center;padding:30px;cursor:zoom-out}
+#lightbox.on{display:grid}
+#lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+@media(max-width:980px){
+  .layout{flex-direction:column;padding:14px}
+  .side{width:100%;position:static}
+  .signals,.imgs{grid-template-columns:1fr}
+  .imgbox{height:300px}
+  .rotate{grid-template-columns:repeat(4,1fr)}
+  .pf-tabs{grid-template-columns:repeat(2,1fr)}
+  .pf-head{flex-wrap:wrap}
+  .pf-head .pmeta{margin-left:0;text-align:left;width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="mark">H</div>
+  <div><div class="t1">Heyban · 每日内容工作台</div><div class="t2">选题 / 文案 / 配图 每日 09:00 自动生成 · 发布效果每日 21:00 更新 · 发布与评论由你完成</div></div>
+  <div class="spacer"></div>
+  <div class="pill"><span class="dot"></span><span id="upd">读取中…</span></div>
+  <a class="ghost" href="social-analytics.html" target="_blank">数据复盘看板 ↗</a>
+  <a class="ghost" href="industry-boards.html" target="_blank">行业示例看板 ↗</a>
+  <a class="ghost" href="../content-studio.html" target="_blank">打开内容工厂 ↗</a>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <div class="card"><div class="card-b">
+      <div class="sec-title">内容包 · 按日期</div>
+      <div id="days"></div>
+      <div class="sec-title" style="margin-top:20px">本周板块轮动</div>
+      <div class="rotate" id="rotate"></div>
+      <div class="note"><b>轮动规则</b><br>周一 / 周日 职场生存，周二 / 周五 时间管理，周三 / 周六 自我提升，周四 工具教程。<br><br>
+      <b>数据源</b><br>联网趋势 + 爆款拆解公式，非小红书官方榜单。<br><br>
+      <b>每日产出</b><br>1 条主推 + 2 条备选 + 3 张配图 + 小红书 / B站 / 抖音 / 知乎 四平台成稿。<br><br>
+      <b>品牌信息</b><br>每周三 / 周五按平台合规分级露出官网与优惠码，其余日期四平台正文与口播都不出现。</div>
+    </div></div>
+  </aside>
+
+  <main class="main" id="main"></main>
+</div>
+
+<div id="toast"></div>
+<div id="lightbox" onclick="this.classList.remove('on')"><img id="lbimg" src="" alt=""></div>
+
+<script src="output/data.js"></script>
+<script src="output/social-publish.js"></script>
+<script src="output/platform-rules.js"></script>
+<script src="scripts/platform-adapter.js"></script>
+<script>
+const DATA = (window.HB_DATA && Array.isArray(window.HB_DATA.packs)) ? window.HB_DATA.packs : [];
+const UPDATED = (window.HB_DATA && window.HB_DATA.updated) || '';
+const PILLARS = [['career','职场生存'],['time','时间管理'],['growth','自我提升'],['tools','工具干货']];
+const IMG_DESC = {
+  '01-cover.png': ['首图 · 大字标题', '1080×1440 · 小红书 3:4'],
+  '02-board.png': ['看板总览', '真实界面 · 当日推文方法'],
+  '03-detail.png': ['卡片详情', '真实界面 · 当日推文收口'],
+  'zhihu-cover.png': ['知乎封面', '1200×675 · 16:9 横版，核心信息居中']
+};
+const CHECKS = [
+  '15:00-16:00 发布小红书（首图 + 3 张配图）',
+  '抖音同步分发（口播稿可直接当字幕）',
+  '知乎：设 zhihu-cover.png 封面，按 platforms.md 锚点手动插入 02-board / 03-detail 看板截图',
+  '发布后黄金 1 小时：回复评论区全部留言',
+  '用引导话术置顶一条评论，带起讨论'
+];
+let cur = 0;
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800);}
+function fallbackCopy(text){const ta=document.createElement('textarea');ta.value=text;
+  ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');}catch(e){}ta.remove();}
+async function copy(text,label){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}
+      else fallbackCopy(text);}catch(e){fallbackCopy(text);}
+  toast('已复制'+(label?' · '+label:''));
+}
+function copyEl(id,label){copy(document.getElementById(id).dataset.raw||document.getElementById(id).textContent,label);}
+function lightbox(src){document.getElementById('lbimg').src=src;document.getElementById('lightbox').classList.add('on');}
+function selectDay(i){cur=i;render();window.scrollTo({top:0,behavior:'smooth'});}
+
+function renderSide(){
+  document.getElementById('upd').textContent = UPDATED ? ('更新于 '+UPDATED) : '等待首次生成';
+  document.getElementById('days').innerHTML = DATA.length ? DATA.map((p,i)=>
+    `<button class="day ${i===cur?'on':''}" onclick="selectDay(${i})">
+      <div class="d1">${esc(p.date.slice(5).replace('-','.'))} ${esc(p.weekday||'')}
+        <span class="tag">${esc((p.pillar||'').split('/')[0])}</span></div>
+      <div class="d2">${esc(p.main&&p.main.title||'')}</div></button>`).join('')
+    : '<div class="note">暂无内容包</div>';
+  const pid = DATA[cur] && DATA[cur].pillar_id;
+  document.getElementById('rotate').innerHTML = PILLARS.map(([id,n])=>
+    `<div class="rot ${id===pid?'on':''}">${esc(n)}</div>`).join('');
+}
+
+function videoHtml(p,dir){
+  const items = [
+    {id:'douyin', name:'抖音', spec:'竖版 1080×1920 · 30-45 秒', poster:'cover_douyin.png', mp4:'douyin.mp4'},
+    {id:'bilibili', name:'B站', spec:'横版 1920×1080 · 约 2-5 分钟', poster:'cover_bilibili.png', mp4:'bilibili.mp4'}
+  ];
+  const cards = items.map(v=>{
+    const src = dir+'video/'+v.mp4, cover = dir+'video/'+v.poster;
+    return `<div class="imgcard"><div class="imgbox" style="height:300px;background:#1C2431">
+      <video controls preload="metadata" playsinline poster="${cover}" style="width:100%;height:100%;object-fit:contain">
+        <source src="${src}" type="video/mp4">你的浏览器不支持视频播放</video></div>
+      <div class="imgmeta"><div class="n">${v.name}成片<small>${v.spec} · 配音+字幕+真实界面</small></div>
+      <a class="btn" style="margin-left:auto" href="${src}" download="heyban-${esc(p.date)}-${v.mp4}">下载</a></div></div>`;
+  }).join('');
+  return `<div class="card"><div class="card-h"><h2>视频成片 · 抖音 / B站</h2>
+      <span class="sub">按当日成稿自动配音渲染 · 点开即看· 发布由你完成</span>
+      <div class="r"><span class="chip hot">2 条成片</span></div></div>
+    <div class="card-b"><div class="imgs" style="grid-template-columns:repeat(2,1fr)">${cards}</div></div></div>`;
+}
+function renderMain(){
+  const m = document.getElementById('main');
+  if(!DATA.length){
+    m.innerHTML = `<div class="card"><div class="empty"><h3>还没有内容包</h3>
+      <p>每天 09:00 会自动生成当日选题、文案与配图。<br>想立刻看到效果，可在终端运行：<br><br>
+      <code>python3 heyban/scripts/build_pack.py --pack heyban/output/日期/pack.json</code></p></div></div>`;
+    return;
+  }
+  const p = DATA[cur], a = p.main || {}, pub = p.publish || {};
+  const dir = 'output/'+(p._dir||p.date)+'/';
+  const imgs = (p._images||['01-cover.png','02-board.png','03-detail.png']);
+  const realSet = new Set(p._real_images||[]);
+  const tags = a.tags||[];
+  const postText = [a.title||'', '', a.body||'', '', tags.join(' '), '', '（'+(a.discussion||'')+'）'].join('\n');
+  const sigs = (p.trend_signals||[]).map(s=>
+    `<div class="sig"><div class="k"># ${esc(s.keyword)}</div><div class="s">${esc(s.signal)}</div>
+     <div class="w"><b>为什么有效：</b>${esc(s.why_it_works||'')}${s.source?'<br><span style="opacity:.8">来源：'+esc(s.source)+'</span>':''}</div></div>`).join('');
+  const vb = p.viral_breakdown||{};
+  const alts = (p.alts||[]).map((x,i)=>
+    `<div class="alt"><div class="num">${i+1}</div><div><div class="at">${esc(x.title)}</div>
+     <div class="aa">${esc(x.angle)}<br>钩子：${esc(x.hook)}</div></div></div>`).join('');
+  const imgHtml = imgs.map(n=>{
+    const d = IMG_DESC[n]||['配图',''];
+    const isReal = realSet.has(n);
+    const focusBadge = (n==='02-board.png'||n==='03-detail.png') ? (p._image_focus_badge||'') : '';
+    const focusTip = focusBadge ? `今日焦点 · ${esc(focusBadge)}` : '';
+    return `<div class="imgcard"><div class="imgbox" onclick="lightbox('${dir+esc(n)}')">
+      <img src="${dir+esc(n)}" alt="${esc(d[0])}" loading="lazy"></div>
+      <div class="imgmeta"><div class="n">${esc(d[0])}<small>${esc(d[1])}${isReal?' · 真实产品截图':' · 示意图'}${focusTip?' · '+focusTip:''}</small></div>
+      <a class="btn" style="margin-left:auto" href="${dir+esc(n)}" download="heyban-${esc(p.date)}-${esc(n)}">下载</a></div></div>`;
+  }).join('');
+  const key = 'heyban_check_'+p.date;
+  let saved = {}; try{saved = JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+  const checks = CHECKS.map((c,i)=>
+    `<label class="check ${saved[i]?'done':''}"><input type="checkbox" data-i="${i}" ${saved[i]?'checked':''}>
+     <span>${esc(c)}</span></label>`).join('');
+  const doneN = CHECKS.filter((_,i)=>saved[i]).length;
+
+  m.innerHTML = `
+  <div class="card"><div class="hero">
+    <div><div class="big">${esc(p.date)} · ${esc(p.weekday||'')} 内容包</div>
+      <div class="meta">第 ${esc(p.iso_week||'')} 周　｜　板块：${esc(p.pillar||'')}　｜　发布窗口 抖音15:00 · 小红书15:00 · 知乎16:00 · B站17:00</div></div>
+    <div class="chips">${p._industry_name?`<span class="chip hot">示例看板 · ${esc(p._industry_name)}</span>`:''}
+      <span class="chip hot">1 条主推</span><span class="chip">${(p.alts||[]).length} 条备选</span>
+      <span class="chip">${imgs.length} 张配图</span><span class="chip">抖音同步稿</span></div>
+  </div></div>
+
+  <div class="card"><div class="card-h"><h2>今日热点信号</h2><span class="sub">联网趋势 · 非小红书官方榜单</span></div>
+    <div class="card-b"><div class="signals">${sigs||'<div class="note">本次未采集到趋势信号</div>'}</div></div></div>
+
+  ${vb.hook?`<div class="card"><div class="card-h"><h2>爆款结构拆解</h2><span class="sub">低粉也能起量的原因</span></div>
+    <div class="card-b breakdown"><b>钩子：</b>${esc(vb.hook)}<br><b>结构：</b>${esc(vb.structure||'')}<br>
+    <b>为什么有效：</b>${esc(vb.why_low_fan_works||'')}</div></div>`:''}
+
+  <div class="card"><div class="card-h"><h2>主推内容 · 可直接发布</h2>
+      <span class="sub">文案已按「痛点 → 观点 → 软植入 → 升华」生成</span>
+      <div class="r" style="display:flex;gap:8px">
+        <button class="btn" onclick="jumpPlatforms()">一键适配多平台 ↓</button>
+        <button class="btn primary" onclick='copy(${JSON.stringify(postText)},"完整发布包")'>复制完整发布包</button></div></div>
+    <div class="card-b">
+      <div class="block"><div class="lbl">标题 <button class="btn" onclick='copy(${JSON.stringify(a.title||"")},"标题")'>复制标题</button></div>
+        <div class="title-row"><div class="title-txt">${esc(a.title)}</div></div></div>
+      <div class="block"><div class="lbl">正文 <button class="btn" onclick="copyEl('bodytxt','正文')">复制正文</button></div>
+        <div class="body-txt" id="bodytxt" data-raw="${esc(a.body||'')}">${esc(a.body||'')}</div></div>
+      <div class="block"><div class="lbl">话题标签 <button class="btn" onclick='copy(${JSON.stringify(tags.join(" "))},"话题标签")'>复制全部</button></div>
+        <div class="tags">${tags.map(t=>`<button class="tagchip" onclick='copy(${JSON.stringify(t)},"标签")'>${esc(t)}</button>`).join('')}</div></div>
+      ${a.douyin?`<div class="block"><div class="lbl">抖音同步版 <button class="btn" onclick='copy(${JSON.stringify(a.douyin.script||"")},"抖音口播稿")'>复制口播稿</button></div>
+        <details class="dy"><summary>${esc(a.douyin.title||'30-45 秒口播稿')}</summary>
+        <div class="dy-body">${esc(a.douyin.script||'')}</div></details></div>`:''}
+    </div></div>
+
+  ${brandCard(p)}
+  ${feedbackCard(p)}
+  ${discussionCard(p)}
+
+  <div class="card" id="pfCard"><div class="card-h"><h2>多平台适配 · 一键改写</h2>
+      <span class="sub">同一选题，四平台各有成品成稿 · 点标签即切换</span>
+      <div class="r"><span class="chip">4 平台</span></div></div>
+    <div class="card-b"><div id="pfMount"></div></div></div>
+
+  ${autoPublishCard(p,dir)}
+
+  <div class="card" id="reviewCard"><div class="card-h"><h2>审核中心 · 四平台待发布包</h2>
+      <span class="sub">先核对再发布 · 勾选只保存在本机浏览器</span>
+      <div class="r" style="display:flex;gap:8px">
+        <button class="btn" onclick="reviewAll(true)">全部通过</button>
+        <button class="btn" onclick="reviewAll(false)">重置</button>
+        <a class="btn" href="${dir}release/README.md" target="_blank">发布说明 ↗</a>
+      </div></div>
+    <div class="card-b"><div id="reviewRows"></div>
+      <div class="rev-tip">素材已整理到 <code>output/${esc(p.date)}/release/</code>：四平台文案、3 张配图、2 条视频。
+      本工作台<b>不会登录任何平台</b>，勾选只是你的审核记录；请按各平台窗口自行发布。</div>
+    </div></div>
+
+  <div class="card"><div class="card-h"><h2>配图</h2>
+      <span class="sub">${p._industry_name?`示例看板「${esc(p._industry_name)}」 · `:''}${p._image_focus_badge?`今日焦点「${esc(p._image_focus_badge)}」· heyban.cn 真实页面已按当日推文取景并圈注`:'已填生活化示例数据，重点功能已圈注'}</span>
+      <div class="r"><a class="btn" href="${dir}README.md" target="_blank">查看今日发布文档 ↗</a></div></div>
+    <div class="card-b"><div class="imgs">${imgHtml}</div></div></div>
+
+  ${videoHtml(p,dir)}
+  <div class="card"><div class="card-h"><h2>备选选题</h2><span class="sub">主推不合适时可直接替换</span></div>
+    <div class="card-b">${alts||'<div class="note">无备选</div>'}</div></div>
+
+  <div class="card"><div class="card-h"><h2>发布清单</h2><span class="sub">这部分由你完成 · 勾选状态自动保存</span></div>
+    <div class="card-b"><div id="checks">${checks}</div>
+      <div class="prog"><i style="width:${Math.round(doneN/CHECKS.length*100)}%"></i></div>
+      <div class="quote"><b>引导讨论话术：</b>${esc(a.discussion||'大家平时用什么工具管理任务？')}
+        <button class="btn" style="margin-left:10px" onclick='copy(${JSON.stringify(a.discussion||"")},"引导话术")'>复制</button></div>
+    </div></div>`;
+
+  document.querySelectorAll('#checks input').forEach(el=>el.addEventListener('change',()=>{
+    const k='heyban_check_'+p.date; let s={}; try{s=JSON.parse(localStorage.getItem(k)||'{}');}catch(e){}
+    s[el.dataset.i]=el.checked; localStorage.setItem(k,JSON.stringify(s));
+    el.closest('.check').classList.toggle('done',el.checked);
+    const n=CHECKS.filter((_,i)=>s[i]).length;
+    document.querySelector('.prog i').style.width=Math.round(n/CHECKS.length*100)+'%';
+    if(n===CHECKS.length) toast('今日发布流程已全部完成 🎉');
+  }));
+  if(window.HBAdapter) window.HBAdapter.mount(
+    document.getElementById('pfMount'), p, {esc:esc, copy:copy, toast:toast});
+  renderReview(p);
+}
+function brandCard(p){
+  const b=p.brand_mention;
+  if(!b||!b.enabled) return '';
+  const pl=b.platforms||{};
+  const bodyNote=[['xhs','小红书'],['bilibili','B站']].filter(([k])=>pl[k]&&pl[k].show_body_line).map(x=>x[1]).join(' / ');
+  const cmtNote=[['xhs','小红书置顶评论'],['bilibili','B站简介/置顶评论'],['douyin','抖音简介/主页简介']]
+    .filter(([k])=>pl[k]&&pl[k].show_comment_line).map(x=>x[1]).join(' · ');
+  return `<div class="card" id="brandCard"><div class="card-h"><h2>今日品牌信息 · 合规露出</h2>
+    <span class="sub">每周三 / 周五 · 只按下列平台位置放，不要在其它平台正文出现</span>
+    <div class="r"><span class="chip hot">${esc(b.site)} · ${esc(b.promo_code)} ${esc(b.promo_text)}</span></div></div>
+    <div class="card-b">
+      <div class="lbl">正文末尾补充句 <button class="btn" onclick='copy(${JSON.stringify(b.body_line||"")},"官网句")'>复制</button></div>
+      <div class="body-txt" style="font-size:13px">${esc(b.body_line||'')}</div>
+      <div class="note" style="margin-top:5px">仅放：${esc(bodyNote||'无')}。抖音 / 知乎正文与口播不要放。</div>
+      <div class="lbl" style="margin-top:18px">置顶评论 / 简介话术 <button class="btn" onclick='copy(${JSON.stringify(b.comment_line||"")},"优惠码话术")'>复制</button></div>
+      <div class="body-txt" style="font-size:13px">${esc(b.comment_line||'')}</div>
+      <div class="note" style="margin-top:5px">放置：${esc(cmtNote||'无')}。知乎评论区不放。</div>
+      <div class="rev-tip" style="margin-top:14px">这句只写域名、不重复产品名，不计入 Heyban 出现次数；不写「快来 / 立即下载 / 全网最低」，不承诺效果、不做价格引战。非露出日的四平台正文与口播都不出现官网和优惠码。</div>
+    </div></div>`;
+}
+function feedbackCard(p){
+  const f=p.content_feedback;
+  if(!f) return '';
+  const v=(x,suf)=>x==null?'—':esc(String(x)+(suf||''));
+  const e=f.evidence||{}, c=(f.changes||[])[0];
+  const src=f.source_date?`数据源 ${esc(f.source_date)}${f.is_yesterday?'（前一天）':'（回看，非前一天）'}`:'无可用数据源';
+  const metrics=[['触达',v(e.reach)],['互动率',v(e.engagement_rate,'%')],
+    ['抖音2秒跳出',v(e.douyin_bounce_2s,'%')],['抖音完播',v(e.douyin_completion_rate,'%')]];
+  const mh=metrics.map(([k,val])=>`<div class="row"><span>${k}</span><b>${val}</b></div>`).join('');
+  if(!c){
+    return `<div class="card" id="feedbackCard"><div class="card-h"><h2>昨日数据反馈 · 内容/视频规则</h2>
+      <span class="sub">${src} · 数据未就绪，沿用默认规则</span>
+      <div class="r"><span class="chip">不调整</span></div></div>
+      <div class="card-b"><div class="note">${esc(f.reason||'')}</div></div></div>`;
+  }
+  const deferred=(f.deferred||[]).map(x=>`<span class="tagchip">${esc(x)}</span>`).join(' ');
+  const keeps=(f.keeps||[]).map(x=>`<div class="note">· ${esc(x.text||'')}</div>`).join('');
+  const paths=(c.patch_paths||[]).map(x=>`<span class="tagchip" style="font-size:11px">${esc(x)}</span>`).join(' ');
+  return `<div class="card" id="feedbackCard"><div class="card-h"><h2>昨日数据反馈 · 本轮调整</h2>
+    <span class="sub">${src} · 只调 1 个主变量，便于下次复盘归因</span>
+    <div class="r"><span class="chip hot">本轮：${esc(c.title)}</span></div></div>
+    <div class="card-b">
+      <div class="lbl">复盘依据 <span class="sub" style="margin-left:8px">${esc(f.collected_at||'')}</span></div>
+      <div class="rev-tip" style="margin-top:4px">${esc(c.why||'')} ${esc(f.reason||'')}</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px">${mh}</div>
+      <div class="lbl" style="margin-top:18px">文案调整 <button class="btn" onclick='copy(${JSON.stringify(c.copy_instruction||"")},"文案调整指令")'>复制</button></div>
+      <div class="body-txt" style="font-size:13px">${esc(c.copy_instruction||'')}</div>
+      <div class="lbl" style="margin-top:16px">视频调整 <button class="btn" onclick='copy(${JSON.stringify(c.video_instruction||"")},"视频调整指令")'>复制</button></div>
+      <div class="body-txt" style="font-size:13px">${esc(c.video_instruction||'')}</div>
+      <div class="lbl" style="margin-top:16px">作用位置</div><div class="tags">${paths}</div>
+      ${deferred?`<div class="note">本轮暂不启动，留待下次：${deferred}</div>`:''}
+      ${keeps?`<div class="lbl" style="margin-top:16px">保持不变</div>${keeps}`:''}
+      <div class="rev-tip" style="margin-top:14px">${esc(f.publish_hint||'')}</div>
+    </div></div>`;
+}
+function discussionCard(p){
+  const d=p.discussion_plan;
+  if(!d||!d.enabled) return '';
+  const q=d.quota||{};
+  const pains=(d.pain_points||[]).map(x=>`<span class="tagchip">${esc(x)}</span>`).join(' ');
+  const names={xhs:'小红书',douyin:'抖音',bilibili:'B站',zhihu:'知乎'};
+  const plats=Object.entries(d.platforms||{}).map(([k,v])=>
+    `<div class="row"><span>${esc(names[k]||k)}</span><b>${esc(v.where||'')}</b></div>
+     <div class="muted">${esc(v.brand_placement||'')}</div>`).join('');
+  const brand=d.brand_day
+    ? `<div class="rev-tip">今天是露出日：${esc(d.site)} / ${esc(d.promo_code)} ${esc(d.promo_text)}。正文末句「${esc(d.body_line||'')}」；置顶评论/简介「${esc(d.comment_line||'')}」。</div>`
+    : `<div class="rev-tip">今天不是露出日：讨论里只讲方法，不提官网和优惠码；下次露出日 ${esc(d.next_brand_date||'')}。</div>`;
+  return `<div class="card" id="discussionCard"><div class="card-h"><h2>平台讨论参与 · 手动话术</h2>
+    <span class="sub">每平台 ${esc(q.per_platform||2)} 条 · 全天不超过 ${esc(q.max_total||8)} 条 · 不自动回评/私信</span>
+    <div class="r"><span class="chip hot">${d.brand_day?'今日可露出':'仅讲方法'}</span></div></div>
+    <div class="card-b">
+      <div class="lbl">今日重点痛点</div><div class="tags">${pains}</div>
+      <div class="lbl" style="margin-top:16px">话术结构 <button class="btn" onclick='copy(${JSON.stringify((d.reply_shape||[]).join(" → "))},"话术结构")'>复制</button></div>
+      <div class="body-txt" style="font-size:13px">${esc((d.reply_shape||[]).join(' → '))}</div>
+      <div class="rev-tip" style="margin-top:8px">${esc(d.voice||'')} ${esc(d.heyban_rule||'')}</div>
+      <div class="lbl" style="margin-top:16px">各平台位置与合规</div>${plats}
+      ${brand}
+    </div></div>`;
+}
+function jumpPlatforms(){
+  const el=document.getElementById('pfCard');
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  if(window.HBAdapter) window.HBAdapter.jump('bilibili');
+}
+const SELF_FILL = {xhs:true};  // 小红书 2026-12-01 起改为用户自己填写（自动填表窗口已暂停）
+function autoPublishCard(p,dir){
+  const pub = window.HB_PUBLISH || {platforms:{},history:{}};
+  const plats = pub.platforms || {};
+  const hist = (pub.history||{})[p.date] || {};
+  const one = (key,label,win)=>{
+    const meta = plats[key]||{};
+    const logged = !!meta.logged_in;
+    const st = hist[key];
+    const selfFill = !!SELF_FILL[key];
+    let badge, cls;
+    if(st && st.status==='success'){badge='已发布 · '+(st.time||'').slice(11,16);cls='ap-ok';}
+    else if(selfFill){badge='点右侧入口，自己粘贴发布';cls=logged?'ap-wait':'ap-off';}
+    else if(st && st.status==='filled'){badge='已填好 · 待你点发布（浏览器窗口）';cls='ap-wait';}
+    else if(st && st.status==='failed'){badge='发布失败（点命令看截图）';cls='ap-fail';}
+    else {badge=logged?'待发布':'未登录';cls=logged?'ap-wait':'ap-off';}
+    const cmd='python3 heyban/scripts/social_publish.py fill --date '+p.date+' --platform '+key;
+    const loginCmd='python3 heyban/scripts/social_publish.py login --platform '+key;
+    const entry=meta.publish_url
+      ? `<a class="btn primary" href="${esc(meta.publish_url)}" target="_blank" rel="noopener">打开发布页 ↗</a>`
+      : '';
+    // 小红书：只给发布页入口（自己填写）；其余平台：保留复制填表命令 + 发布页入口
+    const action=selfFill
+      ? (logged?entry:`<button class="btn" onclick='copy(${JSON.stringify(loginCmd)},"扫码登录命令")'>复制扫码登录命令</button>`+entry)
+      : (logged?`<button class="btn" onclick='copy(${JSON.stringify(cmd)},"填表命令")'>复制填表命令</button>`:`<button class="btn" onclick='copy(${JSON.stringify(loginCmd)},"扫码登录命令")'>复制扫码登录命令</button>`)+entry;
+    const link=(st&&st.status==='success'&&st.url&&st.url!=='unknown')?` · <a href="${esc(st.url)}" target="_blank">查看作品 ↗</a>`:'';
+    return `<div class="ap-row"><span class="ap-dot ${cls}"></span>
+      <div class="ap-nm">${label}</div>
+      <div class="ap-meta">${esc(win)} · ${badge}${link}</div>
+      ${action}</div>`;
+  };
+  const any = Object.keys(plats).some(k=>plats[k]&&plats[k].logged_in);
+  return `<div class="card" id="autoPublishCard"><div class="card-h"><h2>发布入口 · 抖音 / 小红书 / B站 / 知乎</h2>
+      <span class="sub">点「打开发布页」直达各平台创作后台</span>
+      <div class="r"><button class="btn" onclick='copy(${JSON.stringify('python3 heyban/scripts/social_publish.py fill --date '+p.date+' --platforms douyin,bilibili,zhihu')},"填表命令")'>一键填好其余三个</button><button class="btn" onclick='copy(${JSON.stringify('python3 heyban/scripts/social_publish.py plan --date '+p.date)},"预检命令")'>预检</button></div></div>
+    <div class="card-b">
+      ${one('xhs','小红书','自己填写')}
+      ${one('douyin','抖音','15:00')}
+      ${one('bilibili','B站','17:00-20:00')}
+      ${one('zhihu','知乎','16:00-18:00')}
+      <div class="rev-tip"><b>小红书已改为自己填写</b>（自动填表窗口已暂停）：点「打开发布页」进入创作后台，从工作台复制标题/正文/标签手动粘贴发布。其余三平台：脚本 <code>fill</code> 把标题/正文/图片/视频填好并保持浏览器窗口打开，<b>由你亲自点发布按钮</b>；脚本只在旁边只读记录结果，不替你点、不回评。登录态与记录只存本机 <code>config/social_auth/</code>。B站封面与知乎配图需你在窗口内手动插入；知乎话题入口位置可能变化，如未添加成功请手动选。</div>
+    </div></div>`;
+}
+const REVIEW_PLATS = [
+  ['xhs','小红书','15:00-16:00'],
+  ['bilibili','B站','17:00-20:00'],
+  ['douyin','抖音','15:00'],
+  ['zhihu','知乎','16:00-18:00']
+];
+let RELEASE_TEXT = {};
+function reviewState(date){try{return JSON.parse(localStorage.getItem('heyban_review_'+date)||'{}');}catch(e){return {};}}
+function saveReview(date,s){localStorage.setItem('heyban_review_'+date,JSON.stringify(s));}
+function reviewAll(v){
+  const p=DATA[cur], s={};
+  REVIEW_PLATS.forEach(x=>s[x[0]]=v);
+  saveReview(p.date,s); renderReview(p);
+  toast(v?'四平台已标记为通过审核':'审核状态已重置');
+}
+function reviewOne(key,el){
+  const p=DATA[cur], s=reviewState(p.date);
+  s[key]=el.checked; saveReview(p.date,s);
+  const row=el.closest('.rev-row');
+  row.classList.toggle('done',!!s[key]);
+  row.querySelector('.st').textContent=s[key]?'已通过':'待审核';
+}
+function releaseText(p,key){
+  const pf=(p.platforms||{})[key]||{};
+  if(key==='xhs'){
+    const a=p.main||{};
+    return [a.title||'','',a.body||'','',(a.tags||[]).join(' '),'','（'+(a.discussion||'')+'）'].join('\n');
+  }
+  return [pf.title||'','',pf.body||''].join('\n');
+}
+function renderReview(p){
+  const box=document.getElementById('reviewRows');
+  if(!box) return;
+  const s=reviewState(p.date);
+  RELEASE_TEXT={};
+  box.innerHTML=REVIEW_PLATS.map(([key,name,win])=>{
+    const txt=releaseText(p,key), ok=!!s[key];
+    RELEASE_TEXT[key]=txt;
+    const meta=(p.platforms||{})[key]||{};
+    const info=key==='xhs'?'首图 + 3 张配图 · 图文笔记':
+      ((meta.meta&&meta.meta.duration)?meta.meta.duration+' · 成稿':'成稿');
+    return `<div class="rev-row ${ok?'done':''}"><input type="checkbox" data-k="${key}" ${ok?'checked':''}>
+      <div class="nm">${name}</div><div class="mt">${esc(win)} · ${esc(info)} · ${txt.length} 字</div>
+      <span class="st">${ok?'已通过':'待审核'}</span>
+      <button class="btn" onclick="copy(RELEASE_TEXT['${key}'],'${name}发布文案')">复制文案</button></div>`;
+  }).join('');
+  box.querySelectorAll('input').forEach(el=>el.addEventListener('change',()=>reviewOne(el.dataset.k,el)));
+}
+function render(){if(cur>=DATA.length)cur=0;renderSide();renderMain();}
+render();
+</script>
+</body>
+</html>

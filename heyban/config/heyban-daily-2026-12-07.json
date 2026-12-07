@@ -1,0 +1,38 @@
+{
+  "project_url": "https://heyban.cn/boards/1912184377912067678",
+  "board_url": "https://heyban.cn/boards/1924472203731011489",
+  "cards_created": [
+    "v2.3需求",
+    "周四团建订桌",
+    "埋点方案",
+    "报销上个月打车费",
+    "接口联调",
+    "版本按时提测",
+    "登录页改版",
+    "等数据口径",
+    "等阿May确认文案"
+  ],
+  "card_urls": {
+    "登录页改版": "https://heyban.cn/cards/1924472404168411053",
+    "v2.3需求": "https://heyban.cn/cards/1924472358534383529",
+    "等阿May确认文案": "https://heyban.cn/cards/1924472481763035059",
+    "报销上个月打车费": "https://heyban.cn/cards/1924472528026208183"
+  },
+  "tags_created": [
+    "目标"
+  ],
+  "decorated": [
+    "v2.3需求",
+    "报销上个月打车费",
+    "登录页改版",
+    "等阿May确认文案"
+  ],
+  "detail_enriched": "登录页改版",
+  "covers_done": [
+    "v2.3需求",
+    "报销上个月打车费",
+    "登录页改版",
+    "等阿May确认文案"
+  ],
+  "captured_at": "2026-12-07"
+}

@@ -1,0 +1,489 @@
+{
+ "douyin": {
+  "name": "douyin",
+  "duration": 33.64,
+  "voice": "05_audio/douyin_p14_voice.mp3",
+  "beats": [
+   {
+    "text": "带3个人，最怕群里问进度",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0000_trim.mp3",
+    "start": 0.0,
+    "end": 1.73
+   },
+   {
+    "text": "老板问登录反馈到哪了",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0001_trim.mp3",
+    "start": 1.75,
+    "end": 3.33
+   },
+   {
+    "text": "我先翻聊天记录",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0002_trim.mp3",
+    "start": 3.35,
+    "end": 4.29
+   },
+   {
+    "text": "谁说在看了，谁说快了",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0003_trim.mp3",
+    "start": 4.31,
+    "end": 5.66
+   },
+   {
+    "text": "例会各说各的",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0004_trim.mp3",
+    "start": 5.68,
+    "end": 6.49
+   },
+   {
+    "text": "开完还得私聊重问",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0005_trim.mp3",
+    "start": 6.51,
+    "end": 7.91
+   },
+   {
+    "text": "不是组员不靠谱",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0006_trim.mp3",
+    "start": 7.93,
+    "end": 8.82
+   },
+   {
+    "text": "是进度散在聊天记录里",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0007_trim.mp3",
+    "start": 8.84,
+    "end": 10.34
+   },
+   {
+    "text": "没人看得见全貌",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0008_trim.mp3",
+    "start": 10.36,
+    "end": 11.51
+   },
+   {
+    "text": "我改了三步",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0009_trim.mp3",
+    "start": 11.53,
+    "end": 12.27
+   },
+   {
+    "text": "活挪进 Heyban 看板",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0010_trim.mp3",
+    "start": 12.29,
+    "end": 13.61
+   },
+   {
+    "text": "摆4列，从需求池到上线",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0011_trim.mp3",
+    "start": 13.63,
+    "end": 15.53
+   },
+   {
+    "text": "每张写清谁做、哪天交",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0012_trim.mp3",
+    "start": 15.55,
+    "end": 17.17
+   },
+   {
+    "text": "做到哪步写进评论",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0013_trim.mp3",
+    "start": 17.19,
+    "end": 18.55
+   },
+   {
+    "text": "每周只对着看板过一遍",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0014_trim.mp3",
+    "start": 18.57,
+    "end": 20.0
+   },
+   {
+    "text": "老板再问进度",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0015_trim.mp3",
+    "start": 20.02,
+    "end": 20.94
+   },
+   {
+    "text": "我直接甩看板链接",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0016_trim.mp3",
+    "start": 20.96,
+    "end": 22.18
+   },
+   {
+    "text": "那周没人追我要进展",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0017_trim.mp3",
+    "start": 22.2,
+    "end": 23.3
+   },
+   {
+    "text": "管用的不是工具",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0018_trim.mp3",
+    "start": 23.32,
+    "end": 24.35
+   },
+   {
+    "text": "是让进度大家都看得见",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0019_trim.mp3",
+    "start": 24.37,
+    "end": 25.85
+   },
+   {
+    "text": "白板便利贴也能做",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0020_trim.mp3",
+    "start": 25.87,
+    "end": 27.06
+   },
+   {
+    "text": "不用工具也能做",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0021_trim.mp3",
+    "start": 27.08,
+    "end": 27.95
+   },
+   {
+    "text": "今晚把组里的事写出来",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0022_trim.mp3",
+    "start": 27.97,
+    "end": 29.25
+   },
+   {
+    "text": "每张补上名字和日子",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0023_trim.mp3",
+    "start": 29.27,
+    "end": 30.77
+   },
+   {
+    "text": "评论区说你最怕问哪件",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0024_trim.mp3",
+    "start": 30.79,
+    "end": 32.31
+   },
+   {
+    "text": "先收藏，转给你们组长",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0025_trim.mp3",
+    "start": 32.33,
+    "end": 33.62
+   }
+  ]
+ },
+ "bilibili": {
+  "name": "bilibili",
+  "duration": 219.28,
+  "voice": "05_audio/bilibili_p12_voice.mp3",
+  "beats": [
+   {
+    "text": "【开头 0:00-0:30】",
+    "kind": "chapter",
+    "audio": null,
+    "duration": 1.1,
+    "start": 0.0,
+    "end": 1.1
+   },
+   {
+    "text": "先说结论：小组长最累的不是干活，是「进度全靠群里问」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0001.mp3",
+    "start": 1.1,
+    "end": 6.5
+   },
+   {
+    "text": "上个月我开始带 3 个人的小组，最怕老板在群里问一句「登录那个反馈处理到哪了」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0002.mp3",
+    "start": 6.66,
+    "end": 12.76
+   },
+   {
+    "text": "我不敢秒回，先在群里翻：谁说「我在看」，谁两小时前回「快了」，还有人没吭声。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0003.mp3",
+    "start": 12.92,
+    "end": 19.86
+   },
+   {
+    "text": "翻完拼个大概，回得瞻前顾后，自己都心虚。",
+    "kind": "line",
+    "visual": [
+     "画面：聊天记录里翻「我在看」「快了」的搜索框"
+    ],
+    "audio": "05_audio/bilibili_p12_0004.mp3",
+    "start": 20.02,
+    "end": 24.17
+   },
+   {
+    "text": "【正片 Part 1｜不是组员不靠谱，是进度没地方看】",
+    "kind": "chapter",
+    "audio": null,
+    "duration": 1.1,
+    "start": 24.33,
+    "end": 25.43
+   },
+   {
+    "text": "每周例会三个人各说各的进度，说完我发现没人能讲清「下一步谁接」，会开完还得我私聊重问一遍。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0006.mp3",
+    "start": 25.43,
+    "end": 33.11
+   },
+   {
+    "text": "活是真在干：梳理登录失败反馈、修订单列表加载慢、支付回调重试逻辑、埋点补齐 3 个页面，一个版本的事铺开一大片。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0007.mp3",
+    "start": 33.27,
+    "end": 43.73
+   },
+   {
+    "text": "问题是这些进度全散在各人的聊天记录和我脑子里，没有一处能看见全貌。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0008.mp3",
+    "start": 43.89,
+    "end": 50.39
+   },
+   {
+    "text": "我就变成了人肉进度条：一天在群里捞八回，问多了像催命，大家烦；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0009.mp3",
+    "start": 50.55,
+    "end": 56.41
+   },
+   {
+    "text": "问少了事掉地上，最后我兜底。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0010.mp3",
+    "start": 56.57,
+    "end": 59.67
+   },
+   {
+    "text": "所以这不是「组员不主动」的人格问题，是「谁在做、做到哪、下一步谁接」三个信息没有落到一个大家都能看的地方。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0011.mp3",
+    "start": 59.83,
+    "end": 68.61
+   },
+   {
+    "text": "把锅从「他们不积极」挪到「进度没地方看」，才有能改的东西。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0012.mp3",
+    "start": 68.77,
+    "end": 73.23
+   },
+   {
+    "text": "【正片 Part 2｜我后来怎么做：3 步，完整演示】",
+    "kind": "chapter",
+    "audio": null,
+    "duration": 1.1,
+    "start": 73.39,
+    "end": 74.49
+   },
+   {
+    "text": "方法很土，3 步。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0014.mp3",
+    "start": 74.49,
+    "end": 77.03
+   },
+   {
+    "text": "第一步，把组里的活全挪进 Heyban 一个看板，摆成 4 列：需求池 / 开发中 / 待验收 / 已上线。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0015.mp3",
+    "start": 77.19,
+    "end": 84.53
+   },
+   {
+    "text": "先全倒进来，别边搬边挑。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0016.mp3",
+    "start": 84.69,
+    "end": 87.55
+   },
+   {
+    "text": "工作和生活混着放：梳理登录失败反馈、修订单列表加载慢、团建订周三的桌、给同事带杯咖啡都在一起，不另分板。",
+    "kind": "line",
+    "visual": [
+     "画面：4 列全景，一张卡被从需求池挪到开发中"
+    ],
+    "audio": "05_audio/bilibili_p12_0017.mp3",
+    "start": 87.71,
+    "end": 97.5
+   },
+   {
+    "text": "第二步，每张卡补齐 3 样：负责人是谁、截止到哪天、做到哪一步写在评论里。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0018.mp3",
+    "start": 97.66,
+    "end": 104.45
+   },
+   {
+    "text": "这样谁在做、卡在哪，点开卡片就知道，不用再群里 @ 人。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0019.mp3",
+    "start": 104.61,
+    "end": 109.77
+   },
+   {
+    "text": "评论是关键——它留下了过程，不是一句「快了」就过去。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0020.mp3",
+    "start": 109.93,
+    "end": 114.3
+   },
+   {
+    "text": "第三步，定死一个同步节奏：每周只看一次看板，谁把卡往右挪一格、评论里更新一句，就算同步了。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0021.mp3",
+    "start": 114.46,
+    "end": 122.74
+   },
+   {
+    "text": "例会不再各说各的，对着看板过一遍，十分钟结束。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0022.mp3",
+    "start": 122.9,
+    "end": 127.36
+   },
+   {
+    "text": "变化慢慢来：最明显一次，老板又在群里问进度，我直接把看板链接甩过去，没再一个个私聊问，那周没人追着我要进展。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0023.mp3",
+    "start": 127.52,
+    "end": 137.07
+   },
+   {
+    "text": "不是我变会管人，是进度搬到了大家都看得见的地方。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0024.mp3",
+    "start": 137.23,
+    "end": 141.5
+   },
+   {
+    "text": "【正片 Part 3｜哪一步真起作用，换个工具还成立吗】",
+    "kind": "chapter",
+    "audio": null,
+    "duration": 1.1,
+    "start": 141.66,
+    "end": 142.76
+   },
+   {
+    "text": "起作用的是「让进度可见 + 固定同步节奏」，不是软件本身。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0026.mp3",
+    "start": 142.76,
+    "end": 147.87
+   },
+   {
+    "text": "看板给的是一张人人能看的共同地图，评论留痕让「做到哪」有据可查，固定节奏让你不用一天捞八回。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0027.mp3",
+    "start": 148.03,
+    "end": 156.41
+   },
+   {
+    "text": "少了这几样，换任何工具还是从群里翻「在看了」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0028.mp3",
+    "start": 156.57,
+    "end": 161.32
+   },
+   {
+    "text": "换工具完全成立：白板贴便利贴写名字和日子、共享文档列三行「谁做 / 哪天 / 到哪步」都够用。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0029.mp3",
+    "start": 161.48,
+    "end": 169.74
+   },
+   {
+    "text": "要多人实时协作、要提醒，看板更顺手；就 3 个人坐一排，白板更快。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0030.mp3",
+    "start": 169.9,
+    "end": 176.19
+   },
+   {
+    "text": "工具只是载体。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0031.mp3",
+    "start": 176.35,
+    "end": 178.34
+   },
+   {
+    "text": "边界也说清楚：这招管的是「进度看不见、同步靠吼」，管不了「活该不该接、人手够不够」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0032.mp3",
+    "start": 178.5,
+    "end": 185.68
+   },
+   {
+    "text": "要是 3 个人的活实际要 5 个人干，那得先谈资源和排期，不是摆个看板就能解决；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0033.mp3",
+    "start": 185.84,
+    "end": 192.03
+   },
+   {
+    "text": "小组长该争取人要争取。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0034.mp3",
+    "start": 192.19,
+    "end": 194.78
+   },
+   {
+    "text": "【结尾】",
+    "kind": "chapter",
+    "audio": null,
+    "duration": 1.1,
+    "start": 194.94,
+    "end": 196.04
+   },
+   {
+    "text": "一句话收住：别再用「在看了」三个字，管理一个小组。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0036.mp3",
+    "start": 196.04,
+    "end": 200.41
+   },
+   {
+    "text": "今晚把组里的事写下来，每张后面补上名字和日子，白板、便利贴、共享文档都行，不用任何工具也能做。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0037.mp3",
+    "start": 200.57,
+    "end": 209.23
+   },
+   {
+    "text": "如果这期帮你少开一次扯皮的会，三连就是最好的催更；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0038.mp3",
+    "start": 209.39,
+    "end": 213.9
+   },
+   {
+    "text": "下期想看「卡片怎么写清楚」还是「例会怎么开短」，评论区点菜。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0039.mp3",
+    "start": 214.06,
+    "end": 219.12
+   }
+  ]
+ }
+}

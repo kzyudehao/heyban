@@ -1,0 +1,436 @@
+{
+ "douyin": {
+  "name": "douyin",
+  "duration": 35.68,
+  "voice": "05_audio/douyin_p14_voice.mp3",
+  "beats": [
+   {
+    "text": "上午刚敲出标题，",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0000_trim_pad0p020.mp3",
+    "start": 0.0,
+    "end": 1.35
+   },
+   {
+    "text": "同事来问表格怎么填。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0001_trim_pad0p020.mp3",
+    "start": 1.35,
+    "end": 2.97
+   },
+   {
+    "text": "回到工位，群里又@我。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0002_trim_pad0p020.mp3",
+    "start": 2.97,
+    "end": 4.69
+   },
+   {
+    "text": "一天被打断8次，",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0003_trim_pad0p020.mp3",
+    "start": 4.69,
+    "end": 5.85
+   },
+   {
+    "text": "正事还停在第3行。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0004_trim_pad0p020.mp3",
+    "start": 5.85,
+    "end": 7.5
+   },
+   {
+    "text": "不是我懒，",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0005_trim_pad0p020.mp3",
+    "start": 7.5,
+    "end": 8.07
+   },
+   {
+    "text": "是谁都能把活塞进来。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0006_trim_pad0p020.mp3",
+    "start": 8.07,
+    "end": 9.3
+   },
+   {
+    "text": "我把活全挪进Heyban，",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0007_trim_pad0p020.mp3",
+    "start": 9.3,
+    "end": 10.67
+   },
+   {
+    "text": "摆成4列：",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0008_trim_pad0p020.mp3",
+    "start": 10.67,
+    "end": 11.54
+   },
+   {
+    "text": "今天做完／等回复／",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0009_trim_pad0p020.mp3",
+    "start": 11.54,
+    "end": 12.54
+   },
+   {
+    "text": "这周再说／已完成。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0010_trim_pad0p020.mp3",
+    "start": 12.54,
+    "end": 14.0
+   },
+   {
+    "text": "写季度复盘初稿，",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0011_trim_pad0p020.mp3",
+    "start": 14.0,
+    "end": 15.12
+   },
+   {
+    "text": "给自己定在14点到15点。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0012_trim_pad0p020.mp3",
+    "start": 15.12,
+    "end": 16.94
+   },
+   {
+    "text": "今天只留3件正事，",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0013_trim_pad0p020.mp3",
+    "start": 16.94,
+    "end": 18.24
+   },
+   {
+    "text": "每张卡写清什么时候要。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0014_trim_pad0p020.mp3",
+    "start": 18.24,
+    "end": 19.74
+   },
+   {
+    "text": "改PPT第3版我先放着，",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0015_trim_pad0p020.mp3",
+    "start": 19.74,
+    "end": 21.52
+   },
+   {
+    "text": "买猫粮给妈打电话排后面。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0016_trim_pad0p020.mp3",
+    "start": 21.52,
+    "end": 23.32
+   },
+   {
+    "text": "杂活攒到16点后。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0017_trim_pad0p020.mp3",
+    "start": 23.32,
+    "end": 24.61
+   },
+   {
+    "text": "整理会议纪要先做完，",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0018_trim_pad0p020.mp3",
+    "start": 24.61,
+    "end": 25.96
+   },
+   {
+    "text": "取快递也划掉了。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0019_trim_pad0p020.mp3",
+    "start": 25.96,
+    "end": 26.99
+   },
+   {
+    "text": "先把手上这件交了。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0020_trim_pad0p020.mp3",
+    "start": 26.99,
+    "end": 28.16
+   },
+   {
+    "text": "再有人塞活，",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0021_trim_pad0p020.mp3",
+    "start": 28.16,
+    "end": 29.02
+   },
+   {
+    "text": "我指一下看板，",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0022_trim_pad0p020.mp3",
+    "start": 29.02,
+    "end": 29.88
+   },
+   {
+    "text": "不用硬说「不」。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0023_trim_pad0p020.mp3",
+    "start": 29.88,
+    "end": 30.55
+   },
+   {
+    "text": "下午3点前，初稿写完了。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0024_trim_pad0p020.mp3",
+    "start": 30.55,
+    "end": 32.18
+   },
+   {
+    "text": "一张纸画4栏也能做。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0025_trim_pad0p020.mp3",
+    "start": 32.18,
+    "end": 33.45
+   },
+   {
+    "text": "你被塞过最离谱的活是啥？评论区说说。",
+    "kind": "line",
+    "audio": "05_audio/douyin_p14_0026_trim_pad0p020.mp3",
+    "start": 33.45,
+    "end": 35.68
+   }
+  ]
+ },
+ "bilibili": {
+  "name": "bilibili",
+  "duration": 170.32,
+  "voice": "05_audio/bilibili_p12_voice.mp3",
+  "beats": [
+   {
+    "text": "【开头 0:00-0:30】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0000_1p100.mp3",
+    "start": 0.0,
+    "end": 1.1
+   },
+   {
+    "text": "先说结论：让我加班的不是活多，是顺序没写下来。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0001_pad0p160.mp3",
+    "start": 1.1,
+    "end": 6.25
+   },
+   {
+    "text": "上周四上午9点，我打开文档准备写季度复盘，标题刚敲完，同事过来问表格怎么填；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0002_pad0p160.mp3",
+    "start": 6.25,
+    "end": 13.71
+   },
+   {
+    "text": "回到工位群里又@我确认时间，领导路过补一句「那个事你看一下」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0003_pad0p160.mp3",
+    "start": 13.71,
+    "end": 19.37
+   },
+   {
+    "text": "那天我数了数，被打断8次，下班时文档里还是那3行字，正事就停在第3行。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0004_pad0p160.mp3",
+    "start": 19.37,
+    "end": 26.35
+   },
+   {
+    "text": "（画面：文档里孤零零的三行标题）",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0005_pad0p160.mp3",
+    "start": 26.35,
+    "end": 30.06
+   },
+   {
+    "text": "弹幕里肯定有人说「不拒绝怪谁」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0006_pad0p160.mp3",
+    "start": 30.06,
+    "end": 33.17
+   },
+   {
+    "text": "先别急，这事真不是一句「学会说不」能解决的。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0007_pad0p160.mp3",
+    "start": 33.17,
+    "end": 37.22
+   },
+   {
+    "text": "【正片 Part 1】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0008_1p100.mp3",
+    "start": 37.22,
+    "end": 38.32
+   },
+   {
+    "text": "拆开看，是两个问题叠在一起。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0009_pad0p160.mp3",
+    "start": 38.32,
+    "end": 41.41
+   },
+   {
+    "text": "第一是切换成本：每次从回消息切回写方案，都得重新想刚才写到哪、材料放在哪，整块时间被切成渣。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0010_pad0p160.mp3",
+    "start": 41.41,
+    "end": 50.33
+   },
+   {
+    "text": "第二是紧急和重要错位：回消息、问表格这种事有明确时限，会主动找你；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0011_pad0p160.mp3",
+    "start": 50.33,
+    "end": 57.28
+   },
+   {
+    "text": "写季度复盘没人催，就一直被挤到明天。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0012_pad0p160.mp3",
+    "start": 57.28,
+    "end": 61.18
+   },
+   {
+    "text": "我以前把这归结为自制力差，其实清单上十几件事，根本没回答先做哪件。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0013_pad0p160.mp3",
+    "start": 61.18,
+    "end": 67.44
+   },
+   {
+    "text": "（画面：一张越写越长的待办清单）",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0014_pad0p160.mp3",
+    "start": 67.44,
+    "end": 71.42
+   },
+   {
+    "text": "【正片 Part 2】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0015_1p100.mp3",
+    "start": 71.42,
+    "end": 72.52
+   },
+   {
+    "text": "我后来只改了一个动作：把散在备忘录、群消息和脑子里的活，全挪进Heyban一个看板，摆成4列——今天必须做完／有人等回复／这周再说／已完成。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0016_pad0p160.mp3",
+    "start": 72.52,
+    "end": 83.65
+   },
+   {
+    "text": "每张卡补一句什么时候要、下一步做什么，比如「写季度复盘初稿，今天14点到15点」；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0017_pad0p160.mp3",
+    "start": 83.65,
+    "end": 90.91
+   },
+   {
+    "text": "改PPT第3版和对齐下季度排期塞进后面两列，报销上个月的打车费、买猫粮、给妈打电话也一起进来，别让它们占脑子。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0018_pad0p160.mp3",
+    "start": 90.91,
+    "end": 100.81
+   },
+   {
+    "text": "今天只留3件正事，杂活攒到16点后统一处理。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0019_pad0p160.mp3",
+    "start": 100.81,
+    "end": 105.65
+   },
+   {
+    "text": "别人再来塞活，我指一下看板：这个排在4点后，我先把手上这件交了。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0020_pad0p160.mp3",
+    "start": 105.65,
+    "end": 111.79
+   },
+   {
+    "text": "（画面：四列看板，第一列只有三张卡）",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0021_pad0p160.mp3",
+    "start": 111.79,
+    "end": 116.01
+   },
+   {
+    "text": "【正片 Part 3】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0022_1p100.mp3",
+    "start": 116.01,
+    "end": 117.11
+   },
+   {
+    "text": "真正起作用的是顺序被写出来这件事。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0023_pad0p160.mp3",
+    "start": 117.11,
+    "end": 120.8
+   },
+   {
+    "text": "第二天我在15点前写完初稿，没加班到十点，整理会议纪要和取快递也在已完成那列，不是只有正事才算数。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0024_pad0p160.mp3",
+    "start": 120.8,
+    "end": 129.48
+   },
+   {
+    "text": "我以前总觉得把杂事划掉不算进度，其实这些小勾能让一天有个交代。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0025_pad0p160.mp3",
+    "start": 129.48,
+    "end": 135.33
+   },
+   {
+    "text": "工具只是载体：一张A4纸对折画4栏、便利贴写一行、共享文档列三行，一样成立。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0026_pad0p160.mp3",
+    "start": 135.33,
+    "end": 143.07
+   },
+   {
+    "text": "边界也说清楚：看板解决的是顺序看不见、插活全靠嘴，解决不了活多人少；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0027_pad0p160.mp3",
+    "start": 143.07,
+    "end": 150.12
+   },
+   {
+    "text": "那要谈资源和排期，不是换个工具就万能。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0028_pad0p160.mp3",
+    "start": 150.12,
+    "end": 154.14
+   },
+   {
+    "text": "【结尾】",
+    "kind": "chapter",
+    "audio": "05_audio/bilibili_sil_0029_1p100.mp3",
+    "start": 154.14,
+    "end": 155.24
+   },
+   {
+    "text": "能截图的那句是：老实人不需要更硬的话术，需要一个能指给对方看的顺序。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0030_pad0p160.mp3",
+    "start": 155.24,
+    "end": 161.21
+   },
+   {
+    "text": "如果这期帮你少熬一个夜，三连就是最好的催更；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0031_pad0p160.mp3",
+    "start": 161.21,
+    "end": 165.5
+   },
+   {
+    "text": "下期想看我怎么把周报压进20分钟，评论区点菜。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_p12_0032_pad0p160.mp3",
+    "start": 165.5,
+    "end": 170.32
+   }
+  ]
+ }
+}

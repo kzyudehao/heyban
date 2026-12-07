@@ -1,0 +1,164 @@
+{
+  "used": [
+    {
+      "date": "2026-11-09",
+      "pillar_id": "career",
+      "topic_id": "career-04",
+      "title": "周一被老板问进度，我大脑空白了3秒"
+    },
+    {
+      "date": "2026-11-10",
+      "pillar_id": "time",
+      "topic_id": "time-04",
+      "title": "下班后3小时，打工人把1周12件事摊成3列"
+    },
+    {
+      "date": "2026-11-11",
+      "pillar_id": "growth",
+      "topic_id": "growth-03",
+      "title": "收藏了300篇没看？打工人把链接摊成3列"
+    },
+    {
+      "date": "2026-11-12",
+      "pillar_id": "tools",
+      "topic_id": "tools-05",
+      "title": "3个交付日撞在同一天，打工人别再靠脑子记"
+    },
+    {
+      "date": "2026-11-13",
+      "pillar_id": "time",
+      "topic_id": "time-05",
+      "title": "「写方案」躺了两周，INFP 拆成3张卡就动了",
+      "image_focus": "cards",
+      "industry": ""
+    },
+    {
+      "date": "2026-11-16",
+      "pillar_id": "career",
+      "topic_id": "career-06",
+      "title": "干了3年还在原地？25-35岁把1周攒成4列",
+      "image_focus": "lists",
+      "industry": ""
+    },
+    {
+      "date": "2026-11-17",
+      "pillar_id": "time",
+      "topic_id": "career-07",
+      "title": "带3人小组，我不再靠群聊问进度了",
+      "image_focus": "lists",
+      "industry": "product"
+    },
+    {
+      "date": "2026-11-18",
+      "pillar_id": "growth",
+      "topic_id": "growth-01",
+      "title": "年初12个目标，30岁我只做成3件",
+      "image_focus": "cards",
+      "industry": "personal"
+    },
+    {
+      "date": "2026-11-19",
+      "pillar_id": "tools",
+      "topic_id": "tools-08",
+      "title": "带3人小组，一张卡写清3件事，群里少问20句",
+      "image_focus": "fields",
+      "industry": "marketing"
+    },
+    {
+      "date": "2026-11-20",
+      "pillar_id": "time",
+      "topic_id": "time-02",
+      "title": "下班后3小时，打工人把晚上切成3格",
+      "image_focus": "due",
+      "industry": "personal"
+    },
+    {
+      "date": "2026-11-21",
+      "pillar_id": "growth",
+      "topic_id": "growth-08",
+      "title": "同一个问题被问5次，我带3人小队改了1个习惯",
+      "image_focus": "tags",
+      "industry": "education"
+    },
+    {
+      "date": "2026-11-22",
+      "pillar_id": "career",
+      "topic_id": "career-02",
+      "title": "一天被打断8次？职场老实人靠4列守住正事",
+      "image_focus": "lists",
+      "industry": "personal"
+    },
+    {
+      "date": "2026-11-23",
+      "pillar_id": "career",
+      "topic_id": "career-08",
+      "title": "带3人小组，新人接手问8遍后我改了1张卡",
+      "image_focus": "cards",
+      "industry": "product"
+    },
+    {
+      "date": "2026-11-24",
+      "pillar_id": "time",
+      "topic_id": "time-06",
+      "title": "周一9点开电脑，47条未读前我先做1件",
+      "image_focus": "filter",
+      "industry": "personal"
+    },
+    {
+      "date": "2026-11-25",
+      "pillar_id": "growth",
+      "topic_id": "growth-07",
+      "title": "带3人小队，我把「我来改」换成1张卡",
+      "image_focus": "due",
+      "industry": "ecommerce"
+    },
+    {
+      "date": "2026-11-30",
+      "pillar_id": "career",
+      "topic_id": "career-05",
+      "title": "开会2小时，我的待办反而多了7条",
+      "image_focus": "lists",
+      "industry": "personal"
+    },
+    {
+      "date": "2026-12-01",
+      "pillar_id": "time",
+      "topic_id": "time-08",
+      "title": "带3人小队，我把1小时例会压到10分钟",
+      "image_focus": "fields",
+      "industry": "product"
+    },
+    {
+      "date": "2026-12-02",
+      "pillar_id": "growth",
+      "topic_id": "growth-05",
+      "title": "打卡21天断签1次，我把连续天数扔了",
+      "image_focus": "tags",
+      "industry": "personal"
+    },
+    {
+      "date": "2026-12-03",
+      "pillar_id": "tools",
+      "topic_id": "tools-03",
+      "title": "群里@3个人没人认领？3人小队只改1张卡",
+      "image_focus": "due",
+      "industry": "marketing"
+    },
+    {
+      "date": "2026-12-04",
+      "pillar_id": "time",
+      "topic_id": "time-01",
+      "title": "待办清单不是越长越好，我只留3件能动手的",
+      "image_focus": "cards",
+      "industry": "personal"
+    },
+    {
+      "date": "2026-12-07",
+      "pillar_id": "career",
+      "topic_id": "career-new-09",
+      "title": "组长别再群里翻记录了，一张表看清谁在做",
+      "image_focus": "lists",
+      "industry": "product"
+    }
+  ]
+}

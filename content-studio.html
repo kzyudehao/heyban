@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内容工厂 · 一人公司的内容生产线</title>
+<style>
+/* ============ 基础与主题变量 ============ */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+:root{
+  --card:#ffffff;
+  --ink:#1c2431; --ink-2:#59647a; --ink-3:#9aa4b4;
+  --line:#e9edf4; --soft:#f7f9fc; --soft-2:#fbfcfe;
+  --brand:#161823; --brand-2:#3a3e50; --brand-tint:rgba(22,24,35,.07); --accent:#FE2C55;
+  --page-text:#f4f6fb; --page-sub:rgba(244,246,251,.60);
+  --chip-bg:rgba(255,255,255,.10); --chip-line:rgba(255,255,255,.20);
+  --shadow:0 26px 64px rgba(6,10,20,.28), 0 2px 10px rgba(6,10,20,.10);
+  --ease:cubic-bezier(.22,.8,.3,1);
+}
+body[data-theme="bilibili"]{
+  --brand:#FB7299; --brand-2:#ff9ab7; --brand-tint:rgba(251,114,153,.11); --accent:#FB7299;
+  --page-text:#422a3b; --page-sub:#8c6679;
+  --chip-bg:rgba(255,255,255,.66); --chip-line:rgba(251,114,153,.28);
+  --shadow:0 26px 64px rgba(178,78,118,.18), 0 2px 10px rgba(178,78,118,.08);
+}
+body[data-theme="xhs"]{
+  --brand:#FF2442; --brand-2:#ff6b7e; --brand-tint:rgba(255,36,66,.09); --accent:#FF2442;
+  --page-text:#20262f; --page-sub:#7c8696;
+  --chip-bg:rgba(255,255,255,.82); --chip-line:rgba(255,36,66,.22);
+  --shadow:0 26px 64px rgba(40,52,76,.11), 0 2px 10px rgba(40,52,76,.05);
+}
+body{
+  margin:0; display:flex; flex-direction:column; min-height:100dvh; overflow:hidden;
+  padding:0 clamp(16px,3.2vw,44px);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink); -webkit-font-smoothing:antialiased;
+}
+/* 三层背景交叉淡入，实现平滑过渡 */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#f6f7fa}
+.bg-layer{position:absolute;inset:0;opacity:0;transition:opacity .75s var(--ease)}
+body[data-theme="douyin"] .bg-douyin{opacity:1}
+body[data-theme="bilibili"] .bg-bilibili{opacity:1}
+body[data-theme="xhs"] .bg-xhs{opacity:1}
+.bg-douyin{background:
+  radial-gradient(900px 620px at 12% 8%, rgba(37,244,238,.13), transparent 60%),
+  radial-gradient(820px 620px at 88% 92%, rgba(254,44,85,.15), transparent 62%),
+  linear-gradient(145deg,#0d0e14 0%,#171922 48%,#0c0d12 100%)}
+.bg-bilibili{background:
+  radial-gradient(720px 520px at 8% 12%, rgba(255,255,255,.9), transparent 62%),
+  radial-gradient(760px 600px at 92% 88%, rgba(251,114,153,.30), transparent 65%),
+  linear-gradient(135deg,#fff3f8 0%,#ffe7f0 52%,#ffd9e8 100%)}
+.bg-xhs{background:
+  radial-gradient(700px 520px at 90% 6%, rgba(255,36,66,.10), transparent 62%),
+  radial-gradient(620px 480px at 4% 96%, rgba(255,36,66,.07), transparent 62%),
+  linear-gradient(160deg,#ffffff 0%,#fffafa 55%,#fff4f5 100%)}
+.bg-grid{position:absolute;inset:0;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:52px 52px;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 80%)}
+body[data-theme="douyin"] .bg-grid{opacity:.5}
+body[data-theme="bilibili"] .bg-grid,body[data-theme="xhs"] .bg-grid{opacity:.22;
+  background-image:linear-gradient(rgba(180,120,150,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(180,120,150,.10) 1px,transparent 1px)}
+
+/* ============ 顶栏 ============ */
+.topbar{flex:none;height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.16);
+  transition:background .5s var(--ease)}
+.brand-name{font-size:16px;font-weight:750;letter-spacing:.4px;color:var(--page-text);transition:color .5s var(--ease)}
+.brand-sub{font-size:11.5px;color:var(--page-sub);margin-top:3px;letter-spacing:.6px;transition:color .5s var(--ease)}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.status-pill{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--page-text);
+  background:var(--chip-bg);border:1px solid var(--chip-line);padding:8px 13px;border-radius:999px;
+  backdrop-filter:blur(8px);white-space:nowrap;transition:all .5s var(--ease)}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.status-pill.live .status-dot{background:#31c48d;box-shadow:0 0 0 3px rgba(49,196,141,.18)}
+.ghost-btn{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--page-text);
+  background:var(--chip-bg);border:1px solid var(--chip-line);padding:9px 15px;border-radius:999px;
+  cursor:pointer;backdrop-filter:blur(8px);white-space:nowrap;
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
+.ghost-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.ghost-btn svg{width:15px;height:15px}
+
+/* ============ 主工作区 ============ */
+.workspace{
+  flex:1;min-height:0;position:relative;overflow:hidden;
+  margin-bottom:clamp(14px,2.4vh,28px);
+  background:var(--card);border:1px solid rgba(255,255,255,.7);border-radius:24px;
+  box-shadow:var(--shadow);
+  display:grid;grid-template-columns:minmax(330px,.94fr) minmax(380px,1.06fr);
+  transition:box-shadow .5s var(--ease)}
+.workspace::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;z-index:2;
+  background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--accent));
+  transition:background .55s var(--ease)}
+.pane{min-height:0;overflow-y:auto;padding:clamp(20px,2.6vh,30px) clamp(20px,2.4vw,32px) 26px;
+  scrollbar-width:thin;scrollbar-color:#d8dee9 transparent}
+.pane::-webkit-scrollbar{width:7px}
+.pane::-webkit-scrollbar-thumb{background:#dde3ec;border-radius:9px}
+.pane-left{border-right:1px solid var(--line)}
+.pane-right{background:linear-gradient(180deg,var(--soft-2),#fff 260px);display:flex;flex-direction:column}
+.pane-right .pane-head{flex:none}
+#emptyState.show{flex:1;display:flex;flex-direction:column}
+#emptyState .empty{flex:1;height:auto}
+.pane-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:20px}
+.pane-title{font-size:17px;font-weight:750;letter-spacing:.3px}
+.pane-desc{font-size:11.5px;color:var(--ink-3)}
+.section{margin-bottom:24px}
+.section-label{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:11px;letter-spacing:.4px}
+.section-label .num{width:19px;height:19px;border-radius:6px;display:grid;place-items:center;font-size:10.5px;
+  background:var(--brand-tint);color:var(--brand);font-weight:800;transition:all .45s var(--ease)}
+.section-label .hint{margin-left:auto;font-weight:500;color:var(--ink-3);font-size:11px}
+
+/* 平台标签页 */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;border-radius:15px;background:var(--soft);border:1px solid var(--line)}
+.tab{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;
+  border:0;background:transparent;border-radius:11px;padding:12px 6px;cursor:pointer;
+  font-size:13.5px;font-weight:650;color:var(--ink-2);font-family:inherit;
+  transition:background .35s var(--ease),color .35s var(--ease),transform .2s var(--ease),box-shadow .35s var(--ease)}
+.tab:hover:not(.active){background:#fff;color:var(--ink);transform:translateY(-1px)}
+.tab.active{background:var(--brand);color:#fff;box-shadow:0 7px 18px rgba(0,0,0,.16)}
+.tab .tab-ico{width:16px;height:16px;display:grid;place-items:center;font-size:11px;font-weight:800;
+  border:1.5px solid currentColor;border-radius:5px;line-height:1;opacity:.9}
+.tab.active .tab-ico{border-color:rgba(255,255,255,.7)}
+
+/* 类目标签 */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{position:relative;overflow:hidden;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:9px 15px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .2s var(--ease),box-shadow .25s var(--ease)}
+.chip:hover:not(.active){border-color:var(--brand);color:var(--brand);transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.06)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 7px 16px rgba(0,0,0,.13)}
+
+/* 输入框 */
+.input-wrap{position:relative}
+textarea{display:block;width:100%;min-height:132px;resize:vertical;
+  border:1.5px solid var(--line);background:var(--soft);border-radius:16px;
+  padding:16px 17px 34px;font-size:14px;line-height:1.75;color:var(--ink);font-family:inherit;
+  transition:border-color .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease)}
+textarea::placeholder{color:var(--ink-3);transition:color .3s}
+textarea:focus{outline:0;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px var(--brand-tint)}
+.input-foot{position:absolute;left:16px;right:14px;bottom:11px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.counter{font-size:11px;color:var(--ink-3)}
+.fill-example{pointer-events:auto;border:0;background:transparent;color:var(--brand);font-size:11.5px;font-weight:650;
+  cursor:pointer;font-family:inherit;padding:3px 6px;border-radius:6px;transition:background .25s var(--ease)}
+.fill-example:hover{background:var(--brand-tint)}
+
+/* 主按钮 + 水波纹 */
+.btn-primary{position:relative;overflow:hidden;width:100%;border:0;border-radius:16px;
+  padding:16px 20px;font-size:15px;font-weight:750;letter-spacing:1px;color:#fff;font-family:inherit;cursor:pointer;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  box-shadow:0 10px 24px rgba(0,0,0,.15);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .55s var(--ease),opacity .25s}
+.btn-primary:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 16px 32px rgba(0,0,0,.22)}
+.btn-primary:active:not(:disabled){transform:translateY(-1px) scale(.995)}
+.btn-primary:disabled{opacity:.72;cursor:wait}
+.btn-primary svg{width:17px;height:17px}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.42);
+  transform:scale(0);animation:ripple .65s linear forwards}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+.help-line{margin-top:11px;text-align:center;font-size:11px;color:var(--ink-3);line-height:1.6}
+kbd{font-family:inherit;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:10.5px}
+
+/* ============ 结果区 ============ */
+.icon-btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;
+  padding:7px 11px;font-size:11.5px;font-weight:650;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none;
+  transition:all .22s var(--ease)}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
+.icon-btn svg{width:13px;height:13px}
+.icon-btn:disabled{opacity:.45;cursor:default;transform:none}
+.result-actions{display:flex;gap:8px;flex:none}
+.state{display:none}
+.state.show{display:block}
+/* 空状态 */
+.empty{height:100%;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.empty-art{width:104px;height:104px;border-radius:28px;display:grid;place-items:center;
+  background:var(--brand-tint);color:var(--brand);transition:all .5s var(--ease)}
+.empty-art svg{width:48px;height:48px}
+.empty-title{font-size:14.5px;font-weight:700;color:var(--ink-2)}
+.empty-sub{font-size:12px;color:var(--ink-3);line-height:1.8;max-width:260px}
+/* 加载状态 */
+.loading{padding-top:26px}
+.spinner-row{display:flex;align-items:center;justify-content:center;gap:13px;margin-bottom:26px}
+.spinner{width:26px;height:26px;border-radius:50%;border:3px solid var(--brand-tint);
+  border-top-color:var(--brand);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:13.5px;font-weight:650;color:var(--ink-2);min-width:170px}
+.loading-text::after{content:"";animation:dots 1.4s steps(4,end) infinite}
+@keyframes dots{0%{content:""}25%{content:"·"}50%{content:"··"}75%{content:"···"}100%{content:""}}
+.skeleton{border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:13px;background:#fff}
+.sk-line{height:11px;border-radius:6px;margin-bottom:11px;
+  background:linear-gradient(90deg,#eef1f6 25%,#f7f9fc 50%,#eef1f6 75%);background-size:220% 100%;
+  animation:shimmer 1.3s linear infinite}
+.sk-line:last-child{margin-bottom:0}
+@keyframes shimmer{to{background-position:-220% 0}}
+/* 结果卡片 */
+.meta-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.meta-tag{font-size:11px;font-weight:650;color:var(--brand);background:var(--brand-tint);
+  border-radius:7px;padding:5px 9px;transition:all .45s var(--ease)}
+.meta-tag.plain{color:var(--ink-3);background:var(--soft)}
+.result-block{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:13px;overflow:hidden;
+  animation:rise .5s var(--ease) both}
+.result-block:nth-child(2){animation-delay:.07s}
+.result-block:nth-child(3){animation-delay:.14s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.block-head{display:flex;align-items:center;gap:8px;padding:12px 15px;border-bottom:1px solid var(--line);background:var(--soft-2)}
+.block-dot{width:8px;height:8px;border-radius:3px;background:var(--brand);transition:background .45s var(--ease)}
+.block-label{font-size:12px;font-weight:750;letter-spacing:.5px;color:var(--ink-2)}
+.block-copy{margin-left:auto}
+.block-body{padding:16px 17px;font-size:13.5px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word;max-height:none}
+#resTitle{font-size:17px;font-weight:750;line-height:1.6;letter-spacing:.2px}
+#resNotes{font-size:12.5px;color:var(--ink-2);line-height:1.9}
+.body-section{color:var(--brand);font-weight:750;margin-top:9px}
+.body-section:first-child{margin-top:0}
+.body-gap{height:7px}
+.note-line{padding-left:2px}
+.note-line.major{color:var(--ink);font-weight:650}
+.error-box{border:1px solid #ffd9de;background:#fff6f7;border-radius:15px;padding:18px;color:#b42336;font-size:13px;line-height:1.8}
+.error-box b{display:block;margin-bottom:6px;font-size:14px}
+.error-box .err-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+
+/* ============ 设置弹窗 ============ */
+.mask{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;
+  background:rgba(13,18,28,.48);backdrop-filter:blur(7px);
+  opacity:0;pointer-events:none;transition:opacity .28s var(--ease)}
+.mask.show{opacity:1;pointer-events:auto}
+.dialog{width:min(510px,100%);max-height:90dvh;overflow-y:auto;background:#fff;border-radius:22px;
+  padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.28);
+  transform:translateY(14px) scale(.98);transition:transform .3s var(--ease)}
+.mask.show .dialog{transform:none}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.dialog-title{font-size:18px;font-weight:780}
+.dialog-sub{font-size:12px;color:var(--ink-3);margin-top:5px;line-height:1.6}
+.close-btn{border:0;background:var(--soft);color:var(--ink-2);width:30px;height:30px;border-radius:9px;
+  cursor:pointer;font-size:17px;line-height:1;flex:none;transition:all .2s}
+.close-btn:hover{background:#eceff5;color:var(--ink)}
+.field{margin-bottom:17px}
+.field-label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:9px}
+.provider-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.provider{border:1.5px solid var(--line);border-radius:13px;padding:12px 8px;text-align:center;cursor:pointer;
+  font-size:12.5px;font-weight:650;color:var(--ink-2);background:#fff;
+  transition:all .25s var(--ease)}
+.provider small{display:block;font-size:10px;font-weight:500;color:var(--ink-3);margin-top:4px}
+.provider:hover{border-color:var(--brand);transform:translateY(-2px)}
+.provider.active{border-color:var(--brand);background:var(--brand-tint);color:var(--brand)}
+.input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font-size:13px;
+  color:var(--ink);font-family:inherit;background:var(--soft);transition:all .25s var(--ease)}
+.input:focus{outline:0;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px var(--brand-tint)}
+.key-row{position:relative}
+.key-row .input{padding-right:52px}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;
+  color:var(--ink-3);font-size:16px;cursor:pointer;padding:6px;line-height:1}
+.endpoint{font-size:10.5px;color:var(--ink-3);margin-top:7px;word-break:break-all;line-height:1.5}
+.tip{background:var(--soft);border-radius:12px;padding:12px 13px;font-size:11.5px;color:var(--ink-2);line-height:1.75;margin-bottom:18px}
+.tip b{color:var(--ink)}
+.dialog-foot{display:flex;gap:10px}
+.btn-save{flex:1;border:0;border-radius:12px;padding:13px;color:#fff;font-size:13.5px;font-weight:700;
+  font-family:inherit;cursor:pointer;background:var(--brand);transition:all .25s var(--ease)}
+.btn-save:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.16)}
+.btn-clear{border:1.5px solid var(--line);border-radius:12px;padding:13px 18px;background:#fff;
+  color:var(--ink-2);font-size:13px;font-weight:650;cursor:pointer;font-family:inherit;transition:all .25s var(--ease)}
+.btn-clear:hover{border-color:#e0556b;color:#d33a53}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,14px);z-index:80;
+  background:rgba(28,34,48,.94);color:#fff;font-size:12.5px;padding:11px 18px;border-radius:999px;
+  box-shadow:0 12px 30px rgba(0,0,0,.24);opacity:0;pointer-events:none;
+  transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 自适应 ============ */
+/* 矮视口：压缩纵向间距，保证 12 个类目下主按钮仍在首屏 */
+@media (max-height:780px) and (min-width:921px){
+  .topbar{height:60px}
+  .pane{padding-top:16px;padding-bottom:16px}
+  .pane-head{margin-bottom:14px}
+  .section{margin-bottom:16px}
+  .section-label{margin-bottom:8px}
+  .tabs{padding:5px}
+  .tab{padding:9px 6px}
+  .chip{padding:7px 13px}
+  .chips{gap:7px}
+  textarea{min-height:100px;padding-top:12px}
+  .btn-primary{padding:12px 18px}
+  .help-line{margin-top:8px}
+  .empty{min-height:240px}
+}
+@media (max-width:920px){
+  body{overflow:auto;height:auto;min-height:100dvh}
+  .topbar{height:auto;padding:16px 0;flex-wrap:wrap}
+  .workspace{grid-template-columns:1fr;overflow:visible;margin-bottom:24px}
+  .pane{overflow:visible}
+  .pane-left{border-right:0;border-bottom:1px solid var(--line)}
+  .pane-right{min-height:420px}
+  .empty{min-height:260px}
+}
+@media (max-width:520px){
+  .brand-sub{display:none}
+  .status-pill{display:none}
+  .pane{padding:20px 17px}
+  .tabs{gap:4px}
+  .tab{font-size:12px;padding:11px 4px;gap:5px}
+  .chip{padding:8px 12px;font-size:12px}
+  .provider-grid{gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body data-theme="douyin">
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-layer bg-douyin"><div class="bg-grid"></div></div>
+  <div class="bg-layer bg-bilibili"><div class="bg-grid"></div></div>
+  <div class="bg-layer bg-xhs"><div class="bg-grid"></div></div>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">内容工厂 <span style="font-weight:400;opacity:.55;font-size:12px">/ Content Studio</span></div>
+      <div class="brand-sub">一人公司的内容生产线 · 一次输入，多平台成稿</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">模板模拟模式</span></div>
+    <button class="ghost-btn ripple-host" id="openSettings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.35a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.1 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.14.62.68 1.07 1.31 1.09H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+      设置 API Key
+    </button>
+  </div>
+</header>
+
+<main class="workspace">
+  <!-- 左：配置区 -->
+  <section class="pane pane-left">
+    <div class="pane-head"><div class="pane-title">创作配置</div><div class="pane-desc">选定调性，再写需求</div></div>
+
+    <div class="section">
+      <div class="section-label"><span class="num">1</span>选择平台<span class="hint">背景与配色同步切换</span></div>
+      <div class="tabs" id="tabs" role="tablist">
+        <button class="tab ripple-host active" data-platform="douyin" role="tab" aria-selected="true"><span class="tab-ico">抖</span>抖音</button>
+        <button class="tab ripple-host" data-platform="bilibili" role="tab" aria-selected="false"><span class="tab-ico">B</span>B站</button>
+        <button class="tab ripple-host" data-platform="xhs" role="tab" aria-selected="false"><span class="tab-ico">红</span>小红书</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><span class="num">2</span>内容类目<span class="hint">共 12 类</span></div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><span class="num">3</span>内容需求<span class="hint">说清产品 / 主题 / 目标</span></div>
+      <div class="input-wrap">
+        <textarea id="requirement" maxlength="500" spellcheck="false" aria-label="内容需求"></textarea>
+        <div class="input-foot">
+          <span class="counter" id="counter">0 / 500</span>
+          <button class="fill-example" id="fillExample">填入示例 →</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary ripple-host" id="generateBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9Z"/><path d="M19 17l.7 2 .3 3-.7-2-2-.7 2-.7Z"/></svg>
+      <span id="generateLabel">生成内容</span>
+    </button>
+    <div class="help-line">未配置 Key 时使用内置模板模拟 · <kbd>⌘/Ctrl</kbd> + <kbd>Enter</kbd> 快速生成</div>
+  </section>
+
+  <!-- 右：结果区 -->
+  <section class="pane pane-right">
+    <div class="pane-head">
+      <div><div class="pane-title">生成结果</div><div class="pane-desc" style="margin-top:4px">标题 · 正文/脚本 · 生成说明</div></div>
+      <div class="result-actions">
+        <button class="icon-btn" id="regenBtn" title="重新生成">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>换一批
+        </button>
+        <button class="icon-btn" id="copyAllBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>复制全部
+        </button>
+      </div>
+    </div>
+
+    <div class="state show" id="emptyState">
+      <div class="empty">
+        <div class="empty-art">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/><path d="m18 16 .6 1.4L20 18l-1.4.6L18 20l-.6-1.4L16 18l1.4-.6Z"/></svg>
+        </div>
+        <div class="empty-title">等待你的第一个选题</div>
+        <div class="empty-sub">左侧选好平台与类目，写下需求，点击「生成内容」，这里会给出可直接使用的成品文案。</div>
+      </div>
+    </div>
+
+    <div class="state" id="loadingState">
+      <div class="loading">
+        <div class="spinner-row"><div class="spinner"></div><div class="loading-text" id="loadingText">正在拆解平台调性</div></div>
+        <div class="skeleton"><div class="sk-line" style="width:62%;height:16px"></div><div class="sk-line" style="width:88%"></div></div>
+        <div class="skeleton"><div class="sk-line" style="width:44%"></div><div class="sk-line" style="width:96%"></div><div class="sk-line" style="width:80%"></div><div class="sk-line" style="width:91%"></div><div class="sk-line" style="width:66%"></div></div>
+        <div class="skeleton"><div class="sk-line" style="width:52%"></div><div class="sk-line" style="width:84%"></div></div>
+      </div>
+    </div>
+
+    <div class="state" id="resultState" aria-live="polite">
+      <div class="meta-row" id="metaRow"></div>
+      <div id="resultBlocks"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 设置弹窗 -->
+<div class="mask" id="settingsMask" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <div class="dialog">
+    <div class="dialog-head">
+      <div><div class="dialog-title" id="dialogTitle">设置 API Key</div><div class="dialog-sub">保存后自动切换为真实大模型生成；留空则使用内置模板。</div></div>
+      <button class="close-btn" id="closeSettings" aria-label="关闭">×</button>
+    </div>
+
+    <div class="field">
+      <label class="field-label">选择服务商</label>
+      <div class="provider-grid" id="providerGrid">
+        <div class="provider ripple-host active" data-provider="deepseek">DeepSeek<small>deepseek-chat</small></div>
+        <div class="provider ripple-host" data-provider="zhipu">智谱 GLM<small>glm-4-flash</small></div>
+        <div class="provider ripple-host" data-provider="qwen">通义千问<small>qwen-plus</small></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="apiKey">API Key</label>
+      <div class="key-row">
+        <input class="input" id="apiKey" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+        <button class="eye" id="toggleEye" aria-label="显示或隐藏">◉</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="modelName">模型名称 <span style="font-weight:400;color:var(--ink-3)">（可选，服务商升级模型时改这里）</span></label>
+      <input class="input" id="modelName" placeholder="deepseek-chat" spellcheck="false">
+      <div class="endpoint" id="endpointText"></div>
+    </div>
+
+    <div class="tip"><b>说明：</b>Key 仅保存在当前浏览器的 localStorage，不会上传到任何第三方服务器，请求由浏览器直连服务商。若调用失败（常见于浏览器跨域限制或 Key 无效），会自动提示并可用内置模板继续生成。</div>
+
+    <div class="dialog-foot">
+      <button class="btn-clear" id="clearKey">清除 Key</button>
+      <button class="btn-save ripple-host" id="saveKey">保存设置</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==================== 常量配置 ==================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+const PLATFORMS = {
+  douyin:   { name: '抖音',   style: '短平快 · 前3秒强钩子 · 口语化 · 带行动指令' },
+  bilibili: { name: 'B站',    style: '有深度有梗 · 开头/正片/结尾 长视频结构' },
+  xhs:      { name: '小红书', style: '真诚种草 · emoji标题 · 分点干货 · 话题标签' }
+};
+
+const CATEGORIES = [
+  '种草带货','知识科普','探店测评','口播脚本','直播话术','产品卖点','故事剧情','热点借势',
+  '职场生存/晋升','时间管理/效率','自我提升/学习成长','工具干货/教程'
+];
+
+/* 「例如」提示：12 类目 × 3 平台，切换任一维度都会变化 */
+const EXAMPLES = {
+  '种草带货': {
+    douyin:'例如：一款99元的便携咖啡机，想让上班族看完直接下单',
+    bilibili:'例如：千元降噪耳机，做一期横向对比后给出购买结论',
+    xhs:'例如：一支平价精华，写真实空瓶体验和使用前后对比'
+  },
+  '知识科普': {
+    douyin:'例如：60秒讲清楚「为什么隔夜水其实能喝」',
+    bilibili:'例如：用动画思路拆解大模型是怎么猜下一个字的',
+    xhs:'例如：新手理财必须知道的3个常识，配一张避坑清单'
+  },
+  '探店测评': {
+    douyin:'例如：人均80的社区火锅，突出排队场面和隐藏吃法',
+    bilibili:'例如：连吃5家同价位日料，最后给出一张评分表',
+    xhs:'例如：新开的社区咖啡馆，写环境、出品和拍照机位'
+  },
+  '口播脚本': {
+    douyin:'例如：30秒口播，劝年轻人别急着买课',
+    bilibili:'例如：5分钟聊聊一人公司该怎么排优先级',
+    xhs:'例如：把一篇长文改成分点式的图文口播稿'
+  },
+  '直播话术': {
+    douyin:'例如：直播间憋单话术，主推19.9元的折叠收纳盒',
+    bilibili:'例如：会员购直播的开场节奏和福利播报',
+    xhs:'例如：首播介绍主推品并引导关注的话术'
+  },
+  '产品卖点': {
+    douyin:'例如：一款洗地机，把「不用手洗滚刷」讲成一句钩子',
+    bilibili:'例如：把扫地机的5个参数翻译成人话',
+    xhs:'例如：防晒衣的3个卖点，写成可直接抄的种草点'
+  },
+  '故事剧情': {
+    douyin:'例如：15秒反转短剧，加班族被一杯热豆浆治愈',
+    bilibili:'例如：一期「我关掉公司又重新开张」的自述',
+    xhs:'例如：从踩坑到找到方法的第一人称小故事'
+  },
+  '热点借势': {
+    douyin:'例如：蹭「入冬第一杯」热点，给保温杯写一条钩子',
+    bilibili:'例如：借年度热词，聊一个小众行业里的机会',
+    xhs:'例如：结合换季话题，写一份敏感肌护理清单'
+  },
+  '职场生存/晋升': {
+    douyin:'例如：30秒说清「汇报工作别只讲过程」这个坑',
+    bilibili:'例如：聊聊晋升答辩里最容易被忽略的3个细节',
+    xhs:'例如：入职半年被提拔，我踩过的4个沟通雷区'
+  },
+  '时间管理/效率': {
+    douyin:'例如：一个动作治好「一坐下就刷手机」',
+    bilibili:'例如：实测4套日程法，到底哪套适合一人公司',
+    xhs:'例如：每天多出2小时的晨间流程，附我的清单'
+  },
+  '自我提升/学习成长': {
+    douyin:'例如：劝你别再囤课了，先把这一件事做完',
+    bilibili:'例如：用一年从零学会一项技能，完整方法复盘',
+    xhs:'例如：坚持读书100天，真正有用的只有这3个习惯'
+  },
+  '工具干货/教程': {
+    douyin:'例如：30秒教会用快捷键批量整理文件',
+    bilibili:'例如：从零搭一套自动化工作流，全流程演示',
+    xhs:'例如：一个免费工具把重复劳动省掉，保姆级步骤'
+  }
+};
+
+/* 类目创作骨架，供模板生成与大模型提示词共用 */
+const META = {
+  '种草带货': { angle:'自用体验 → 痛点对比 → 下单理由', points:[
+    '先说最戳我的点：{t}，把最麻烦的那一步直接省掉了',
+    '对比我之前用的方案，差别主要在省心程度和性价比',
+    '价格、售后、适合谁一次讲清，别让人带着疑问下单'] },
+  '知识科普': { angle:'抛问题 → 讲原理 → 给结论', points:[
+    '先用一个生活化的类比说清 {t} 到底是怎么回事',
+    '拆成 3 个关键概念，每个只讲一句话，不堆术语',
+    '最后给一句能记住的结论，顺手纠正常见误区'] },
+  '探店测评': { angle:'第一印象 → 分项打分 → 值不值得去', points:[
+    '到店第一感受：位置、排队、氛围，各给一句实话',
+    '点单 / 体验分项打分，写明最好和最一般的一项',
+    '给出人均、适合场景，以及一句「会不会再来」'] },
+  '口播脚本': { angle:'一句话立观点 → 三段论证 → 收口金句', points:[
+    '开口第一句就把观点亮出来，别铺垫别寒暄',
+    '每段只放一个论据，句子短到能一口气念完',
+    '结尾用一句能被截图转发的话收住'] },
+  '直播话术': { angle:'留人 → 讲品 → 逼单 → 复盘', points:[
+    '开场 10 秒说清「现在进来的人能拿到什么」',
+    '{t} 的演示要看得见，边讲边给对比和价格锚点',
+    '明确库存与时限，给一个不用犹豫的下单理由'] },
+  '产品卖点': { angle:'参数翻译 → 场景化 → 一句话记忆点', points:[
+    '把 {t} 的第一个参数翻译成「你能少做哪件事」',
+    '第二个卖点绑定一个具体到画面感的使用场景',
+    '收成一句 12 字以内的记忆点，方便全渠道复用'] },
+  '故事剧情': { angle:'人物+困境 → 转折 → 情绪落点', points:[
+    '开头给一个具体的人和一个具体的麻烦',
+    '中段安排一次反转，让 {t} 自然出现而不是硬塞',
+    '结尾留一个温柔的落点，情绪比广告词更重要'] },
+  '热点借势': { angle:'接热点 → 找角度 → 回到自己', points:[
+    '第一句蹭上话题，但不硬凹、不蹭错方向',
+    '从 {t} 里找一个和别人不一样的小切口',
+    '三句之内绕回自己的内容或产品，避免跑题'] },
+  '职场生存/晋升': { angle:'真实场景 → 拆潜规则 → 给可复用动作', points:[
+    '先还原一个具体场景：{t} 到底卡在哪一步',
+    '把没被明说的规则讲透，别只喊「要会来事」',
+    '给一个明天就能用的动作，最好是一句可照搬的原话'] },
+  '时间管理/效率': { angle:'痛点场景 → 方法拆解 → 落地清单', points:[
+    '先点破 {t} 里最耗时间的那个隐形环节',
+    '只给一套方法，拆成 3 步，每步当天就能试',
+    '结尾给一份可照抄的清单 / 时间表，别停在道理层面'] },
+  '自我提升/学习成长': { angle:'真实起点 → 踩坑复盘 → 可迁移方法', points:[
+    '先说清自己的起点和当时的困惑，别一上来就当老师',
+    '把 {t} 过程中最没用的努力和最有用的一点摆出来对比',
+    '收成一条别人也能迁移的原则 + 一个最小启动动作'] },
+  '工具干货/教程': { angle:'结果先行 → 分步操作 → 避坑提示', points:[
+    '开头先亮结果：用 {t} 之后，原来几步变成几步',
+    '按「第 1 步 / 第 2 步 / 第 3 步」写，每步一句人话不堆术语',
+    '补一条最容易卡住的设置或报错，顺手给解决办法'] }
+};
+
+const PROVIDERS = {
+  deepseek: { name:'DeepSeek',   url:'https://api.deepseek.com/chat/completions',                          model:'deepseek-chat' },
+  zhipu:    { name:'智谱 GLM',   url:'https://open.bigmodel.cn/api/paas/v4/chat/completions',              model:'glm-4-flash' },
+  qwen:     { name:'通义千问',   url:'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', model:'qwen-plus' }
+};
+
+const PLATFORM_RULES = {
+  douyin:'抖音：短平快、强口语，前 3 秒必须有抓眼球的钩子；句子短、节奏快、少形容词多动词；结尾必须给明确行动指令（评论 / 收藏 / 点左下角 / 下单）。控制在 30 秒口播内，约 200–300 字。',
+  bilibili:'B站：有深度、有梗，严格按「【开头】/【正片】（分 2–3 段，可用 Part 1/2/3）/【结尾】」的长视频结构；自然融入弹幕梗与三连引导，信息量足、逻辑清楚。约 500–700 字。',
+  xhs:'小红书：真诚种草、第一人称，标题带 emoji 和搜索关键词；正文分点给干货，善用 ✅ / ⚠️ / 📌 等符号；结尾带 4–6 个话题标签（标签只用中文或字母数字，不要带 / 等符号）；语气亲切不硬广。约 300–450 字。'
+};
+
+const STORE_KEY = 'heyban_content_studio_v1';
+const state = { platform:'douyin', category:'种草带货', config:null, generating:false, last:null };
+state.config = loadConfig();
+
+/* ==================== 通用工具 ==================== */
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function loadConfig(){
+  try{ const c = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    return (c && PROVIDERS[c.provider]) ? c : { provider:'deepseek', apiKey:'', model:'' };
+  }catch(e){ return { provider:'deepseek', apiKey:'', model:'' }; }
+}
+function hasKey(){ return !!(state.config.apiKey && state.config.apiKey.trim()); }
+function providerName(){ return PROVIDERS[state.config.provider]?.name || '大模型'; }
+function modelName(){ return (state.config.model || '').trim() || PROVIDERS[state.config.provider].model; }
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._timer); t._timer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+async function copyText(text){
+  try{
+    if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); }
+    else { throw new Error('fallback'); }
+  }catch(e){
+    const ta=document.createElement('textarea'); ta.value=text;
+    ta.style.cssText='position:fixed;opacity:0;left:-9999px'; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); }catch(err){} ta.remove();
+  }
+  toast('已复制到剪贴板');
+}
+function subjectOf(text){
+  let t = (text||'').trim().replace(/\s+/g,' ');
+  t = t.replace(/^(帮我|麻烦|请|我想|需要|写一篇|写一条|做一个|生成|关于|给)/, '');
+  t = t.replace(/^(一条|一篇|一个|一份|个)/, '');
+  if(t.length > 24) t = t.slice(0,24) + '…';
+  return t || '这个选题';
+}
+/* 正文主题取第一个分句，标题再压缩成短关键词，避免整句需求把文案撑得生硬 */
+function topicOf(text){
+  let t = subjectOf(text).split(/[，。！？、；,!?;：:]/)[0];
+  t = t.replace(/[「」『』《》“”"'（）()【】\s]/g,'').trim();
+  if(t.length > 20) t = t.slice(0,20);
+  return t || '这个选题';
+}
+function titleOf(text){
+  let t = topicOf(text);
+  if(t.length > 14) t = t.slice(0,14);
+  return t || '这个选题';
+}
+function tagOf(text){
+  return titleOf(text).replace(/[^一-龥a-zA-Z0-9]/g,'').slice(0,8) || '好物分享';
+}
+
+/* ==================== 界面渲染 ==================== */
+function buildChips(){
+  const box = $('#chips'); box.textContent='';
+  CATEGORIES.forEach(c=>{
+    const b = document.createElement('button');
+    b.className = 'chip ripple-host' + (c===state.category ? ' active' : '');
+    b.textContent = c; b.dataset.category = c;
+    box.appendChild(b);
+  });
+}
+function applyTheme(){
+  document.body.dataset.theme = state.platform;
+  $$('.tab').forEach(t=>{
+    const on = t.dataset.platform === state.platform;
+    t.classList.toggle('active', on); t.setAttribute('aria-selected', String(on));
+  });
+  $$('.chip').forEach(c=>c.classList.toggle('active', c.dataset.category===state.category));
+  $('#requirement').placeholder = EXAMPLES[state.category][state.platform];
+  const live = hasKey();
+  $('#statusPill').classList.toggle('live', live);
+  $('#statusText').textContent = live ? '已接入 ' + providerName() : '模板模拟模式';
+}
+function setPlatform(p){
+  if(!PLATFORMS[p] || state.platform===p) return;
+  state.platform = p; applyTheme();
+}
+function setCategory(c){
+  if(!META[c] || state.category===c) return;
+  state.category = c; applyTheme();
+}
+function setState(name){
+  ['emptyState','loadingState','resultState'].forEach(id=>$('#'+id).classList.toggle('show', id===name+'State'));
+}
+function setLoadingText(i){
+  const msgs = ['正在拆解平台调性','正在搭建内容结构','正在打磨标题钩子','正在润色口语节奏','马上就好'];
+  $('#loadingText').textContent = msgs[Math.min(i, msgs.length-1)];
+}
+function renderBodyLines(box, text){
+  box.textContent = '';
+  String(text||'').split('\n').forEach(line=>{
+    const d = document.createElement('div');
+    const s = line.trim();
+    if(s==='') d.className='body-gap';
+    else if(/^【.+】/.test(s) || /^Part\s?\d/i.test(s) || /^#\S/.test(s)) d.className='body-section';
+    d.textContent = line;
+    box.appendChild(d);
+  });
+}
+function renderNotes(box, text){
+  box.textContent='';
+  String(text||'').split('\n').forEach(line=>{
+    const d=document.createElement('div'); d.className='note-line'; d.textContent=line;
+    box.appendChild(d);
+  });
+}
+function makeBlock(label, bodyId, renderer, text){
+  const wrap=document.createElement('div'); wrap.className='result-block';
+  const head=document.createElement('div'); head.className='block-head';
+  const dot=document.createElement('span'); dot.className='block-dot';
+  const lab=document.createElement('span'); lab.className='block-label'; lab.textContent=label;
+  const btn=document.createElement('button'); btn.className='icon-btn block-copy'; btn.textContent='复制';
+  btn.addEventListener('click', ()=>copyText(text));
+  head.append(dot,lab,btn);
+  const body=document.createElement('div'); body.className='block-body'; body.id=bodyId;
+  renderer(body,text);
+  wrap.append(head,body);
+  return wrap;
+}
+function renderResult(data, mode){
+  state.last = data;
+  const meta = $('#metaRow'); meta.textContent='';
+  [ PLATFORMS[state.platform].name + ' · ' + PLATFORMS[state.platform].style.split(' · ')[0],
+    state.category,
+    mode === 'api' ? providerName() + ' / ' + modelName() : '内置模板模拟',
+    new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}) + ' 生成'
+  ].forEach((t,i)=>{
+    const s=document.createElement('span'); s.className='meta-tag'+(i>=2?' plain':''); s.textContent=t; meta.appendChild(s);
+  });
+  const box=$('#resultBlocks'); box.textContent='';
+  box.appendChild(makeBlock('标题','resTitle',(el,v)=>el.textContent=v, data.title||'（未生成标题）'));
+  box.appendChild(makeBlock('正文 / 脚本','resBody',renderBodyLines, data.body||''));
+  box.appendChild(makeBlock('生成说明','resNotes',renderNotes, data.notes||''));
+  $('#copyAllBtn').disabled=false;
+  setState('result');
+}
+function renderError(err){
+  const meta=$('#metaRow'); meta.textContent='';
+  const box=$('#resultBlocks'); box.textContent='';
+  const d=document.createElement('div'); d.className='error-box';
+  const b=document.createElement('b'); b.textContent='真实模型调用失败';
+  const p=document.createElement('div'); p.textContent=err;
+  const tip=document.createElement('div'); tip.style.marginTop='8px';
+  tip.textContent='常见原因：API Key 无效或额度不足、网络不通、服务商未开放浏览器跨域（CORS）。可先用模板生成，或到设置里核对 Key 与模型名。';
+  const acts=document.createElement('div'); acts.className='err-actions';
+  const b1=document.createElement('button'); b1.className='icon-btn'; b1.textContent='用模板生成';
+  b1.onclick=()=>doGenerate(true);
+  const b2=document.createElement('button'); b2.className='icon-btn'; b2.textContent='检查设置';
+  b2.onclick=openSettings;
+  acts.append(b1,b2); d.append(b,p,tip,acts); box.appendChild(d);
+  $('#copyAllBtn').disabled=true;
+  setState('result');
+}
+
+/* ==================== 内置模板生成器 ==================== */
+const DOUYIN_TITLES = [
+  t=>'别再乱选了！'+t+'我只认这一个',
+  t=>t+'｜90% 的人第一步就做错了',
+  t=>'30 秒说清'+t+'，看完直接抄',
+  t=>'停！'+t+'这件事今天必须搞明白'
+];
+const BILI_TITLES = [
+  t=>'【深扒】'+t+'到底值不值？我把坑都替你踩了',
+  t=>'关于'+t+'，我做了点不一样的功课（附结论）',
+  t=>'花了 3 天研究'+t+'，结论和弹幕想的不太一样',
+  t=>'【长视频】'+t+'，从原理到实测一次讲透'
+];
+const XHS_TITLES = [
+  t=>'✨'+t+'真实体验｜这几点真的没人讲清楚',
+  t=>'😭踩过坑才敢说｜'+t+'保姆级笔记',
+  t=>'📌'+t+'｜3 分钟看懂，建议先收藏',
+  t=>'🛒'+t+'｜自用分享，不吹不黑版'
+];
+function mockGenerate(text){
+  const raw = text.trim();
+  const t = topicOf(raw);
+  const short = titleOf(raw);
+  const tag = tagOf(raw);
+  /* 话题标签里不能带 / 等符号，新类目名需清洗 */
+  const catTag = state.category.replace(/[^一-龥a-zA-Z0-9]/g,'');
+  const p = META[state.category].points.map(s=>s.replace(/\{t\}/g, t));
+  const angle = META[state.category].angle;
+  const modeNote = hasKey()
+    ? '生成模式：本次由你手动选择的模板生成（可在失败重试时使用）。'
+    : '生成模式：内置模板模拟（未配置 API Key）。设置 Key 后自动切换为真实大模型生成。';
+  let title, body, notes;
+
+  if(state.platform==='douyin'){
+    title = pick(DOUYIN_TITLES)(short);
+    body = [
+      '【0–3 秒 · 强钩子】',
+      '（镜头直给、语速拉满）"停！还在为'+t+'纠结的，这条先别划走。"',
+      '',
+      '【3–15 秒 · 讲清楚】',
+      '· '+p[0],
+      '· '+p[1],
+      '· '+p[2],
+      '',
+      '【15–25 秒 · 信任感】',
+      '"我自己实测下来的感受就一句：不用做攻略，照着这条来就行。"',
+      '',
+      '【结尾 · 行动指令】',
+      '"想要的评论区扣个「1」，链接我放左下角了；先点收藏，别刷着刷着就找不到了！"'
+    ].join('\n');
+    notes = [
+      '· 平台调性：抖音短平快，前 3 秒用强钩子留人，全篇口语化、句子短。',
+      '· 类目结构：'+state.category+' 按「'+angle+'」铺信息，避免平铺直叙。',
+      '· 关键处理：把「'+t+'」拆成可拍摄的短句；结尾给了评论 + 收藏 + 下单三重行动指令。',
+      '· '+modeNote
+    ].join('\n');
+  } else if(state.platform==='bilibili'){
+    title = pick(BILI_TITLES)(short);
+    body = [
+      '【开头 · 0:00–0:30】',
+      '（先抛问题）"'+t+'，网上说法一堆，到底该信谁？"',
+      '（弹幕预警）"前方高能，建议先投币再看（不是）。"',
+      '',
+      '【正片 · 三段】',
+      'Part 1｜先把背景讲明白',
+      '· '+p[0],
+      'Part 2｜重点对比 / 实测过程',
+      '· '+p[1],
+      'Part 3｜结论 & 到底适合谁',
+      '· '+p[2],
+      '',
+      '（补充一句大实话：参数好看不等于体验好，建议对照自己的使用场景看。）',
+      '',
+      '【结尾 · 互动收口】',
+      '"一句话总结：先想清楚需求，再决定要不要为它花钱。"',
+      '"如果这期帮你省了时间，三连就是最好的催更；下期想看什么，评论区点菜～"'
+    ].join('\n');
+    notes = [
+      '· 平台调性：B站要求信息密度与逻辑，采用「开头 / 正片 / 结尾」长视频结构，正片拆 3 段。',
+      '· 类目结构：'+state.category+' 使用「'+angle+'」，段首即结论，方便做进度条章节。',
+      '· 梗与互动：开场埋弹幕梗，结尾自然引导三连和评论区选题，不生硬。',
+      '· '+modeNote
+    ].join('\n');
+  } else {
+    title = pick(XHS_TITLES)(short);
+    body = [
+      '先说结论：关于'+t+'，我的真实体验是值得聊一聊，但别急着下单，先看下面几点 👇',
+      '',
+      '✅ '+p[0],
+      '✅ '+p[1],
+      '✅ '+p[2],
+      '',
+      '⚠️ 避坑：别只盯参数和价格，先想清楚自己到底用不用得上，我一开始就是踩了这个坑。',
+      '📌 适合：想省心、不想反复做功课的人 ｜ 不适合：追求极致参数党',
+      '',
+      '💬 有细节想问的姐妹评论区留言，看到都会回～ 觉得有用记得收藏，别到时候翻不到啦',
+      '',
+      '#'+tag+' #'+catTag+' #真实体验分享 #避坑指南 #好物分享'
+    ].join('\n');
+    notes = [
+      '· 平台调性：小红书真诚种草，标题含 emoji 与搜索关键词「'+tag+'」，第一人称、不硬广。',
+      '· 类目结构：'+state.category+' 按「'+angle+'」写成 3 条分点干货，配 ✅ / ⚠️ / 📌 提升扫读效率。',
+      '· 收尾处理：结尾给互动引导 + 5 个话题标签，兼顾收藏率与搜索流量。',
+      '· '+modeNote
+    ].join('\n');
+  }
+  return { title, body, notes };
+}
+
+/* ==================== 真实大模型调用 ==================== */
+async function apiGenerate(text){
+  const cfg = PROVIDERS[state.config.provider];
+  const sys = [
+    '你是资深短视频 / 图文内容编导，服务对象是「一人公司」：内容要能直接拿去发布，不要写方案、不要写建议、不要解释你的思路。',
+    '严格按以下平台调性创作：',
+    PLATFORM_RULES[state.platform],
+    '内容类目：'+state.category+'。请采用这个结构：'+META[state.category].angle+'；要点参考：'+META[state.category].points.join('；')+'。',
+    '只输出一个 JSON 对象，不要 Markdown 代码块、不要多余文字，字段固定为：',
+    '{"title":"一个成品标题","body":"成品正文/脚本，用换行分段，段落标题用【小节名】或 Part 1 开头","notes":"3-4 条创作说明，每条以 · 开头，说明平台调性、类目结构、钩子/CTA 的处理"}'
+  ].join('\n');
+  const usr = '内容需求：'+text+'\n\n请直接产出成品，不要复述需求，不要写「以下是」。';
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(()=>ctrl.abort(), 60000);
+  let res;
+  try{
+    res = await fetch(cfg.url, {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer '+state.config.apiKey.trim() },
+      body: JSON.stringify({ model:modelName(), messages:[{role:'system',content:sys},{role:'user',content:usr}], temperature:0.85 }),
+      signal: ctrl.signal
+    });
+  }catch(e){
+    clearTimeout(timer);
+    throw new Error(e.name==='AbortError' ? '请求超时（60 秒），请检查网络后重试。' : '网络请求失败：'+(e.message||'请检查网络或浏览器跨域限制（CORS）。'));
+  }
+  clearTimeout(timer);
+  if(!res.ok){
+    let detail='';
+    try{ const j=await res.json(); detail=(j.error&&(j.error.message||j.error.code))||j.message||''; }catch(e){}
+    throw new Error('服务商返回 '+res.status+' '+res.statusText+(detail?'：'+detail:'（请检查 Key 是否有效、额度是否充足）'));
+  }
+  const json = await res.json();
+  let content = json.choices?.[0]?.message?.content || json.output?.text || '';
+  if(!content) throw new Error('模型未返回内容，请更换模型名后重试。');
+  content = content.trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'').trim();
+  let data;
+  try{ data = JSON.parse(content); }
+  catch(e){
+    const m = content.match(/\{[\s\S]*\}/);
+    if(m){ try{ data = JSON.parse(m[0]); }catch(err){} }
+  }
+  if(!data){
+    const lines = content.split('\n');
+    data = { title: lines.shift().replace(/^#+\s*/,''), body: lines.join('\n').trim(), notes:'· 模型返回了非结构化文本，已按原文展示。' };
+  }
+  return {
+    title: String(data.title||'（未生成标题）'),
+    body: String(data.body||''),
+    notes: String(data.notes||'') + '\n· 生成模式：'+providerName()+' / '+modelName()+' 真实生成，请按实际情况替换具体数据与体验细节。'
+  };
+}
+
+/* ==================== 生成流程 ==================== */
+async function doGenerate(forceTemplate){
+  if(state.generating) return;
+  const text = $('#requirement').value.trim();
+  if(!text){
+    toast('先写下你的内容需求～'); $('#requirement').focus(); return;
+  }
+  const useApi = hasKey() && !forceTemplate;
+  state.generating = true;
+  $('#generateBtn').disabled = true; $('#regenBtn').disabled = true;
+  $('#generateLabel').textContent = '生成中…';
+  setState('loading'); setLoadingText(0);
+  let i=0;
+  const tick = setInterval(()=>{ i++; setLoadingText(i); }, 620);
+  const started = Date.now();
+  try{
+    const data = useApi ? await apiGenerate(text) : mockGenerate(text);
+    const wait = Math.max(0, (useApi?600:1050) - (Date.now()-started));
+    await new Promise(r=>setTimeout(r, wait));
+    renderResult(data, useApi ? 'api' : 'template');
+  }catch(e){
+    if(useApi) renderError(e.message || String(e));
+    else { renderResult(mockGenerate(text), 'template'); toast('生成完成'); }
+  }finally{
+    clearInterval(tick);
+    state.generating = false;
+    $('#generateBtn').disabled = false; $('#regenBtn').disabled = false;
+    $('#generateLabel').textContent = '生成内容';
+  }
+}
+
+/* ==================== 设置弹窗 ==================== */
+function openSettings(){
+  const c = state.config;
+  $$('.provider').forEach(p=>p.classList.toggle('active', p.dataset.provider===c.provider));
+  $('#apiKey').value = c.apiKey || '';
+  $('#modelName').value = c.model || '';
+  updateEndpoint();
+  $('#settingsMask').classList.add('show');
+  setTimeout(()=>$('#apiKey').focus(), 220);
+}
+function closeSettings(){ $('#settingsMask').classList.remove('show'); }
+function updateEndpoint(){
+  const p = $('.provider.active')?.dataset.provider || 'deepseek';
+  $('#modelName').placeholder = PROVIDERS[p].model;
+  $('#endpointText').textContent = '接口地址：' + PROVIDERS[p].url;
+}
+function saveSettings(){
+  const provider = $('.provider.active')?.dataset.provider || 'deepseek';
+  const apiKey = $('#apiKey').value.trim();
+  const model = $('#modelName').value.trim();
+  state.config = { provider, apiKey, model };
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state.config)); }catch(e){ toast('本地存储不可用，设置仅在本次有效'); }
+  applyTheme(); closeSettings();
+  toast(apiKey ? '已保存，生成将调用 '+PROVIDERS[provider].name : '已切换为内置模板模式');
+}
+function clearSettings(){
+  state.config = { provider: $('.provider.active')?.dataset.provider || 'deepseek', apiKey:'', model:'' };
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  $('#apiKey').value=''; $('#modelName').value='';
+  applyTheme(); toast('已清除 Key，恢复模板模拟模式');
+}
+
+/* ==================== 事件绑定 ==================== */
+$('#tabs').addEventListener('click', e=>{
+  const t = e.target.closest('.tab'); if(t) setPlatform(t.dataset.platform);
+});
+$('#chips').addEventListener('click', e=>{
+  const c = e.target.closest('.chip'); if(c) setCategory(c.dataset.category);
+});
+$('#requirement').addEventListener('input', e=>{
+  $('#counter').textContent = e.target.value.length + ' / 500';
+});
+$('#requirement').addEventListener('keydown', e=>{
+  if((e.metaKey||e.ctrlKey) && e.key==='Enter'){ e.preventDefault(); doGenerate(); }
+});
+$('#fillExample').addEventListener('click', ()=>{
+  const v = EXAMPLES[state.category][state.platform].replace(/^例如：/,'');
+  $('#requirement').value = v;
+  $('#requirement').dispatchEvent(new Event('input'));
+  $('#requirement').focus();
+  toast('已填入示例');
+});
+$('#generateBtn').addEventListener('click', ()=>doGenerate());
+$('#regenBtn').addEventListener('click', ()=>doGenerate());
+$('#copyAllBtn').addEventListener('click', ()=>{
+  if(!state.last) return;
+  copyText('【标题】\n'+state.last.title+'\n\n【正文 / 脚本】\n'+state.last.body+'\n\n【生成说明】\n'+state.last.notes);
+});
+
+/* 水波纹（事件委托，覆盖所有 ripple-host） */
+document.addEventListener('pointerdown', e=>{
+  const host = e.target.closest('.ripple-host');
+  if(!host || host.disabled) return;
+  const r = host.getBoundingClientRect();
+  const size = Math.max(r.width, r.height) * 1.1;
+  const s = document.createElement('span'); s.className='ripple';
+  s.style.width = s.style.height = size + 'px';
+  s.style.left = (e.clientX - r.left - size/2) + 'px';
+  s.style.top  = (e.clientY - r.top  - size/2) + 'px';
+  host.appendChild(s);
+  setTimeout(()=>s.remove(), 700);
+});
+
+$('#openSettings').addEventListener('click', openSettings);
+$('#closeSettings').addEventListener('click', closeSettings);
+$('#settingsMask').addEventListener('click', e=>{ if(e.target===$('#settingsMask')) closeSettings(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSettings(); });
+$('#providerGrid').addEventListener('click', e=>{
+  const p=e.target.closest('.provider'); if(!p) return;
+  $$('.provider').forEach(x=>x.classList.toggle('active', x===p));
+  $('#modelName').value=''; updateEndpoint();
+});
+$('#toggleEye').addEventListener('click', ()=>{
+  const i=$('#apiKey'); i.type = i.type==='password' ? 'text' : 'password';
+  $('#toggleEye').textContent = i.type==='password' ? '◉' : '◎';
+});
+$('#saveKey').addEventListener('click', saveSettings);
+$('#clearKey').addEventListener('click', clearSettings);
+$('#apiKey').addEventListener('keydown', e=>{ if(e.key==='Enter') saveSettings(); });
+
+/* 初始化 */
+buildChips();
+applyTheme();
+setState('empty');
+</script>
+</body>
+</html>

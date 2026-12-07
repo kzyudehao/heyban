@@ -1,0 +1,40 @@
+{
+  "project_url": "https://heyban.cn/boards/1912184377912067678",
+  "board_url": "https://heyban.cn/boards/1921569304172562124",
+  "cards_created": [
+    "主视觉定稿",
+    "买猫粮",
+    "周会纪要整理",
+    "报销上月打车费",
+    "更新选题表",
+    "短视频剪一版",
+    "给妈打电话",
+    "联系客户拿logo",
+    "落地页文案"
+  ],
+  "card_urls": {
+    "主视觉定稿": "https://heyban.cn/cards/1921569458615224023",
+    "短视频剪一版": "https://heyban.cn/cards/1921569535027054301",
+    "周会纪要整理": "https://heyban.cn/cards/1921569611665376995",
+    "买猫粮": "https://heyban.cn/cards/1921569626051839717"
+  },
+  "tags_created": [
+    "技能",
+    "生活",
+    "目标"
+  ],
+  "decorated": [
+    "主视觉定稿",
+    "买猫粮",
+    "周会纪要整理",
+    "短视频剪一版"
+  ],
+  "detail_enriched": "主视觉定稿",
+  "covers_done": [
+    "主视觉定稿",
+    "买猫粮",
+    "周会纪要整理",
+    "短视频剪一版"
+  ],
+  "captured_at": "2026-12-03"
+}

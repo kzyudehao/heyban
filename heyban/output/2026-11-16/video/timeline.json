@@ -1,0 +1,496 @@
+{
+ "douyin": {
+  "name": "douyin",
+  "duration": 32.88,
+  "voice": "05_audio/douyin_voice.mp3",
+  "beats": [
+   {
+    "text": "交接文档写到凌晨一点",
+    "kind": "line",
+    "audio": "05_audio/douyin_0000_trim.mp3",
+    "start": 0.0,
+    "end": 1.6
+   },
+   {
+    "text": "我却说不清这周干了啥",
+    "kind": "line",
+    "audio": "05_audio/douyin_0001_trim.mp3",
+    "start": 1.62,
+    "end": 3.02
+   },
+   {
+    "text": "干了 3 年",
+    "kind": "line",
+    "audio": "05_audio/douyin_0002_trim.mp3",
+    "start": 3.04,
+    "end": 3.65
+   },
+   {
+    "text": "换个接手的人又从头讲",
+    "kind": "line",
+    "audio": "05_audio/douyin_0003_trim.mp3",
+    "start": 3.67,
+    "end": 5.01
+   },
+   {
+    "text": "不是活没干",
+    "kind": "line",
+    "audio": "05_audio/douyin_0004_trim.mp3",
+    "start": 5.03,
+    "end": 5.7
+   },
+   {
+    "text": "是做完就散了",
+    "kind": "line",
+    "audio": "05_audio/douyin_0005_trim.mp3",
+    "start": 5.72,
+    "end": 6.53
+   },
+   {
+    "text": "后来我只改一件事",
+    "kind": "line",
+    "audio": "05_audio/douyin_0006_trim.mp3",
+    "start": 6.55,
+    "end": 7.51
+   },
+   {
+    "text": "把这一周的事",
+    "kind": "line",
+    "audio": "05_audio/douyin_0007_trim.mp3",
+    "start": 7.53,
+    "end": 8.23
+   },
+   {
+    "text": "全挪进 Heyban 一个看板",
+    "kind": "line",
+    "audio": "05_audio/douyin_0008_trim.mp3",
+    "start": 8.25,
+    "end": 9.49
+   },
+   {
+    "text": "摆成 4 列",
+    "kind": "line",
+    "audio": "05_audio/douyin_0009_trim.mp3",
+    "start": 9.51,
+    "end": 10.18
+   },
+   {
+    "text": "做完就往右挪一列",
+    "kind": "line",
+    "audio": "05_audio/douyin_0010_trim.mp3",
+    "start": 10.2,
+    "end": 11.35
+   },
+   {
+    "text": "每张卡补一句话",
+    "kind": "line",
+    "audio": "05_audio/douyin_0011_trim.mp3",
+    "start": 11.37,
+    "end": 12.46
+   },
+   {
+    "text": "当初为什么这么定",
+    "kind": "line",
+    "audio": "05_audio/douyin_0012_trim.mp3",
+    "start": 12.48,
+    "end": 13.34
+   },
+   {
+    "text": "下次照哪 3 步走",
+    "kind": "line",
+    "audio": "05_audio/douyin_0013_trim.mp3",
+    "start": 13.36,
+    "end": 14.21
+   },
+   {
+    "text": "买猫粮、给妈打电话",
+    "kind": "line",
+    "audio": "05_audio/douyin_0014_trim.mp3",
+    "start": 14.23,
+    "end": 15.38
+   },
+   {
+    "text": "改PPT第3版，也一样补",
+    "kind": "line",
+    "audio": "05_audio/douyin_0015_trim.mp3",
+    "start": 15.4,
+    "end": 16.93
+   },
+   {
+    "text": "周五只回看做完那列",
+    "kind": "line",
+    "audio": "05_audio/douyin_0016_trim.mp3",
+    "start": 16.95,
+    "end": 18.35
+   },
+   {
+    "text": "20 分钟",
+    "kind": "line",
+    "audio": "05_audio/douyin_0017_trim.mp3",
+    "start": 18.37,
+    "end": 18.98
+   },
+   {
+    "text": "抄一张下次照着做的清单",
+    "kind": "line",
+    "audio": "05_audio/douyin_0018_trim.mp3",
+    "start": 19.0,
+    "end": 20.67
+   },
+   {
+    "text": "那份文档没再写到凌晨",
+    "kind": "line",
+    "audio": "05_audio/douyin_0019_trim.mp3",
+    "start": 20.69,
+    "end": 22.05
+   },
+   {
+    "text": "接手的人也少问了几轮",
+    "kind": "line",
+    "audio": "05_audio/douyin_0020_trim.mp3",
+    "start": 22.07,
+    "end": 23.31
+   },
+   {
+    "text": "管用的不是软件",
+    "kind": "line",
+    "audio": "05_audio/douyin_0021_trim.mp3",
+    "start": 23.33,
+    "end": 24.23
+   },
+   {
+    "text": "是做完留一句依据",
+    "kind": "line",
+    "audio": "05_audio/douyin_0022_trim.mp3",
+    "start": 24.25,
+    "end": 25.33
+   },
+   {
+    "text": "一张纸折 4 栏也行",
+    "kind": "line",
+    "audio": "05_audio/douyin_0023_trim.mp3",
+    "start": 25.35,
+    "end": 26.57
+   },
+   {
+    "text": "不用工具也能做",
+    "kind": "line",
+    "audio": "05_audio/douyin_0024_trim.mp3",
+    "start": 26.59,
+    "end": 27.38
+   },
+   {
+    "text": "今晚翻出刚做完那件事",
+    "kind": "line",
+    "audio": "05_audio/douyin_0025_trim.mp3",
+    "start": 27.4,
+    "end": 28.65
+   },
+   {
+    "text": "补一句当初为啥这么定",
+    "kind": "line",
+    "audio": "05_audio/douyin_0026_trim.mp3",
+    "start": 28.67,
+    "end": 30.06
+   },
+   {
+    "text": "评论区报一下你最怕交接哪件",
+    "kind": "line",
+    "audio": "05_audio/douyin_0027_trim.mp3",
+    "start": 30.08,
+    "end": 31.85
+   },
+   {
+    "text": "先收藏，别刷丢了",
+    "kind": "line",
+    "audio": "05_audio/douyin_0028_trim.mp3",
+    "start": 31.87,
+    "end": 32.86
+   }
+  ]
+ },
+ "bilibili": {
+  "name": "bilibili",
+  "duration": 256.07,
+  "voice": "05_audio/bilibili_voice.mp3",
+  "beats": [
+   {
+    "text": "【开头 0:00-0:30】",
+    "kind": "chapter",
+    "audio": null,
+    "duration": 1.1,
+    "start": 0.0,
+    "end": 1.1
+   },
+   {
+    "text": "先说结论：交接写到凌晨，不是活没干，是干完没留下「当时为什么这么定」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0001.mp3",
+    "start": 1.1,
+    "end": 8.61
+   },
+   {
+    "text": "上周五我接了调岗交接，文档写到凌晨一点，屏幕上还是一堆流水账。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0002.mp3",
+    "start": 8.77,
+    "end": 16.16
+   },
+   {
+    "text": "翻聊天记录、翻邮件、翻便利贴，拼出来的东西自己都看不下去；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0003.mp3",
+    "start": 16.32,
+    "end": 23.76
+   },
+   {
+    "text": "白天开会开到没时间干活，消息回了一圈，正事压到下班才动。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0004.mp3",
+    "start": 23.92,
+    "end": 31.02
+   },
+   {
+    "text": "最扎心的是第二天，接手的人还是来问：这个当初为什么这么定？",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0005.mp3",
+    "start": 31.18,
+    "end": 37.4
+   },
+   {
+    "text": "干了 3 年，换个接手的人又得从头讲一遍，那种「还在原地」的感觉，比加班本身更让人慌。",
+    "kind": "line",
+    "visual": [
+     "画面：凌晨一点的文档，光标停在「本周完成」那行"
+    ],
+    "audio": "05_audio/bilibili_0006.mp3",
+    "start": 37.56,
+    "end": 46.13
+   },
+   {
+    "text": "【正片 Part 1｜看起来是记性差，其实是做完就散了】",
+    "kind": "chapter",
+    "audio": null,
+    "duration": 1.1,
+    "start": 46.29,
+    "end": 47.39
+   },
+   {
+    "text": "活是真干了：改PPT第3版、交季度复盘、回老李那个需求、报销上个月的打车费，还有买猫粮、给妈打电话、看《认知觉醒》第4章，一周下来没闲着。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0008.mp3",
+    "start": 47.39,
+    "end": 62.44
+   },
+   {
+    "text": "问题在于，这些事做完就散在群消息、便利贴和脑子里，只留下一个结果，没留下判断过程。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0009.mp3",
+    "start": 62.6,
+    "end": 71.82
+   },
+   {
+    "text": "当初为什么选这版方案、否掉了哪条路、下次照哪几步走，一句都没写。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0010.mp3",
+    "start": 71.98,
+    "end": 79.11
+   },
+   {
+    "text": "所以换人接手时，交出去的只是「现在什么状态」，不是「当时怎么想的」；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0011.mp3",
+    "start": 79.27,
+    "end": 86.18
+   },
+   {
+    "text": "对方只能从头摸，我只能从头讲。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0012.mp3",
+    "start": 86.34,
+    "end": 90.28
+   },
+   {
+    "text": "攒了一堆加班时长，没攒下一点能复用的东西。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0013.mp3",
+    "start": 90.44,
+    "end": 95.26
+   },
+   {
+    "text": "这不是自律问题，是记录方式问题。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0014.mp3",
+    "start": 95.42,
+    "end": 99.55
+   },
+   {
+    "text": "【正片 Part 2｜我后来怎么做：3 步，完整演示】",
+    "kind": "chapter",
+    "audio": null,
+    "duration": 1.1,
+    "start": 99.71,
+    "end": 100.81
+   },
+   {
+    "text": "方法很土，3 步，每步只解决一个问题。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0016.mp3",
+    "start": 100.81,
+    "end": 105.83
+   },
+   {
+    "text": "第一步，先把这一周散在各处的事全挪进 Heyban 的一个看板，按待办 / 进行中 / 等回复 / 已完成摆成 4 列，做完就往右挪一列。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0017.mp3",
+    "start": 105.99,
+    "end": 118.3
+   },
+   {
+    "text": "先全搬进来再判断，别边挑边搬；工作和生活混着放，不另分板。",
+    "kind": "line",
+    "visual": [
+     "画面：4 列全景，一张卡往右挪"
+    ],
+    "audio": "05_audio/bilibili_0018.mp3",
+    "start": 118.46,
+    "end": 125.54
+   },
+   {
+    "text": "第二步，每张卡不只写「做完了」，在描述里补一句「当初为什么这么定」，再补一句「下次照哪 3 步走」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0019.mp3",
+    "start": 125.7,
+    "end": 134.96
+   },
+   {
+    "text": "卡在谁那儿，就放进「等回复」那列。一句就够，写长了下周自己也不会看。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0020.mp3",
+    "start": 135.12,
+    "end": 143.09
+   },
+   {
+    "text": "第三步，周五下班前留 20 分钟，只扫「已完成」那一列，把反复出现的动作抄成一张「下次照着做」的清单。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0021.mp3",
+    "start": 143.25,
+    "end": 153.81
+   },
+   {
+    "text": "整周摊开只会让人重新体验一次「还有这么多」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0022.mp3",
+    "start": 153.97,
+    "end": 158.67
+   },
+   {
+    "text": "结果说小一点：那份交接文档后来没再写到凌晨，接手的人也少问了好几轮，我第一次说清这周到底干了啥。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0023.mp3",
+    "start": 158.83,
+    "end": 169.63
+   },
+   {
+    "text": "不是记性变好，是每件事旁边终于留了一句话。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0024.mp3",
+    "start": 169.79,
+    "end": 175.0
+   },
+   {
+    "text": "【正片 Part 3｜哪一步真起作用，换个工具还成立吗】",
+    "kind": "chapter",
+    "audio": null,
+    "duration": 1.1,
+    "start": 175.16,
+    "end": 176.26
+   },
+   {
+    "text": "起作用的是「做完留一句判断依据」，不是软件本身。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0026.mp3",
+    "start": 176.26,
+    "end": 181.28
+   },
+   {
+    "text": "结果只说「到了哪儿」，依据才说「为什么走这条路」；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0027.mp3",
+    "start": 181.44,
+    "end": 186.67
+   },
+   {
+    "text": "少了后者，每次换人都要重新试一遍。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0028.mp3",
+    "start": 186.83,
+    "end": 191.49
+   },
+   {
+    "text": "换工具完全成立：一张 A4 纸折 4 栏、便利贴、备忘录分 4 段都够用。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0029.mp3",
+    "start": 191.65,
+    "end": 199.45
+   },
+   {
+    "text": "要多人接手、要提醒，看板更顺手；只管自己这周，纸更快。工具只是载体。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0030.mp3",
+    "start": 199.61,
+    "end": 208.63
+   },
+   {
+    "text": "边界也说清楚：这招只管「做过但没留下依据」的事，不管该不该接这个活，也不管突然空降的任务。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0031.mp3",
+    "start": 208.79,
+    "end": 217.89
+   },
+   {
+    "text": "要是你一天被打断八次、全是别人塞的杂活，那得先谈优先级，不是先补文档。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0032.mp3",
+    "start": 218.05,
+    "end": 226.14
+   },
+   {
+    "text": "【结尾】",
+    "kind": "chapter",
+    "audio": null,
+    "duration": 1.1,
+    "start": 226.3,
+    "end": 227.4
+   },
+   {
+    "text": "一句话收住：别让同一件事，每次换人接手都要从头讲一遍。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0034.mp3",
+    "start": 227.4,
+    "end": 234.0
+   },
+   {
+    "text": "纸上、便利贴、备忘录都行，不用任何工具也能做——今晚翻出这周刚做完的一件事，给它补一句「当初为什么这么定」。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0035.mp3",
+    "start": 234.16,
+    "end": 244.74
+   },
+   {
+    "text": "如果这期帮你少熬一个夜，三连就是最好的催更；",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0036.mp3",
+    "start": 244.9,
+    "end": 249.92
+   },
+   {
+    "text": "下期想看「判断依据怎么写」还是「4 列怎么分」，评论区点菜。",
+    "kind": "line",
+    "audio": "05_audio/bilibili_0037.mp3",
+    "start": 250.08,
+    "end": 255.91
+   }
+  ]
+ }
+}

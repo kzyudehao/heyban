@@ -1,0 +1,37 @@
+{
+  "project_url": "https://heyban.cn/boards/1912184377912067678",
+  "board_url": "https://heyban.cn/boards/1915075387524646387",
+  "cards_created": [
+    "买猫粮",
+    "写季度复盘",
+    "取快递",
+    "回老李那个需求",
+    "打开文档，先写第一段300字",
+    "报销上个月的打车费",
+    "改PPT第3版",
+    "给妈打电话"
+  ],
+  "card_urls": {
+    "写季度复盘": "https://heyban.cn/cards/1915075541489157627",
+    "改PPT第3版": "https://heyban.cn/cards/1915075587760719360",
+    "回老李那个需求": "https://heyban.cn/cards/1915075696275752456",
+    "取快递": "https://heyban.cn/cards/1915075710586717706"
+  },
+  "tags_created": [
+    "目标"
+  ],
+  "decorated": [
+    "写季度复盘",
+    "取快递",
+    "回老李那个需求",
+    "改PPT第3版"
+  ],
+  "detail_enriched": "写季度复盘",
+  "captured_at": "2026-11-24",
+  "covers_done": [
+    "写季度复盘",
+    "取快递",
+    "回老李那个需求",
+    "改PPT第3版"
+  ]
+}

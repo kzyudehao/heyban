@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-24",
+  "generated_by": "export_release.py",
+  "platforms": {
+    "xhs": {
+      "name": "小红书",
+      "window": "15:00-16:00"
+    },
+    "bilibili": {
+      "name": "B站",
+      "window": "17:00-20:00"
+    },
+    "douyin": {
+      "name": "抖音",
+      "window": "12:00-13:00"
+    },
+    "zhihu": {
+      "name": "知乎",
+      "window": "16:00-18:00"
+    }
+  },
+  "published": false,
+  "note": "本地待发布包；未登录任何平台、未发帖、未回复评论"
+}

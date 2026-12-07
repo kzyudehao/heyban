@@ -1,0 +1,88 @@
+{
+  "version": "2026-11-24",
+  "note": "数据复盘→次日内容/视频规则的唯一配置源。只读历史数据，不发帖不回评；小样本只调开场/节奏/收口，不否定选题。",
+  "source": {
+    "history": "heyban/output/social-analytics/history.json",
+    "prefer_yesterday": true,
+    "lookback_days": 7,
+    "min_reach": 10,
+    "why": "触达低于 10 视为平台尚未返回或样本过小，不据此调整规则，沿用默认。"
+  },
+  "guard": {
+    "max_changes": 1,
+    "rule": "每轮最多调整 1 个主变量，其余保持不变，便于下次复盘归因；不得同时启动多条规则。",
+    "never_touch": [
+      "选题去重与受众视角轮换",
+      "四段公式与「不带产品也能用」的升华",
+      "每稿 Heyban 恰好 1 次",
+      "官网/优惠码的周三周五轮转与平台分级",
+      "配图不叠红框、03 详情完整视图、封面差异化"
+    ]
+  },
+  "priorities": [
+    {
+      "id": "hook_frontload",
+      "priority": 1,
+      "scope": ["content", "video", "cover"],
+      "title": "前 3 秒把结果前置",
+      "when": {"metric": "posts.douyin.metrics.bounce_2s", "op": ">=", "value": 40},
+      "reason_label": "抖音 2 秒跳出率",
+      "copy_instruction": "主稿前 3 句和抖音口播第 1 句直接给具体结果与数字，把「上周一 9 点」这类背景解释后移到第 4 句之后；标题继续用人群标签+具体数字，不换成抽象观点。",
+      "video_instruction": "video_story.copy.clock.sub 写反差结果（含数字），scatter_big 写结论句而不是情绪句；场景窗口第一屏就要出现数字徽标；开头场景段不超过 3 句即切到真实看板。",
+      "patch_paths": [
+        "main.body 前 3 句",
+        "main.douyin.script 第 1 句",
+        "platforms.douyin.body 第 1 句",
+        "video_story.copy.clock.sub",
+        "video_story.copy.scatter_big"
+      ],
+      "why": "复盘显示 {metric_label} {value:g}%（阈值 ≥{threshold:g}%），开场没把结果送到观众面前。"
+    },
+    {
+      "id": "pacing_frontload",
+      "priority": 2,
+      "scope": ["content", "video"],
+      "title": "缩短铺垫、方法前置",
+      "when": {"metric": "posts.douyin.metrics.completion_rate", "op": "<", "value": 10},
+      "reason_label": "抖音完播率",
+      "copy_instruction": "抖音口播再压 1-2 句铺垫，只留一个动作一个结果；小红书正文把方法三步提到痛点段之后立刻出现，不加大段情绪铺陈。",
+      "video_instruction": "video_story.copy.gather_hint / columns_hint / review_hint 合并成更短的画面提示；gather 与 columns 阶段各不超过 2 句；结果大字提前到看板段后半，守住抖音 30-45 秒下限。",
+      "patch_paths": [
+        "main.douyin.script",
+        "platforms.douyin.body",
+        "video_story.copy.gather_hint",
+        "video_story.copy.columns_hint",
+        "video_story.copy.review_hint"
+      ],
+      "why": "复盘显示 {metric_label} {value:g}%（阈值 <{threshold:g}%），中前段流失导致看不到方法。"
+    },
+    {
+      "id": "cta_specific",
+      "priority": 3,
+      "scope": ["content"],
+      "title": "结尾提问具体化",
+      "when": {"metric": "analysis.engagement_rate", "op": "<", "value": 1},
+      "reason_label": "互动率",
+      "copy_instruction": "四平台结尾提问改成「二选一」或「留言一个具体数字」的轻量问题，给出一个明确回应入口；不喊家人们、不抽奖、不诱导点赞关注。",
+      "video_instruction": "video_story.copy.cta_lines 写成可回答的具体问题，cta_tail 只留一句行动提示。",
+      "patch_paths": [
+        "main.discussion",
+        "platforms.*.body 末句",
+        "video_story.copy.cta_lines",
+        "video_story.copy.cta_tail"
+      ],
+      "why": "复盘显示 {metric_label} {value:g}%（阈值 <{threshold:g}%），读者缺一个明确的回应入口。"
+    }
+  ],
+  "keeps": [
+    {
+      "id": "cover_big_number",
+      "text": "首图继续用「人群标签 + 具体数字」大字路线，一次只测一个变量，不因单日波动换风格。"
+    },
+    {
+      "id": "topic_not_blamed",
+      "text": "样本小，不用数据否定选题；只调开场、节奏与收口。"
+    }
+  ],
+  "publish_hint": "继续按窗口发：抖音 15:00，小红书 15:00-16:00；发布后 1 小时由用户本人回评。"
+}

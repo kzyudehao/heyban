@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>知乎文章封面</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:675px;overflow:hidden}
+body{background:__BG__;color:__INK__;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  position:relative;-webkit-font-smoothing:antialiased}
+.dotgrid{position:absolute;inset:0;opacity:.7;
+  background-image:radial-gradient(__DOT__ 1.6px,transparent 1.6px);background-size:26px 26px}
+.side{position:absolute;top:0;bottom:0;width:1px;background:__LINE__}
+.side.l{left:96px}.side.r{right:96px}
+.kicker{position:absolute;left:60px;top:42px;font-size:22px;font-weight:800;
+  letter-spacing:2px;color:__ACCENT__}
+.serial{position:absolute;right:60px;top:42px;font-size:20px;font-weight:700;
+  letter-spacing:2px;color:__MUTED__}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:620px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.rule{width:76px;height:8px;border-radius:8px;background:__ACCENT__;margin-bottom:22px}
+h1{font-weight:900;line-height:1.18;letter-spacing:-1px}
+h1 .line{display:block;white-space:nowrap}
+h1 .line.hl{color:__ACCENT__}
+.sub{margin-top:20px;font-size:26px;line-height:1.5;font-weight:600;
+  color:__MUTED__;max-width:620px}
+.foot{position:absolute;left:60px;bottom:34px;font-size:20px;font-weight:700;color:__MUTED__}
+.brand{position:absolute;right:60px;bottom:34px;font-size:20px;font-weight:800;
+  letter-spacing:1px;color:__MUTED__}
+</style>
+</head>
+<body>
+<div class="dotgrid"></div>
+<div class="side l"></div><div class="side r"></div>
+<div class="kicker">__KICKER__</div>
+<div class="serial">__SERIAL__</div>
+<div class="core">
+  <div class="rule"></div>
+  <h1>__HEADLINE__</h1>
+  <div class="sub">__SUB__</div>
+</div>
+<div class="foot">__FOOT__</div>
+<div class="brand">Heyban · 看板实测</div>
+</body>
+</html>
